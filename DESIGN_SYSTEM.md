@@ -1206,3 +1206,85 @@ Scope boundary:
 **Hard boundaries:** No schema, migration, dependency, payment, ticket, attendee, QR, referral, DP, editor, generator, or global token changes. Do not add routes. Do not change existing business logic or deploy, open a PR, or merge without approval.
 
 **Definition of done:** Dashboard and onboarding share one deliberate visual system; event form has accurate completion progress and clear section navigation; all existing states and route links remain functional; light/dark and responsive behaviour are reviewed; source diffs are scoped and build verification is reported honestly.
+
+
+### Organiser experience — token-first component redesign reset (2026-12-13)
+
+**Reason for reset:** The previous page-level visual pass did not establish a real token system or a reusable component language. Treat that visual pass as rejected. Do not preserve its styling merely because it is already committed; retain only working behaviour and data flow.
+
+**Scope:** Rebuild the organiser onboarding, dashboard, and event create/edit experience as a coherent component system. This is a scoped feature redesign, not a product-wide redesign of the editor, generator, template discovery, DP, authentication, or admin areas.
+
+#### 1. Token architecture — mandatory before component styling
+
+Create an organiser-scoped token layer, namespaced under the organiser application root so it cannot accidentally restyle unrelated Dummmy routes. Tokens must be the only source for organiser UI styling values.
+
+Token groups:
+- Colour roles: page/canvas, primary/secondary surfaces, raised surface, primary/secondary text, quiet text, borders, subtle separators, brand action, brand hover/pressed, selected, focus, success, warning, danger, and informational states.
+- Typography: interface family (existing Inter), page/section/component/body/label/helper/metadata sizes, weights, line heights, and letter spacing.
+- Spacing: a 4px-based scale with named values for inline gaps, field gaps, component padding, section spacing, page gutters, and layout gaps.
+- Geometry: control heights, icon sizes, content widths, breakpoints, border widths, radii, and touch-target minimums.
+- Elevation: named surface, menu, sticky panel, and dialog shadows; avoid per-component shadow literals.
+- Motion: shared short/standard/overlay durations and easing; respect reduced motion.
+- Layout: organiser page max-width, form column widths, sidebar width, header height, and sticky offsets.
+
+Tokens must support both light and dark themes and use semantic roles rather than literal colours in component styles. Do not introduce a second font or icon library. Avoid duplicating global token names; organiser-specific tokens must be namespaced and may reference the existing semantic theme variables where appropriate.
+
+#### 2. Component inventory — each component designed and reviewed independently
+
+Build/reuse small components rather than styling whole pages as one-off compositions:
+- OrganizerAppShell: page canvas, shared top-level layout, responsive gutters, and theme scope.
+- OrganizerTopBar: brand, contextual navigation, mobile navigation, account/sign-out action.
+- OrganizerBreadcrumbs: route context and consistent separators.
+- OrganizerPageHeader: eyebrow, title, supporting text, and primary action.
+- OrganizerSectionHeader: section title, description, and trailing action.
+- OrganizerSurface: consistent surface/border/radius/padding variants.
+- OrganizerMetric: label, value, optional icon/context; no invented metrics.
+- OrganizerStatus: semantic event status treatment with accessible text.
+- OrganizerEventList and OrganizerEventRow: aligned desktop information and intentional compact mobile layout.
+- OrganizerEmptyState, OrganizerLoadingState, and OrganizerErrorState: distinct, consistent feedback patterns.
+- OrganizerWorkspaceSetup: focused onboarding composition with name, slug, validation, and submit states.
+- OrganizerFormProgress: truthful completeness count and accessible progress indicator.
+- OrganizerFormNavigation: section jump links with active/focus states.
+- OrganizerFormSection: consistent section heading, description, surface, and field layout.
+- OrganizerField: shared label, required/optional indicator, control, hint, and error spacing.
+- OrganizerCoverPreview: predictable 16:9 preview, empty/error state, and URL field.
+- OrganizerSavePanel: draft-only explanation, save/loading state, and cancel action.
+
+Each component must have a clear responsibility, consistent dimensions, semantic markup, keyboard/focus behaviour, and no hidden business logic. Reuse existing shadcn/Radix controls where they are already appropriate; do not create duplicate primitive controls.
+
+#### 3. Page composition and visual direction
+
+- Onboarding: a balanced, calm setup screen; no oversized marketing hero or decorative badge. The form is the primary task and the URL preview is clear.
+- Dashboard: an efficient organiser workspace with a compact header, three accurate event-count metrics, a well-aligned event list, and a useful empty state. No decorative analytics, fake trends, or excess cards.
+- Event setup: a focused form workspace with clear section hierarchy, compact section navigation, a stable preview/save rail on wide screens, and a deliberate stacked layout on mobile. Progress reflects only actual completion and never implies publishing or ticket readiness.
+- Navigation: clear links to existing Home, design dashboard, Explore, and organiser routes. Do not invent destinations.
+- Visual language: precise alignment, controlled type scale, restrained blue, calm neutral surfaces, crisp separators, consistent control heights, and restrained elevation. Avoid gradients, arbitrary coloured panels, decorative pills, oversized type, and excessive rounding.
+
+#### 4. Implementation order
+
+1. Inspect the current organiser pages, shared UI primitives, CSS variables, Tailwind mappings, and actual route behaviour. Identify token conflicts and avoid changing unrelated global styles.
+2. Add this scope before implementation (this section is the authorisation record).
+3. Implement the organiser-scoped token stylesheet and document the token contract.
+4. Implement shared organiser components individually, using only tokens for styling.
+5. Recompose onboarding, dashboard, and event form from those components.
+6. Review each component and each route at mobile, tablet, and desktop widths in light and dark themes.
+7. Verify all existing navigation, workspace creation, event queries, draft save/edit, validation, ownership checks, and query invalidation remain unchanged.
+
+#### 5. Hard boundaries
+
+- Preserve all current Supabase schema, RLS, query keys, mutations, payloads, validation, timezone conversion, ownership checks, draft-only restrictions, and route definitions.
+- No ticketing, registration, payment, attendee, QR/check-in, referral, or publication functionality.
+- Preserve the existing DP creation, graphic/dialog, download, and social-sharing experience without modification.
+- Do not change global typography, colour palette, Tailwind palette, shared UI primitives, editor, generator, template dashboard, authentication, footer, or unrelated routes as part of this scoped redesign.
+- No new dependency, database change, migration, production deployment, PR creation, merge, or production promotion without separate approval.
+- Keep changes on scope/event-platform-foundation; use a single implementation commit where practical to limit deployment churn.
+
+#### 6. Definition of done
+
+- [ ] Every organiser visual value is sourced from a named organiser token; no ad-hoc colour, spacing, type, radius, shadow, or dimension values remain in organiser component styles.
+- [ ] Components in the inventory are independently reusable and have consistent states.
+- [ ] Onboarding, dashboard, and event form are composed from the shared components rather than bespoke page-level styling.
+- [ ] Light and dark themes have deliberate contrast and complete interaction states.
+- [ ] Mobile, tablet, and desktop layouts are intentionally designed with no overflow or sticky collisions.
+- [ ] All existing routes, navigation, data behaviour, validation, and draft-only rules are preserved.
+- [ ] Build/lint and available Preview checks are reported accurately; no claim of visual verification without actually inspecting the rendered routes.
