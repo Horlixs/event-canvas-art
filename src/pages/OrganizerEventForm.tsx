@@ -205,9 +205,6 @@ export default function OrganizerEventForm() {
         city: draft.city.trim() || null,
         country_code: draft.countryCode.trim().toUpperCase() || null,
         cover_image_url: draft.coverImageUrl.trim() || null,
-        status: "draft" as const,
-        visibility: "public" as const,
-        published_at: null,
       };
 
       if (isEditing) {
@@ -229,7 +226,13 @@ export default function OrganizerEventForm() {
 
       const { data, error } = await supabase
         .from("events")
-        .insert({ ...payload, organizer_id: user.id })
+        .insert({
+          ...payload,
+          organizer_id: user.id,
+          status: "draft",
+          visibility: "public",
+          published_at: null,
+        })
         .select("id")
         .single();
       if (error) {
