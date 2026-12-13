@@ -26,7 +26,7 @@ const SectionWrapper = ({ children, className = "" }) => (
 );
 
 const Homepage = () => {
-  const { user, signOut } = useAuth();
+  const { user, signOut, isAdmin } = useAuth();
   const [profileOpen, setProfileOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
   const [recentTemplates, setRecentTemplates] = useState<PublicTemplate[]>([]);
@@ -136,7 +136,7 @@ const Homepage = () => {
                           <Zap size={15} className="text-[#86868b]" />
                           Create New
                         </Link>
-                        {import.meta.env.VITE_ADMIN_EMAIL && user?.email === import.meta.env.VITE_ADMIN_EMAIL && (
+                        {isAdmin && (
                           <>
                             <div className="h-px bg-black/[0.05] dark:bg-white/[0.05] my-1 mx-2" />
                           </>
