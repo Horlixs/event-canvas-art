@@ -1184,3 +1184,6 @@ Scope boundary:
 - [ ] Existing event data, RLS assumptions, draft-only save behaviour and DP/editor routes remain unchanged.
 - [ ] Light/dark and responsive layouts are preserved.
 - [ ] No database, dependency, deployment, PR or merge changes are made as part of this increment.
+
+
+**Implementation note (2026-12-13):** The organiser UX refinement is being implemented only in `src/pages/OrganizerDashboard.tsx` and `src/pages/OrganizerEventForm.tsx`. The existing route map, Supabase schema/RLS, event payload, ownership checks, draft-only save behaviour, validation and query invalidation remain the source of truth. This increment adds navigation to existing routes, dashboard wayfinding/status clarity, and event-form usability/accessibility improvements. No new routes, dependencies, schema changes, deployment, PR or merge are authorised.
