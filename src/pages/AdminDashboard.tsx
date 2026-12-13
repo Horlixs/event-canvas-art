@@ -98,11 +98,11 @@ const AdminDashboard: React.FC = () => {
     }
   }, [user, authLoading, navigate]);
 
-  // Load admin data
+  // Load admin data when the authenticated identity changes, not on token refresh.
   useEffect(() => {
-    if (!user) return;
+    if (!user?.id) return;
     loadData();
-  }, [user]);
+  }, [user?.id]);
 
   const loadData = async () => {
     try {
