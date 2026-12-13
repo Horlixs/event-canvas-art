@@ -1062,3 +1062,59 @@ Migration record:
 
 Scope boundary:
 - No event UI/routes, ticket types, attendee registrations, orders, payments, refunds, QR tickets, check-in, referrals, DP redesign, deployment or merge were included. Those remain subsequent increments.
+
+
+### Stage 1 application increment — organiser workspace and draft event management
+
+**Implementation boundary:** Add the first usable organiser workflow on top of the already-applied `public.organizers` and `public.events` schema. No database DDL or migration-history changes are part of this increment.
+
+#### User journey
+1. An authenticated user opens the organiser area.
+2. If no organiser workspace exists for the signed-in user, show a focused onboarding form for organiser display name and public slug.
+3. Create the organiser row using the authenticated user's own ID. Workspace creation must be idempotent and must not create duplicate workspaces on retries.
+4. After onboarding, show the organiser dashboard and that organiser's events.
+5. Allow the organiser to create a new event as a draft and edit existing drafts.
+6. Save event details to the existing events table. Draft creation/editing must never set a published timestamp or transition an event to published.
+
+#### Routes and navigation
+- Add a lazy-loaded `/organizer` route for onboarding and organiser dashboard states.
+- Add `/organizer/events/new` for draft creation.
+- Add `/organizer/events/:eventId/edit` for editing an owned draft.
+- Add an unobtrusive `Manage events` entry for signed-in users in the existing account navigation. Do not replace or repurpose the current template dashboard or editor routes.
+- Preserve existing sign-in/sign-up destinations and all template/DP routes.
+
+#### Dashboard scope
+- Display organiser identity and a clear create-event action.
+- Show accurate event counts derived from the organiser's events: total, drafts and published. Do not invent attendance, ticket-sales, revenue, withdrawal or registration metrics before those domains exist.
+- List events with title, date, status and last-updated information; include useful loading, empty and error states.
+- Keep the dashboard responsive and consistent with existing light/dark theme and component patterns.
+
+#### Event editor scope
+- Support title, slug, short summary, description, category, start/end date-time, timezone, location type, venue name/address, city, country code and optional cover image URL.
+- Validate required title, URL-safe slug, date ordering and basic field lengths before saving.
+- Default timezone to Africa/Lagos and status to draft.
+- Save only to the signed-in organiser's event records. On edit, verify ownership and draft status before allowing changes.
+- Do not expose publish, pause, cancel, archive, ticket, payment, attendee, QR, referral or DP controls in this increment.
+- No image upload/storage implementation; cover image remains an optional URL field until a separately scoped storage workflow is approved.
+
+#### Security and data behaviour
+- Use the existing Supabase RLS as the authority; never rely on client filtering alone.
+- Fetch organiser and event data with TanStack Query using the existing QueryClient defaults. Invalidate only affected organiser/event queries after mutations.
+- Handle slug uniqueness conflicts with a clear user-facing error; never silently overwrite another record.
+- Do not add broad RPCs, service-role usage, schema changes, new dependencies or unrelated refactors.
+- Preserve the existing design editor, generator, DP creation/sharing/download, template dashboard and authentication flows.
+
+#### Definition of done
+- [ ] Authenticated user without an organiser sees onboarding, not an empty/broken dashboard.
+- [ ] Workspace creation is safe on retry and cannot create a second workspace for the same user.
+- [ ] Existing organiser returns directly to the dashboard.
+- [ ] Owner sees only their own private events and public events permitted by existing RLS.
+- [ ] Create and edit draft flows persist and reload correctly.
+- [ ] A different user cannot edit another organiser's event.
+- [ ] No path in this increment publishes an event.
+- [ ] Loading, empty, validation, conflict and network-error states are present.
+- [ ] Light/dark and mobile/desktop layouts are checked.
+- [ ] Existing routes and DP/editor behaviour remain untouched.
+- [ ] Build and lint are run if the available execution environment permits; limitations are reported honestly.
+
+**Explicit exclusions:** ticket types, inventory, attendee registration, orders, payment gateway, refunds, balances, withdrawals, QR ticket generation, scanning/check-in, referrals, team access, event discovery pages, DP integration changes, deployment, PR creation and merge.
