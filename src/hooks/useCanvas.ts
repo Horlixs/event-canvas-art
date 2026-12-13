@@ -95,12 +95,27 @@ export const useCanvas = () => {
     setSelectedId(null);
   }, []);
 
-  // ── Auto-save to localStorage (debounced) ────────────────────────────
+  // ── Auto-save to localStorage (debounced, with tab-exit protection) ──
   useEffect(() => {
-    const timer = setTimeout(() => {
+    const persistCurrentState = () => {
       saveState({ elements, canvasSize, backgroundColor, backgroundImage, templateName, registrationLink, eventName, isPrivate });
-    }, 500);
-    return () => clearTimeout(timer);
+    };
+
+    const persistWhenHidden = () => {
+      if (document.visibilityState === 'hidden') {
+        persistCurrentState();
+      }
+    };
+
+    const timer = setTimeout(persistCurrentState, 500);
+    document.addEventListener('visibilitychange', persistWhenHidden);
+    window.addEventListener('pagehide', persistCurrentState);
+
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', persistWhenHidden);
+      window.removeEventListener('pagehide', persistCurrentState);
+    };
   }, [elements, canvasSize, backgroundColor, backgroundImage, templateName, registrationLink, eventName, isPrivate]);
 
   const addElement = useCallback((type: ShapeType) => {

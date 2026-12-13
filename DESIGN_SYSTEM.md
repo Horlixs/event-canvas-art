@@ -495,3 +495,36 @@ For each task, keep the change scoped, inspect affected dependencies, and avoid 
 When a new button, card, modal, form, navigation item, or other common interface element is needed anywhere in Dummmy, use the established Dummmy component. Do not invent its appearance again on each page.
 
 **One product. One design language. One reusable component system. No unapproved foreign patterns.**
+
+## 17. Loading, tab-return, and application continuity
+
+### Product requirement
+
+Dummmy should behave like a persistent single-page application during an ordinary browser session. Switching to another tab, minimizing the browser, or returning to the same tab must not deliberately trigger a document navigation or reset the active route and in-memory interface state.
+
+### Required behaviour
+
+- Do not use full-page navigation or `window.location.reload()` for ordinary in-app navigation, tab visibility changes, or routine data refreshes.
+- Keep the existing React application mounted during ordinary tab switches and browser minimization; use React Router navigation for internal routes.
+- Do not treat browser focus/visibility as a reason to refetch every query or remount every page. Refresh only data that is stale or explicitly requires revalidation.
+- Configure TanStack Query defaults deliberately: avoid immediate refetches caused solely by returning focus, use a sensible stale-time policy for non-volatile data, and preserve explicit refresh paths for data that must be current.
+- Keep Supabase authentication session persistence intact. Avoid duplicate session initialization work and avoid redirecting unless an actual OAuth return flow requires it.
+- If the browser or operating system discards a tab under memory pressure, restore the current route and recoverable user work where the existing feature already supports persistence. Do not promise that the browser can never discard a tab.
+- Keep loading indicators local to the data or component being refreshed. Do not replace the entire application shell with a blocking loader when only one section needs data.
+- Do not add a service worker, PWA installation flow, new persistence library, or dependency as part of this repair.
+
+### Scope boundaries
+
+This is a focused application-continuity and loading-behaviour repair. Preserve all existing routes, authentication behaviour, editor/generator workflows, realtime updates, database contracts, and visual design. Do not introduce new product features, backend changes, schema changes, or unrelated refactors.
+
+### Definition of done
+
+- [ ] Returning to a still-live tab does not cause a document reload or route reset.
+- [ ] Returning focus does not trigger unnecessary blanket refetches.
+- [ ] Authenticated sessions remain valid and do not briefly expose incorrect signed-out UI.
+- [ ] Existing editor/generator work remains intact during ordinary tab switches.
+- [ ] Required live data can still refresh through explicit or appropriately scoped mechanisms.
+- [ ] Browser tab discard is handled as a recovery case, not confused with ordinary focus changes.
+- [ ] Existing routes and core interactions remain unchanged.
+- [ ] Build and lint pass, and the relevant tab-return scenarios are manually verified where browser testing is available.
+- [ ] No database, dependency, deployment, or unrelated UI changes are included.
