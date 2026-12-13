@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowRight, CalendarDays, CheckCircle2, CirclePlus, Clock3, Loader2, LogOut, Plus, Sparkles } from "lucide-react";
@@ -52,10 +52,14 @@ export default function OrganizerDashboard() {
   const [displayName, setDisplayName] = useState(
     String(user?.user_metadata?.full_name || "").trim()
   );
-  const [workspaceSlug, setWorkspaceSlug] = useState(
-    slugify(String(user?.user_metadata?.full_name || user?.email?.split("@")[0] || "organizer"))
-  );
+  const [workspaceSlug, setWorkspaceSlug] = useState("");
   const [slugTouched, setSlugTouched] = useState(false);
+  useEffect(() => {
+    if (!user) return;
+    const suggestedName = String(user.user_metadata?.full_name || user.email?.split("@")[0] || "").trim();
+    setDisplayName((current) => current || suggestedName);
+    setWorkspaceSlug((current) => current || slugify(suggestedName || "organizer"));
+  }, [user]);
 
   const organizerQuery = useQuery({
     queryKey: ["organizer", user?.id],
@@ -209,7 +213,7 @@ export default function OrganizerDashboard() {
                 <div className="space-y-2">
                   <Label htmlFor="organizer-slug">Public workspace slug</Label>
                   <div className="flex h-10 items-center rounded-md border bg-muted/40 px-3 text-sm">
-                    <span className="shrink-0 text-muted-foreground">workspace /</span>
+                    <span className="shrink-0 text-muted-foreground">slug /</span>
                     <input id="organizer-slug" value={workspaceSlug} onChange={(event) => {
                       setSlugTouched(true);
                       setWorkspaceSlug(slugify(event.target.value));
