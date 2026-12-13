@@ -17,6 +17,8 @@ const GeneratorPage = lazy(() =>
   import("@/pages/GeneratorPage").then((module) => ({ default: module.GeneratorPage }))
 );
 const Dashboard = lazy(() => import("@/pages/Dashboard"));
+const OrganizerDashboard = lazy(() => import("@/pages/OrganizerDashboard"));
+const OrganizerEventForm = lazy(() => import("@/pages/OrganizerEventForm"));
 const AdminDashboard = lazy(() => import("@/pages/AdminDashboard"));
 const Explore = lazy(() => import("@/pages/Explore"));
 const TemplateDetail = lazy(() => import("@/pages/TemplateDetail"));
@@ -76,6 +78,11 @@ const App = () => {
 
                 {/* User Dashboard */}
                 <Route path="/dashboard" element={<Dashboard />} />
+
+                {/* Organiser workspace and draft event management */}
+                <Route path="/organizer" element={<OrganizerDashboard />} />
+                <Route path="/organizer/events/new" element={<OrganizerEventForm />} />
+                <Route path="/organizer/events/:eventId/edit" element={<OrganizerEventForm />} />
 
                 {/* Admin Dashboard */}
                 <Route path="/admin" element={<AdminDashboard />} />
