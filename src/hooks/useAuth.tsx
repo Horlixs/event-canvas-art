@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { Session, User } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
@@ -13,7 +13,6 @@ interface AuthContextValue {
   signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<{ error: Error | null }>;
   updatePassword: (newPassword: string) => Promise<{ error: Error | null }>;
-  checkEmailProvider: (email: string) => Promise<string | null>;
   needsPasswordReset: boolean;
   isAdmin: boolean;
 }
@@ -28,17 +27,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const adminEmail = (import.meta.env.VITE_ADMIN_EMAIL || 'dhorlixs@gmail.com').toLowerCase();
   const isAdmin = !!(user?.email && user.email.toLowerCase() === adminEmail);
-
-  // Check which auth provider owns an email
-  const checkEmailProvider = useCallback(async (email: string): Promise<string | null> => {
-    try {
-      const { data, error } = await supabase.rpc('get_provider_for_email', { lookup_email: email });
-      if (error) return null;
-      return data as string | null;
-    } catch {
-      return null;
-    }
-  }, []);
 
   // Handle OAuth callback metadata and authentication errors without a second
   // session lookup. The session itself is initialized once in the effect below.
@@ -140,60 +128,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const signInWithEmail = async (email: string, password: string) => {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
-
-    if (error) {
-      // Enhance error: check if this email is registered with a different provider
-      if (error.message === 'Invalid login credentials') {
-        const provider = await checkEmailProvider(email);
-        if (provider === 'google') {
-          return {
-            error: new Error(
-              'This email is registered with Google. Please sign in with Google instead.'
-            ) as Error,
-          };
-        }
-      }
-      return { error: error as Error | null };
-    }
-    return { error: null };
+    return { error: error as Error | null };
   };
 
   const signUpWithEmail = async (email: string, password: string, name?: string) => {
-    // Pre-check: see if an account already exists with a different provider
-    const existingProvider = await checkEmailProvider(email);
-    if (existingProvider === 'google') {
-      return {
-        error: new Error(
-          'This email is already registered with Google. Please sign in with Google instead.'
-        ) as Error,
-      };
-    }
-    if (existingProvider === 'email') {
-      return {
-        error: new Error(
-          'An account with this email already exists. Please sign in instead.'
-        ) as Error,
-      };
-    }
-
-    const { data, error } = await supabase.auth.signUp({
+    const { error } = await supabase.auth.signUp({
       email,
       password,
       options: { data: { full_name: name } },
     });
 
-    if (error) return { error: error as Error | null };
-
-    // Detect fake success (Supabase returns empty identities for existing emails)
-    if (data.user && data.user.identities && data.user.identities.length === 0) {
-      return {
-        error: new Error(
-          'An account with this email already exists. Please sign in instead.'
-        ) as Error,
-      };
-    }
-
-    return { error: null };
+    return { error: error as Error | null };
   };
 
   const signInWithGoogle = async (returnTo?: string) => {
@@ -226,22 +171,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const resetPassword = async (email: string) => {
-    // Check if the account uses Google (no password to reset)
-    const provider = await checkEmailProvider(email);
-    if (provider === 'google') {
-      return {
-        error: new Error(
-          'This account uses Google sign-in. Password reset is not available. Please sign in with Google.'
-        ) as Error,
-      };
-    }
-
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/reset-password`,
     });
 
-    if (error) return { error: error as Error | null };
-    return { error: null };
+    return { error: error as Error | null };
   };
 
   const updatePassword = async (newPassword: string) => {
@@ -264,7 +198,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         signOut,
         resetPassword,
         updatePassword,
-        checkEmailProvider,
         needsPasswordReset,
         isAdmin,
       }}
