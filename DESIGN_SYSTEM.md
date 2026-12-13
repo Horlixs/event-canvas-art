@@ -1118,3 +1118,16 @@ Scope boundary:
 - [ ] Build and lint are run if the available execution environment permits; limitations are reported honestly.
 
 **Explicit exclusions:** ticket types, inventory, attendee registration, orders, payment gateway, refunds, balances, withdrawals, QR ticket generation, scanning/check-in, referrals, team access, event discovery pages, DP integration changes, deployment, PR creation and merge.
+
+
+### Preview build repair — sign-up string syntax (2026-12-13)
+
+**Scope:** Correct the single JSX string-literal syntax error identified by the Vercel Preview build in `src/pages/SignUp.tsx`.
+
+- Preserve the existing generic, non-enumerating sign-up confirmation message and all authentication behaviour.
+- Change only the string quoting/escaping needed for the apostrophe in “you'll”.
+- Do not modify auth logic, UI, dependencies, database schema, environment variables, Vercel project settings, or unrelated files.
+- Verify the exact source diff and run a fresh Vercel Preview build for the corrected commit.
+- Do not deploy to Production, promote a Preview, merge a PR, or alter deployment protection as part of this repair.
+
+**Definition of done:** the source parses and the Vite production build completes successfully; the deployment is explicitly a Preview and the corrected commit is identifiable.
