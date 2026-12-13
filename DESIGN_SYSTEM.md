@@ -1027,3 +1027,38 @@ Deliberately deferred from this first schema increment:
 - These belong to later stages and must not be represented by placeholder columns or counters in Stage 1.
 
 **Migration gate:** the live project has no migration history and no Supabase development branch. The existing historical migration files do not match the complete live schema, and the five security SQL files in the repository were applied directly rather than registered as migration history. Do not run a normal CLI migration push or replay old migrations. The proposed two-table schema has not been applied. Before DDL, choose and document a safe forward-migration workflow that cannot accidentally replay historical files. No schema mutation is authorised by this design note alone.
+
+
+### Stage 1 — organiser and event schema applied (2026-12-13)
+
+The approved two-table foundation has been applied directly to the live Supabase project `ugwrndjpzzfgmklijdjy`.
+
+Created:
+- `public.organizers`: one workspace per auth user, with a private owner identity, public display name and unique slug.
+- `public.events`: organiser-owned event records with lifecycle, visibility, schedule/timezone, location metadata and optional cover image URL.
+
+Security and API access:
+- RLS is enabled on both tables.
+- Owners and the existing platform administrator can manage their records.
+- Anonymous and signed-in public reads are limited to published events with public visibility and the corresponding organiser's non-sensitive public profile.
+- Draft, unlisted and invite-only event records are not exposed to other users.
+- No delete policies or delete grants were added.
+- The broad default table grants inherited at creation were explicitly revoked from PUBLIC, anon and authenticated, then replaced with SELECT for public reads and column-scoped INSERT/UPDATE grants for authenticated users. Authenticated users cannot update event IDs or organiser ownership.
+- service_role retains its existing privileged access.
+- updated_at triggers reuse the previously hardened invoker trigger function.
+
+Validation:
+- Owner transaction test saw all three own probe event states (public, unlisted, draft).
+- Anonymous transaction test saw only the published public event and its organiser.
+- A different authenticated user saw only the published public event and its organiser.
+- Existing administrator test confirmed access to another user's organiser and event.
+- All test rows were inserted inside transactions and rolled back; no test records remain.
+- Grants verified: anon can SELECT only; authenticated table-level INSERT/UPDATE/DELETE are absent; event owner/id columns are not updateable; service_role retains privileged access.
+- TypeScript database types were regenerated from the live public schema and updated in `src/integrations/supabase/types.ts`. Types for client-revoked RPCs were deliberately omitted.
+
+Migration record:
+- Exact normalized SQL is recorded in `supabase/migrations/202612130006_create_organizer_event_foundation.sql`. It documents the directly applied schema and final grants; it is not a Supabase migration-history entry.
+- Historical migrations were not replayed and migration history remains unreconciled.
+
+Scope boundary:
+- No event UI/routes, ticket types, attendee registrations, orders, payments, refunds, QR tickets, check-in, referrals, DP redesign, deployment or merge were included. Those remain subsequent increments.
