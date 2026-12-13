@@ -186,6 +186,11 @@ export default function OrganizerDashboard() {
             </nav>
             <Button variant="ghost" size="sm" onClick={handleSignOut}><LogOut className="mr-2 h-4 w-4" /> Sign out</Button>
           </div>
+          <nav aria-label="Mobile navigation" className="mx-auto flex max-w-6xl gap-5 overflow-x-auto px-5 pb-3 text-xs text-muted-foreground sm:hidden">
+            <Link to="/" className="shrink-0 hover:text-foreground">Home</Link>
+            <Link to="/dashboard" className="shrink-0 hover:text-foreground">Design dashboard</Link>
+            <Link to="/explore" className="shrink-0 hover:text-foreground">Explore</Link>
+          </nav>
         </header>
         <section className="mx-auto grid min-h-[calc(100vh-4rem)] max-w-6xl items-center gap-12 px-5 py-12 lg:grid-cols-[1fr_440px]">
           <div className="max-w-xl">
@@ -256,6 +261,11 @@ export default function OrganizerDashboard() {
             <Button variant="ghost" size="icon" onClick={handleSignOut} aria-label="Sign out"><LogOut className="h-4 w-4" /></Button>
           </div>
         </div>
+        <nav aria-label="Mobile navigation" className="mx-auto flex max-w-6xl gap-5 overflow-x-auto px-5 pb-3 text-xs text-muted-foreground md:hidden">
+          <Link to="/" className="shrink-0 hover:text-foreground">Home</Link>
+          <Link to="/dashboard" className="shrink-0 hover:text-foreground">Design dashboard</Link>
+          <Link to="/explore" className="shrink-0 hover:text-foreground">Explore</Link>
+        </nav>
       </header>
 
       <div className="mx-auto max-w-6xl px-5 py-8 sm:py-10">
