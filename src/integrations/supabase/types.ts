@@ -10,10 +10,66 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "13.0.5"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
+      auth_identity_unlink_audit: {
+        Row: {
+          id: string
+          identity_data: Json | null
+          provider: string | null
+          reason: string | null
+          removed_at: string | null
+          removed_by: string | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          identity_data?: Json | null
+          provider?: string | null
+          reason?: string | null
+          removed_at?: string | null
+          removed_by?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          id?: string
+          identity_data?: Json | null
+          provider?: string | null
+          reason?: string | null
+          removed_at?: string | null
+          removed_by?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          updated_at: string
+          username: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id: string
+          updated_at?: string
+          username?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          updated_at?: string
+          username?: string | null
+        }
+        Relationships: []
+      }
       templates: {
         Row: {
           background_color: string
@@ -23,8 +79,9 @@ export type Database = {
           created_at: string
           creator_name: string | null
           custom_slug: string | null
+          deleted_at: string | null
           downloads: number
-          elements: Json
+          elements: NonNullable<Json>
           event_name: string | null
           id: string
           is_private: boolean
@@ -35,8 +92,8 @@ export type Database = {
           updated_at: string
           user_id: string | null
           views: number
-          deleted_at: string | null
         }
+        ComputedFields: never
         Insert: {
           background_color?: string
           background_image?: string | null
@@ -45,8 +102,9 @@ export type Database = {
           created_at?: string
           creator_name?: string | null
           custom_slug?: string | null
+          deleted_at?: string | null
           downloads?: number
-          elements?: Json
+          elements?: NonNullable<Json>
           event_name?: string | null
           id?: string
           is_private?: boolean
@@ -57,7 +115,6 @@ export type Database = {
           updated_at?: string
           user_id?: string | null
           views?: number
-          deleted_at?: string | null
         }
         Update: {
           background_color?: string
@@ -67,8 +124,9 @@ export type Database = {
           created_at?: string
           creator_name?: string | null
           custom_slug?: string | null
+          deleted_at?: string | null
           downloads?: number
-          elements?: Json
+          elements?: NonNullable<Json>
           event_name?: string | null
           id?: string
           is_private?: boolean
@@ -79,7 +137,6 @@ export type Database = {
           updated_at?: string
           user_id?: string | null
           views?: number
-          deleted_at?: string | null
         }
         Relationships: []
       }
@@ -89,50 +146,35 @@ export type Database = {
     }
     Functions: {
       check_email_exists_for_other_user: {
-        Args: {
-          check_email: string
-          exclude_user_id: string
-        }
-        Returns: string | null
+        Args: { check_email: string; exclude_user_id: string }
+        Returns: string
       }
       cleanup_duplicate_user: {
-        Args: {
-          target_user_id: string
-          target_email: string
-        }
+        Args: { target_email: string; target_user_id: string }
         Returns: boolean
       }
+      empty_trash: { Args: Record<PropertyKey, never>; Returns: number }
       get_provider_for_email: {
-        Args: {
-          lookup_email: string
-        }
-        Returns: string | null
+        Args: { lookup_email: string }
+        Returns: string
       }
-      soft_delete_template: {
-        Args: {
-          p_template_id: string
-        }
-        Returns: boolean
+      has_role: { Args: { p_role: string; p_uid: string }; Returns: boolean }
+      increment_template_stat: {
+        Args: { amount?: number; stat_name: string; template_slug: string }
+        Returns: undefined
       }
-      restore_template: {
-        Args: {
-          p_template_id: string
-        }
-        Returns: boolean
-      }
+      is_admin:
+        | { Args: Record<PropertyKey, never>; Returns: boolean }
+        | { Args: { p_uid: string }; Returns: boolean }
       permanent_delete_template: {
-        Args: {
-          p_template_id: string
-        }
+        Args: { p_template_id: string }
         Returns: boolean
       }
-      purge_expired_trash: {
-        Args: Record<PropertyKey, never>
-        Returns: number
-      }
-      empty_trash: {
-        Args: Record<PropertyKey, never>
-        Returns: number
+      purge_expired_trash: { Args: Record<PropertyKey, never>; Returns: number }
+      restore_template: { Args: { p_template_id: string }; Returns: boolean }
+      soft_delete_template: {
+        Args: { p_template_id: string }
+        Returns: boolean
       }
     }
     Enums: {
@@ -152,12 +194,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -181,11 +223,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -206,11 +248,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -231,11 +273,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -248,11 +290,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
