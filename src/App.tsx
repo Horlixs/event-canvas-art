@@ -1,5 +1,7 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Loader2 } from "lucide-react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -7,19 +9,22 @@ import { AuthProvider } from "@/hooks/useAuth";
 import { ThemeProvider } from "@/hooks/useTheme";
 import { FloatingThemeButton } from "@/components/FloatingThemeButton";
 
-// Pages
-import Homepage from "@/pages/HomePage";
-import Index from "./pages/Index"; // The Creator/Editor
-import { GeneratorPage } from "@/pages/GeneratorPage"; // Import your Generator component
-import Dashboard from "@/pages/Dashboard";
-import AdminDashboard from "@/pages/AdminDashboard";
-import Explore from "@/pages/Explore";
-import TemplateDetail from "@/pages/TemplateDetail";
-import SignIn from "@/pages/SignIn";
-import SignUp from "@/pages/SignUp";
-import ForgotPassword from "@/pages/ForgotPassword";
-import ResetPassword from "@/pages/ResetPassword";
-import NotFound from "@/pages/NotFound";
+// Load route modules only when their route is visited. The editor and generator
+// have heavier dependencies and should not delay the public homepage.
+const Homepage = lazy(() => import("@/pages/HomePage"));
+const Index = lazy(() => import("./pages/Index"));
+const GeneratorPage = lazy(() =>
+  import("@/pages/GeneratorPage").then((module) => ({ default: module.GeneratorPage }))
+);
+const Dashboard = lazy(() => import("@/pages/Dashboard"));
+const AdminDashboard = lazy(() => import("@/pages/AdminDashboard"));
+const Explore = lazy(() => import("@/pages/Explore"));
+const TemplateDetail = lazy(() => import("@/pages/TemplateDetail"));
+const SignIn = lazy(() => import("@/pages/SignIn"));
+const SignUp = lazy(() => import("@/pages/SignUp"));
+const ForgotPassword = lazy(() => import("@/pages/ForgotPassword"));
+const ResetPassword = lazy(() => import("@/pages/ResetPassword"));
+const NotFound = lazy(() => import("@/pages/NotFound"));
 
 // Keep cached server data across ordinary focus changes instead of immediately
 // refetching every active query when the user returns to the tab.
@@ -35,6 +40,16 @@ const queryClient = new QueryClient({
   },
 });
 
+const RouteLoadingState = () => (
+  <div
+    role="status"
+    aria-label="Loading page"
+    className="min-h-screen flex items-center justify-center bg-background text-muted-foreground"
+  >
+    <Loader2 className="h-5 w-5 animate-spin" />
+  </div>
+);
+
 const App = () => {
   return (
     <ThemeProvider>
@@ -45,36 +60,38 @@ const App = () => {
             <Sonner position="bottom-center" />
             <FloatingThemeButton />
 
-            <Routes>
-              <Route path="/" element={<Homepage />} />
+            <Suspense fallback={<RouteLoadingState />}>
+              <Routes>
+                <Route path="/" element={<Homepage />} />
 
-              {/* Auth Pages */}
-              <Route path="/signin" element={<SignIn />} />
-              <Route path="/signup" element={<SignUp />} />
-              <Route path="/forgot-password" element={<ForgotPassword />} />
-              <Route path="/reset-password" element={<ResetPassword />} />
+                {/* Auth Pages */}
+                <Route path="/signin" element={<SignIn />} />
+                <Route path="/signup" element={<SignUp />} />
+                <Route path="/forgot-password" element={<ForgotPassword />} />
+                <Route path="/reset-password" element={<ResetPassword />} />
 
-              {/* Create New Designs */}
-              <Route path="/create" element={<Index />} />
-              <Route path="/edit/:slug" element={<Index />} />
+                {/* Create New Designs */}
+                <Route path="/create" element={<Index />} />
+                <Route path="/edit/:slug" element={<Index />} />
 
-              {/* User Dashboard */}
-              <Route path="/dashboard" element={<Dashboard />} />
+                {/* User Dashboard */}
+                <Route path="/dashboard" element={<Dashboard />} />
 
-              {/* Admin Dashboard */}
-              <Route path="/admin" element={<AdminDashboard />} />
+                {/* Admin Dashboard */}
+                <Route path="/admin" element={<AdminDashboard />} />
 
-              {/* Explore all templates */}
-              <Route path="/explore" element={<Explore />} />
+                {/* Explore all templates */}
+                <Route path="/explore" element={<Explore />} />
 
-              {/* View & Customize Published Designs */}
-              <Route path="/dp/:slug" element={<GeneratorPage />} />
+                {/* View & Customize Published Designs */}
+                <Route path="/dp/:slug" element={<GeneratorPage />} />
 
-              {/* Template Detail / Analytics Page */}
-              <Route path="/template/:slug" element={<TemplateDetail />} />
+                {/* Template Detail / Analytics Page */}
+                <Route path="/template/:slug" element={<TemplateDetail />} />
 
-              <Route path="*" element={<NotFound />} />
-            </Routes>
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
           </TooltipProvider>
         </AuthProvider>
       </QueryClientProvider>
