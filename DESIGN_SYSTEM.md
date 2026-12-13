@@ -825,3 +825,20 @@ The approved live Supabase batch has been applied directly and verified:
 - The migration SQL is recorded in supabase/migrations/202612130003_harden_template_visibility_and_rpcs.sql. It was applied directly because the live project still has no migration history; this repository file is an audit record, not a claim that Supabase migration history was populated.
 
 This batch did not modify profiles, admin identity, get_provider_for_email, auth_identity_unlink_audit, event schemas, payments, or other application functionality. No deployment or merge was triggered. Continue the remaining Stage 0 audit separately before creating event-domain tables.
+
+
+### Stage 0 — admin/profile and auth-enumeration hardening scope (2026-12-13)
+
+Before event-domain implementation, the next bounded security pass covers only the existing admin/profile and authentication surfaces:
+
+1. Narrow profiles SELECT access to the signed-in user's own row or the existing database-recognised administrator. Preserve the existing admin dashboard's all-user profile view for that administrator.
+2. Make the frontend admin route/menu checks use one shared useAuth().isAdmin decision, rather than independently comparing VITE_ADMIN_EMAIL. The existing administrator identity remains unchanged in this pass; no new role-management system or additional administrators are introduced.
+3. Remove the client dependency on get_provider_for_email(text) and replace provider-specific account-existence/provider messages with generic authentication responses. Sign-up and password-reset responses must not disclose whether an email exists or which provider it uses. Keep Google and email/password sign-in paths intact.
+4. After verifying there are no remaining application call sites, revoke client-role execution of get_provider_for_email(text). Keep the existing database admin predicate available where RLS policies require it. Review unused parameterised role-check RPCs separately for public enumeration exposure.
+
+Implementation boundaries:
+- Expected application files: src/hooks/useAuth.tsx, src/pages/AdminDashboard.tsx, src/pages/HomePage.tsx, plus only auth UI files if their existing response copy needs adjustment.
+- Expected database change: the profiles SELECT policy and, only after call-site verification, grants for the unused provider-lookup RPC and unused parameterised role-check RPCs.
+- Do not change admin identity, user profile creation, profile columns, OAuth configuration, password policy, or existing DP/design-editor functionality.
+- No event tables, ticketing/payment changes, deployment, production release, or PR merge are included.
+- Verify the profile access matrix (anonymous: none; authenticated non-admin: own row only; current admin: all profiles), admin route consistency, and generic sign-up/sign-in/reset responses before considering this pass complete.
