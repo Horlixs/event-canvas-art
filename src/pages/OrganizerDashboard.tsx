@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, CalendarDays, CheckCircle2, CirclePlus, Clock3, Loader2, LogOut, Plus, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarDays, CheckCircle2, CirclePlus, Clock3, Compass, Home, LayoutDashboard, Loader2, LogOut, Plus, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
@@ -179,6 +179,11 @@ export default function OrganizerDashboard() {
         <header className="border-b bg-background/90">
           <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
             <Link to="/" className="text-lg font-semibold tracking-tight">Dummmy<span className="text-primary">.</span></Link>
+            <nav aria-label="Main navigation" className="hidden items-center gap-4 text-sm text-muted-foreground sm:flex">
+              <Link to="/" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"><Home className="h-4 w-4" /> Home</Link>
+              <Link to="/dashboard" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"><LayoutDashboard className="h-4 w-4" /> Designs</Link>
+              <Link to="/explore" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"><Compass className="h-4 w-4" /> Explore</Link>
+            </nav>
             <Button variant="ghost" size="sm" onClick={handleSignOut}><LogOut className="mr-2 h-4 w-4" /> Sign out</Button>
           </div>
         </header>
@@ -242,8 +247,12 @@ export default function OrganizerDashboard() {
             <span className="hidden text-muted-foreground sm:inline">/</span>
             <span className="hidden text-sm font-medium sm:inline">Organiser</span>
           </div>
+          <nav aria-label="Main navigation" className="hidden items-center gap-4 text-sm text-muted-foreground md:flex">
+            <Link to="/" className="transition-colors hover:text-foreground">Home</Link>
+            <Link to="/dashboard" className="transition-colors hover:text-foreground">Designs</Link>
+            <Link to="/explore" className="transition-colors hover:text-foreground">Explore</Link>
+          </nav>
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" asChild><Link to="/dashboard">Design dashboard</Link></Button>
             <Button variant="ghost" size="icon" onClick={handleSignOut} aria-label="Sign out"><LogOut className="h-4 w-4" /></Button>
           </div>
         </div>
@@ -297,14 +306,32 @@ export default function OrganizerDashboard() {
                 <span>Event</span><span>Status</span><span>Date</span><span className="text-right">Updated</span>
               </div>
               <div className="divide-y">
-                {events.map((event) => (
-                  <Link key={event.id} to={event.status === "draft" ? `/organizer/events/${event.id}/edit` : "/organizer"} className="grid gap-2 px-5 py-4 transition-colors hover:bg-muted/30 sm:grid-cols-[minmax(0,1fr)_150px_170px_110px] sm:items-center sm:gap-4">
-                    <div className="min-w-0"><p className="truncate text-sm font-medium">{event.title}</p><p className="mt-1 text-xs text-muted-foreground">{event.city || (event.location_type === "online" ? "Online event" : "Location to be added")}</p></div>
-                    <div><span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium capitalize ${statusStyles[event.status] || statusStyles.draft}`}>{event.status}</span></div>
-                    <p className="text-xs text-muted-foreground">{formatDate(event.starts_at)}</p>
-                    <p className="text-xs text-muted-foreground sm:text-right">{new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(new Date(event.updated_at))}</p>
-                  </Link>
-                ))}
+                {events.map((event) => {
+                  const eventContent = (
+                    <>
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium">{event.title}</p>
+                        <p className="mt-1 text-xs text-muted-foreground">{event.city || (event.location_type === "online" ? "Online event" : "Location to be added")}</p>
+                      </div>
+                      <div><span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium capitalize ${statusStyles[event.status] || statusStyles.draft}`}>{event.status}</span></div>
+                      <p className="text-xs text-muted-foreground">{formatDate(event.starts_at)}</p>
+                      <div className="flex items-center justify-between gap-2 sm:justify-end">
+                        <p className="text-xs text-muted-foreground">{new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(new Date(event.updated_at))}</p>
+                        {event.status === "draft" ? <span className="inline-flex items-center gap-1 text-xs font-medium text-primary">Continue editing <ArrowRight className="h-3.5 w-3.5" /></span> : <span className="text-[11px] text-muted-foreground">Management tools coming next</span>}
+                      </div>
+                    </>
+                  );
+                  const className = "grid gap-2 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_150px_170px_180px] sm:items-center sm:gap-4";
+                  return event.status === "draft" ? (
+                    <Link key={event.id} to={`/organizer/events/${event.id}/edit`} aria-label={`Continue editing ${event.title}`} className={`${className} transition-colors hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary`}>
+                      {eventContent}
+                    </Link>
+                  ) : (
+                    <div key={event.id} className={`${className} bg-muted/10`}>
+                      {eventContent}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}
