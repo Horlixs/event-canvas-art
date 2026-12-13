@@ -990,3 +990,40 @@ The first event-domain increment is deliberately limited to organiser identity a
 - Event creation/editing works without changing existing template workflows.
 - Database types are regenerated from the verified live schema after the approved schema change.
 - No ticketing/payment/registration/check-in behavior is implied by the Stage 1 UI.
+
+
+### Stage 1 — proposed initial database contract (design only; not yet applied)
+
+The first additive schema increment is proposed as two tables only:
+
+**public.organizers**
+- id uuid primary key, also the owning auth.users.id (one organiser workspace per account in the MVP).
+- display_name text not null.
+- slug text not null unique, lowercase URL-safe format.
+- created_at and updated_at timestamptz.
+- No email, phone, bank details, payout details, or other private contact fields in this public-facing row.
+
+**public.events**
+- id uuid primary key.
+- organizer_id uuid not null references public.organizers(id) with deletion restricted.
+- slug text not null unique, lowercase URL-safe format.
+- title text not null; optional summary, description and category.
+- status constrained to draft, published, paused, cancelled, archived.
+- visibility constrained to public, unlisted, invite_only.
+- starts_at and ends_at timestamptz (nullable while drafting), with end-after-start validation when both exist.
+- timezone text not null, default Africa/Lagos; application validates it as an IANA timezone.
+- location_type constrained to in_person, online, hybrid; optional venue_name, venue_address, city, country_code.
+- optional cover_image_url; event media gallery/storage policies are a later increment.
+- created_at, updated_at and published_at timestamps.
+
+RLS contract:
+- Organiser rows: owner and platform admin can read/update; a limited public read is allowed only for organisers attached to published public events. No private contact details are stored in this table.
+- Event rows: owner and platform admin can manage all lifecycle states. Anonymous and ordinary public reads are limited to published events with visibility=public. Unlisted and invite_only rows remain private until a dedicated controlled-access mechanism is implemented.
+- Insert requires organizer_id = auth.uid(). Updates cannot transfer ownership or bypass allowed lifecycle values.
+- Explicit SELECT/INSERT/UPDATE grants for the intended API roles are applied only alongside RLS. No broad DELETE grant or policy is added in this first increment.
+
+Deliberately deferred from this first schema increment:
+- Ticket types, inventory, registration windows, capacity, attendee forms, orders, payment attempts, provider webhooks, fees, refunds, withdrawals, QR credentials, check-in, invitations, referrals, team memberships and event media galleries.
+- These belong to later stages and must not be represented by placeholder columns or counters in Stage 1.
+
+**Migration gate:** the live project has no migration history and no Supabase development branch. The existing historical migration files do not match the complete live schema, and the five security SQL files in the repository were applied directly rather than registered as migration history. Do not run a normal CLI migration push or replay old migrations. The proposed two-table schema has not been applied. Before DDL, choose and document a safe forward-migration workflow that cannot accidentally replay historical files. No schema mutation is authorised by this design note alone.
