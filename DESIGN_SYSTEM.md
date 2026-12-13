@@ -905,3 +905,26 @@ Planned changes:
 4. Verify function ACLs/search_path and trigger attachment/enabled state after applying. Do not invoke the Google identity trigger directly or simulate user creation in production.
 
 This pass does not touch Auth leaked-password protection, other RPC permissions, event schema, app code, deployment, merge, or production release. The Auth password-protection setting remains a separately scoped review item.
+
+
+### Stage 0 — trigger-function hardening applied and verified (2026-12-13)
+
+Applied the scoped production changes:
+
+- Revoked PUBLIC, anon and authenticated EXECUTE on public.handle_new_user() and public.prevent_google_link(). Existing postgres ownership and service_role execution remain.
+- Set an empty search_path on all four reviewed trigger functions: handle_new_user(), prevent_google_link(), set_template_user_id(), and update_updated_at_column().
+- Fully qualified referenced objects/functions under the empty search path (public.profiles, auth.uid(), and pg_catalog.now()).
+- Did not change function business logic, trigger conditions, trigger definitions, profile creation fields, Google identity checks, template ownership assignment, or timestamp behavior.
+- Left storage.update_updated_at_column() untouched; it is a separate function attached to the Storage objects table and was outside this scope.
+
+Verification:
+- anon and authenticated execution are false for handle_new_user() and prevent_google_link(); service_role execution remains true.
+- All four reviewed functions now have search_path set to empty.
+- All four attached triggers remain present and enabled (tgenabled = O).
+- Supabase Security Advisor no longer reports mutable search_path for these four functions. The remaining advisor findings concern intentionally callable application RPCs and disabled leaked-password protection; these are separately scoped and unchanged.
+- No production insert/update or auth identity operation was performed to exercise triggers, avoiding test mutations to live user/template data.
+
+Migration record:
+- Exact applied SQL is recorded in supabase/migrations/202612130005_harden_trigger_function_execution_and_search_path.sql. It was applied directly because the live project still has no migration history; the repository file is an audit record, not a populated Supabase migration-history entry.
+
+No application code, Auth settings, event schema, DP/design-editor functionality, deployment, merge, or production release was changed.
