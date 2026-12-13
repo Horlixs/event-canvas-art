@@ -258,6 +258,7 @@ export default function OrganizerDashboard() {
             <Link to="/" className="transition-colors hover:text-foreground">Home</Link>
             <Link to="/dashboard" className="transition-colors hover:text-foreground">Designs</Link>
             <Link to="/explore" className="transition-colors hover:text-foreground">Explore</Link>
+            <Link to="/create" className="transition-colors hover:text-foreground">Create design</Link>
           </nav>
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" onClick={handleSignOut} aria-label="Sign out"><LogOut className="h-4 w-4" /></Button>
