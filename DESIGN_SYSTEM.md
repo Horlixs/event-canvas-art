@@ -553,6 +553,28 @@ The current live application and database audit establishes the following baseli
 
 Do not infer that an empty migration-history response means the live database is empty or safe to rebuild. Do not replay existing migration files against the live project without a verified baseline and a reviewed reconciliation plan.
 
+### Read-only backend audit snapshot
+
+The following findings were confirmed against the connected Supabase project during the initial Stage 0 review. They are recorded here to prevent future implementation from assuming the repository and live database are already in sync.
+
+**Schema and migration tracking**
+- Live public tables: `templates`, `profiles`, and `auth_identity_unlink_audit`.
+- Live event/ticketing tables: none.
+- Repository migration files present at the time of review: four SQL files under `supabase/migrations/`.
+- Supabase migration listing: empty. No migration-tracking tables were found in the inspected `supabase_migrations` or `supabase_internal` schemas.
+- `auth_identity_unlink_audit` exists live but has no matching migration file in the repository.
+- No public views or Storage buckets were found in the inspected project.
+- Existing functions and triggers include auth/profile creation, identity-provider restrictions, template ownership, template timestamps, admin checks, template trash/restore/purge, and template-stat updates. These are part of the existing application contract and must not be recreated or removed casually.
+
+**Access-control findings requiring remediation design**
+- `profiles` has an authenticated SELECT policy with an unrestricted `USING (true)` condition. The table includes email addresses. Before tightening this policy, inspect every profile lookup in the application and replace any legitimate cross-user display need with a minimal, non-sensitive profile projection or a narrowly authorised server-side path.
+- `templates` has a public SELECT policy that permits every non-deleted row but does not include `is_private = false`. The application gallery filters private templates in its query, but client-side filtering is not an access-control boundary. A known private template slug may therefore remain readable through the Data API.
+- Several template policies overlap. PostgreSQL combines permissive policies with OR, so retaining a restrictive policy does not neutralise a broader permissive policy. The complete policy set must be reviewed together.
+- `auth_identity_unlink_audit` has RLS enabled but also has broad table grants and multiple overlapping policies. Its intended write/read actors and JWT claim assumptions need verification.
+- Multiple public-schema functions are SECURITY DEFINER. Their function bodies, search paths, execution grants, caller checks, and intended public exposure must be reviewed individually. In particular, account-provider lookup and template-stat mutation endpoints deserve an abuse/privacy review before being treated as safe public APIs.
+
+These are audit findings, not permission to modify production. Before remediation, map each affected policy/function to its actual application call sites, prepare a reversible migration, test the expected anonymous/owner/other-user/admin access matrix, and verify the result against the live schema.
+
 ### Foundational product domains
 
 The following are conceptual domains, not approval to create tables immediately. Exact table names, columns, constraints, and relationships must be finalised after the migration and schema reconciliation stage.
