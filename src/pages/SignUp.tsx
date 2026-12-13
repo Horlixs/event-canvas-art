@@ -37,7 +37,7 @@ const SignUp: React.FC = () => {
       if (error) {
         setError(error.message);
       } else {
-        setSuccessMessage('If sign-up can be completed for this address, you'll receive a confirmation email shortly.');
+        setSuccessMessage("If sign-up can be completed for this address, you'll receive a confirmation email shortly.");
       }
     } catch {
       setError('Something went wrong. Please try again.');
