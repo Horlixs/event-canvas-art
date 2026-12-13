@@ -207,9 +207,9 @@ export default function OrganizerDashboard() {
                   }} placeholder="e.g. The Creative Collective" maxLength={100} required />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="organizer-slug">Workspace URL</Label>
+                  <Label htmlFor="organizer-slug">Public workspace slug</Label>
                   <div className="flex h-10 items-center rounded-md border bg-muted/40 px-3 text-sm">
-                    <span className="shrink-0 text-muted-foreground">dummmy.com/o/</span>
+                    <span className="shrink-0 text-muted-foreground">workspace /</span>
                     <input id="organizer-slug" value={workspaceSlug} onChange={(event) => {
                       setSlugTouched(true);
                       setWorkspaceSlug(slugify(event.target.value));
