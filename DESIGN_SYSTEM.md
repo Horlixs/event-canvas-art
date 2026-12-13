@@ -928,3 +928,65 @@ Migration record:
 - Exact applied SQL is recorded in supabase/migrations/202612130005_harden_trigger_function_execution_and_search_path.sql. It was applied directly because the live project still has no migration history; the repository file is an audit record, not a populated Supabase migration-history entry.
 
 No application code, Auth settings, event schema, DP/design-editor functionality, deployment, merge, or production release was changed.
+
+
+### Stage 0 — security baseline closeout (2026-12-13)
+
+The approved production security passes are complete for the scoped findings:
+
+- Private template visibility is enforced by RLS.
+- Template-stat increments are restricted to one per request and the existing allowlisted stat names.
+- Anonymous execution is revoked from the unused trash/auth RPCs; required signed-in trash workflows remain.
+- Profile reads are limited to the current user or the existing administrator.
+- Frontend administrator checks share the authentication context decision.
+- Email-provider enumeration has been removed from application auth flows and the unused lookup RPC is no longer executable by client roles.
+- Trigger-only functions have unnecessary client execution grants removed and all four reviewed trigger functions use an empty search_path.
+
+Remaining accepted/deferred items:
+- Supabase Auth leaked-password protection is disabled. The connected Supabase organisation is on the Free plan, while current Supabase documentation says this control is available on Pro and above. Do not attempt to enable it or change billing in this scope. Revisit only if the project is upgraded and the user approves the setting change.
+- The remaining Security Advisor findings for increment_template_stat() and is_admin() are intentionally callable to preserve public template analytics and the public-template RLS admin predicate. Their current function bodies were reviewed: stat mutation accepts exactly one increment and an allowlisted stat; is_admin() returns only a boolean for the caller's own auth identity.
+- Authenticated trash RPCs retain owner/admin checks in their bodies; purge_expired_trash() returns without deleting for non-admin callers. Keep these functions individually reviewed rather than mass-revoking all SECURITY DEFINER functions.
+- The current administrator email remains hard-coded in the database is_admin() function. Role-table migration is a later, separately designed task; do not create new admin identities as part of Stage 1.
+
+The live database still has no populated migration history. All 5 security migration files in the repository are audit records of directly applied forward changes, not proof that Supabase migration history has been reconciled. Do not replay legacy SQL migrations. Before event schema DDL, establish a safe migration workflow for new isolated objects and record the live baseline without rewriting history.
+
+### Stage 1 — event and organiser foundation: implementation contract
+
+The first event-domain increment is deliberately limited to organiser identity and event lifecycle. It does not include ticket types, attendee registrations, orders, payments, QR tickets, check-in, referrals, or redesign of existing template experiences.
+
+**Organiser model**
+- Create a distinct organiser record linked to an authenticated Dummmy account; do not overload profiles or templates.
+- MVP ownership is one organiser workspace per account. A later membership model can add staff/team access without changing event ownership semantics.
+- Organiser display name and public slug are distinct from the account email. Contact email is private and must not be exposed through public event reads.
+- Organiser data is readable and editable only by its owner and authorised platform administrators, except a deliberately limited public organiser projection when public event pages are implemented.
+
+**Event model**
+- Each event belongs to exactly one organiser.
+- Event identity includes a stable UUID and unique public slug; title, summary, description, category, timezone, start/end timestamps, location mode and safe public location details, optional cover image, pricing mode, currency, registration window, visibility, lifecycle status, and audit timestamps.
+- Lifecycle values: draft, published, paused, cancelled, archived. Publishing requires the minimum event information to be valid; editing a published event must not silently reset its status.
+- Visibility values: public, unlisted, invite-only. Public discovery later lists only published public events. Unlisted events are reachable by a known URL but omitted from discovery. Invite-only access requires a separate invitation/authorisation mechanism before registration is built.
+- Pricing mode is free or paid, but Stage 1 stores only the event policy. It must not accept payments or create ticket/order records.
+- Store timestamps as timestamptz and retain an IANA timezone identifier for display and date-boundary calculations. Currency is an ISO 4217 code; monetary ticket prices will be stored in integer minor units in the ticketing stage.
+- Event cancellation and archive are lifecycle states, not hard deletion. Draft deletion, if supported, must be owner-scoped and auditable.
+
+**Access control**
+- Organiser owners can create, read, update and manage only their own organiser/events.
+- Platform administrators retain authorised operational access.
+- Anonymous/public reads must return only published, non-invite-only event information. Public event access must not expose organiser contact email, private online access details, attendee data, or unpublished content.
+- RLS is mandatory for every exposed table. New public-schema tables require deliberate Data API exposure and explicit grants; do not rely on automatic exposure/grants.
+- Enforce ownership and state transitions in database policies/constraints or trusted server-side operations, not only in the UI.
+- Avoid broad SECURITY DEFINER RPCs. Use ordinary RLS-backed operations wherever possible.
+
+**Integration boundaries**
+- Keep templates and events separate. A template may optionally be linked to an event as a design asset, but template event_name and registration_link are not the event record.
+- Existing design editor, DP generator, published designs, template Explore, template detail, and current user dashboard remain intact. Event routes and organiser dashboard are additive.
+- The existing DP generator remains a promotional graphic capability; it is not proof of event registration, payment, ticket validity, or admission.
+
+**Stage 1 completion criteria**
+- An authenticated user can create and manage their organiser workspace and draft events.
+- Organiser ownership is enforced by RLS and tested against another authenticated user and the existing admin.
+- Event publish/pause/cancel/archive transitions are explicit and validated.
+- Public/anonymous reads cannot access drafts, invite-only event data, organiser contact details, or private operational fields.
+- Event creation/editing works without changing existing template workflows.
+- Database types are regenerated from the verified live schema after the approved schema change.
+- No ticketing/payment/registration/check-in behavior is implied by the Stage 1 UI.
