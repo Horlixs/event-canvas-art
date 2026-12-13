@@ -44,6 +44,8 @@ type OrganizerEvent = {
 const slugify = (value: string) =>
   value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70);
 
+const formatUpdated = (value: string) => new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(new Date(value));
+
 const formatDate = (value: string | null) => {
   if (!value) return "Date not set";
   return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
@@ -202,7 +204,7 @@ export default function OrganizerDashboard() {
             events.length === 0 ? <OrganizerEmptyState title="Your first event starts here" description="Create a draft with the essential details. You can refine it before publishing." action={<Button className="org-action org-action--primary" asChild><Link to="/organizer/events/new"><Plus className="org-icon" />Create your first event</Link></Button>} /> :
             <OrganizerSurface flat>
               <div className="org-event-head"><span>Event</span><span>Status</span><span>Date</span><span className="org-event-head-end">Updated / action</span></div>
-              {events.map((event) => <OrganizerEventRow key={event.id} event={event} formatDate={formatDate} onEdit={\`/organizer/events/\${event.id}/edit\`} />)}
+              {events.map((event) => <OrganizerEventRow key={event.id} event={event} formatDate={formatDate} formatUpdated={formatUpdated} onEdit={"/organizer/events/" + event.id + "/edit"} />)}
             </OrganizerSurface>
           }
         </section>

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, ReactEventHandler } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CalendarDays, Check, Compass, Home, LayoutDashboard, Loader2, LogOut, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -21,7 +21,7 @@ export function OrganizerTopBar({ onSignOut, back = false }: { onSignOut?: () =>
 }
 
 export function OrganizerBreadcrumbs({ current, includeHome = true }: { current: string; includeHome?: boolean }) {
-  return <nav aria-label="Breadcrumb" className="org-breadcrumbs">{includeHome && <><Link to="/">Home</Link><span aria-hidden="true">/</span></>}<Link to="/organizer">Organiser</Link><span aria-hidden="true">/</span><span aria-current="page" className="font-medium text-[hsl(var(--org-text))]">{current}</span></nav>;
+  return <nav aria-label="Breadcrumb" className="org-breadcrumbs">{includeHome && <><Link to="/">Home</Link><span aria-hidden="true">/</span></>}<Link to="/organizer">Organiser</Link><span aria-hidden="true">/</span><span aria-current="page" className="org-breadcrumb-current">{current}</span></nav>;
 }
 
 export function OrganizerPageHeader({ eyebrow, title, description, action }: { eyebrow?: string; title: string; description?: string; action?: ReactNode }) {
@@ -42,7 +42,7 @@ export function OrganizerMetric({ label, value, icon: Icon }: { label: string; v
 
 export function OrganizerStatus({ status }: { status: string }) {
   const key = ["published", "paused", "cancelled", "archived", "draft"].includes(status) ? status : "draft";
-  return <span className={\`org-status org-status--\${key}\`}>{status}</span>;
+  return <span className={"org-status org-status--" + key}>{status}</span>;
 }
 
 export function OrganizerLoadingState() {
@@ -57,9 +57,9 @@ export function OrganizerEmptyState({ title, description, action }: { title: str
   return <div className="org-surface org-empty"><span className="org-empty-icon"><CalendarDays className="org-icon" /></span><h3 className="org-empty-title">{title}</h3><p className="org-empty-copy">{description}</p>{action && <div className="org-empty-action">{action}</div>}</div>;
 }
 
-export function OrganizerEventRow({ event, formatDate, onEdit }: { event: { id: string; title: string; status: string; starts_at: string | null; updated_at: string; location_type: string; city: string | null }; formatDate: (value: string | null) => string; onEdit: string }) {
-  const content = <><div className="min-w-0"><p className="org-event-title">{event.title}</p><p className="org-event-subtitle">{event.city || (event.location_type === "online" ? "Online event" : "Location to be added")}</p></div><div><OrganizerStatus status={event.status} /></div><p className="org-event-meta">{formatDate(event.starts_at)}</p><div className="org-event-action">{event.status === "draft" ? <>Continue editing <ArrowRight className="org-icon" /></> : <span className="org-event-disabled">Editing is available for drafts only</span>}</div></>;
-  return event.status === "draft" ? <Link to={onEdit} aria-label={\`Continue editing \${event.title}\`} className="org-event-row">{content}</Link> : <div className="org-event-row">{content}</div>;
+export function OrganizerEventRow({ event, formatDate, formatUpdated, onEdit }: { event: { id: string; title: string; status: string; starts_at: string | null; updated_at: string; location_type: string; city: string | null }; formatDate: (value: string | null) => string; formatUpdated: (value: string) => string; onEdit: string }) {
+  const content = <><div className="org-event-copy"><p className="org-event-title">{event.title}</p><p className="org-event-subtitle">{event.city || (event.location_type === "online" ? "Online event" : "Location to be added")}</p></div><div><OrganizerStatus status={event.status} /></div><p className="org-event-meta">{formatDate(event.starts_at)}</p><div className="org-event-action"><span className="org-event-updated">{formatUpdated(event.updated_at)}</span>{event.status === "draft" ? <span className="org-event-action-copy">Continue editing <ArrowRight className="org-icon" /></span> : <span className="org-event-disabled">Drafts only</span>}</div></>;
+  return event.status === "draft" ? <Link to={onEdit} aria-label={"Continue editing " + event.title} className="org-event-row">{content}</Link> : <div className="org-event-row">{content}</div>;
 }
 
 export function OrganizerFormProgress({ completed, percent, sections }: { completed: number; percent: number; sections: { label: string; complete: boolean }[] }) {
@@ -75,10 +75,10 @@ export function OrganizerFormSection({ id, title, description, icon: Icon, child
 }
 
 export function OrganizerField({ label, htmlFor, hint, required, children }: { label: string; htmlFor?: string; hint?: string; required?: boolean; children: ReactNode }) {
-  return <div className="org-field">{htmlFor ? <label className="org-field-label" htmlFor={htmlFor}>{label}{required && <span className="org-required">*</span>}</label> : <span className="org-field-label">{label}{required && <span className="ml-1 text-[hsl(var(--org-danger))]">*</span>}</span>}{children}{hint && <p className="org-field-hint">{hint}</p>}</div>;
+  return <div className="org-field">{htmlFor ? <label className="org-field-label" htmlFor={htmlFor}>{label}{required && <span className="org-required">*</span>}</label> : <span className="org-field-label">{label}{required && <span className="org-required">*</span>}</span>}{children}{hint && <p className="org-field-hint">{hint}</p>}</div>;
 }
 
-export function OrganizerCoverPreview({ src, onError }: { src: string; onError: React.ReactEventHandler<HTMLImageElement> }) {
+export function OrganizerCoverPreview({ src, onError }: { src: string; onError: ReactEventHandler<HTMLImageElement> }) {
   return <div className="org-cover-preview">{src ? <img src={src} alt="Event cover preview" onError={onError} /> : <div className="org-cover-placeholder"><span className="org-cover-placeholder-icon"><Plus className="org-icon" /></span><span>Cover image preview</span></div>}</div>;
 }
 
