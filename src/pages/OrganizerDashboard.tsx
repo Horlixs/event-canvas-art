@@ -170,7 +170,7 @@ export default function OrganizerDashboard() {
               <OrganizerField label="Public workspace URL" htmlFor="organizer-slug" hint="Use lowercase letters, numbers and hyphens. This address identifies your organiser workspace.">
                 <div className="org-url-control"><span className="org-url-prefix">dummmy.com/o/</span><input id="organizer-slug" value={workspaceSlug} onChange={(event) => { setSlugTouched(true); setWorkspaceSlug(slugify(event.target.value)); }} maxLength={70} required /></div>
               </OrganizerField>
-              <Button type="submit" disabled={createWorkspace.isPending} className="org-action org-action--primary org-action--block">{createWorkspace.isPending ? <Loader2 className="org-icon animate-spin" /> : null}Create workspace</Button>
+              <Button type="submit" disabled={createWorkspace.isPending} className="org-action org-action--primary org-action--block">{createWorkspace.isPending ? <Loader2 className="org-icon org-spin" /> : null}Create workspace</Button>
             </form>
             <p className="org-field-hint org-helper-spacer">Workspace creation does not publish an event. You can update event details later.</p>
           </OrganizerWorkspacePanel>

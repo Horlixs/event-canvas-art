@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CalendarDays, Loader2, MapPin } from "lucide-react";
+import { CalendarDays, MapPin } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
@@ -309,7 +309,7 @@ export default function OrganizerEventForm() {
             <OrganizerSurface className="org-form-section">
               <div className="org-surface-header"><h2 className="org-surface-title">Cover image</h2><p className="org-surface-description">Optional for this draft. You can add an image later.</p></div>
               <div className="org-surface-body">
-                <OrganizerCoverPreview src={draft.coverImageUrl} onError={(event) => { event.currentTarget.style.display = "none"; }} />
+                <OrganizerCoverPreview src={draft.coverImageUrl} />
                 <div className="org-helper-spacer"><OrganizerField label="Image URL" htmlFor="event-cover-url"><Input className="org-control" id="event-cover-url" type="url" value={draft.coverImageUrl} onChange={(event) => updateField("coverImageUrl", event.target.value)} placeholder="https://…" /></OrganizerField></div>
               </div>
             </OrganizerSurface>

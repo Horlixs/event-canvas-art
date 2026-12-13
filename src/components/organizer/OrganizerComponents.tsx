@@ -1,4 +1,4 @@
-import type { ReactNode, ReactEventHandler } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CalendarDays, Check, Compass, Home, LayoutDashboard, Loader2, LogOut, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -46,7 +46,7 @@ export function OrganizerStatus({ status }: { status: string }) {
 }
 
 export function OrganizerLoadingState() {
-  return <div className="org-surface org-loading" role="status" aria-label="Loading"><Loader2 className="org-icon animate-spin" /></div>;
+  return <div className="org-surface org-loading" role="status" aria-label="Loading"><Loader2 className="org-icon org-spin" /></div>;
 }
 
 export function OrganizerErrorState({ title, message, onRetry }: { title: string; message: string; onRetry: () => void }) {
@@ -78,12 +78,14 @@ export function OrganizerField({ label, htmlFor, hint, required, children }: { l
   return <div className="org-field">{htmlFor ? <label className="org-field-label" htmlFor={htmlFor}>{label}{required && <span className="org-required">*</span>}</label> : <span className="org-field-label">{label}{required && <span className="org-required">*</span>}</span>}{children}{hint && <p className="org-field-hint">{hint}</p>}</div>;
 }
 
-export function OrganizerCoverPreview({ src, onError }: { src: string; onError: ReactEventHandler<HTMLImageElement> }) {
-  return <div className="org-cover-preview">{src ? <img src={src} alt="Event cover preview" onError={onError} /> : <div className="org-cover-placeholder"><span className="org-cover-placeholder-icon"><Plus className="org-icon" /></span><span>Cover image preview</span></div>}</div>;
+export function OrganizerCoverPreview({ src }: { src: string }) {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setFailed(false), [src]);
+  return <div className="org-cover-preview">{src && !failed ? <img src={src} alt="Event cover preview" onError={() => setFailed(true)} /> : <div className="org-cover-placeholder"><span className="org-cover-placeholder-icon"><Plus className="org-icon" /></span><span>{failed ? "Image preview unavailable" : "Cover image preview"}</span></div>}</div>;
 }
 
 export function OrganizerSavePanel({ editing, pending, onCancel }: { editing: boolean; pending: boolean; onCancel: () => void }) {
-  return <OrganizerSurface><div className="org-save-panel"><h2 className="org-save-title">Save your progress</h2><p className="org-save-copy">Your event stays a draft. Saving does not publish it or make it available in public discovery.</p><Button type="submit" disabled={pending} className="org-action org-action--primary org-action--block">{pending ? <Loader2 className="org-icon animate-spin" /> : null}{editing ? "Save changes" : "Save draft"}</Button><Button type="button" variant="ghost" onClick={onCancel} className="org-action org-action--ghost org-action--block org-cancel-action">Cancel</Button></div></OrganizerSurface>;
+  return <OrganizerSurface><div className="org-save-panel"><h2 className="org-save-title">Save your progress</h2><p className="org-save-copy">Your event stays a draft. Saving does not publish it or make it available in public discovery.</p><Button type="submit" disabled={pending} className="org-action org-action--primary org-action--block">{pending ? <Loader2 className="org-icon org-spin" /> : null}{editing ? "Save changes" : "Save draft"}</Button><Button type="button" variant="ghost" onClick={onCancel} className="org-action org-action--ghost org-action--block org-cancel-action">Cancel</Button></div></OrganizerSurface>;
 }
 
 export function OrganizerWorkspacePanel({ children }: { children: ReactNode }) {
