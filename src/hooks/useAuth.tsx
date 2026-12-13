@@ -130,6 +130,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       options: { data: { full_name: name } },
     });
 
+    if (error && /already registered|already exists|duplicate key/i.test(error.message)) {
+      return {
+        error: new Error('Unable to create an account with these details. If you already have an account, try signing in.'),
+      };
+    }
+
     return { error: error as Error | null };
   };
 
