@@ -495,3 +495,33 @@ For each task, keep the change scoped, inspect affected dependencies, and avoid 
 When a new button, card, modal, form, navigation item, or other common interface element is needed anywhere in Dummmy, use the established Dummmy component. Do not invent its appearance again on each page.
 
 **One product. One design language. One reusable component system. No unapproved foreign patterns.**
+
+
+## 17. App resume, session continuity, and loading performance
+
+The application must remain stable and responsive when a user switches to another application, minimizes the browser, or returns to an already-open tab.
+
+### Expected behaviour
+
+- Returning to an open Dummmy tab must not trigger an unnecessary full document reload or reset the current route.
+- Preserve the active route and in-progress client-side UI state when the browser page is merely backgrounded and restored.
+- Keep the authenticated Supabase session and shared application state stable across ordinary visibility/focus changes.
+- Reuse valid cached server data through the existing TanStack Query client. Refetch only when data is stale, invalidated, or otherwise requires refreshing; avoid blanket focus-triggered refetches that create long loading interruptions.
+- Where a background refresh is appropriate, retain usable existing content and communicate refresh/loading state without replacing the whole page with a blocking loader.
+- Do not suppress legitimate authentication expiry, security checks, required data refreshes, or recovery after a genuine browser/network reload.
+- Do not introduce a new state-management, caching, routing, or persistence dependency.
+
+### Diagnosis and implementation boundary
+
+Before changing behaviour, trace actual reload triggers, route guards, authentication initialization, query-client defaults, visibility/focus listeners, and page-level loading states. Distinguish a real browser document reload from a client-side rerender or a focus-triggered data refetch. Fix only the verified causes and preserve the existing product flows.
+
+### Acceptance criteria
+
+- [ ] Minimizing/backgrounding and immediately restoring the browser does not unnecessarily reload the document.
+- [ ] Returning to the app preserves the current route and usable in-progress UI state.
+- [ ] Valid cached data remains visible during appropriate background refreshes.
+- [ ] Authentication state does not flash unnecessarily through a signed-out/loading state on ordinary focus changes.
+- [ ] Stale or invalidated data can still refresh correctly.
+- [ ] Explicit navigation, sign-in/sign-out, OAuth return, and genuine reload flows continue to work.
+- [ ] No unrelated UI, product, database, or dependency changes.
+- [ ] Verify affected routes and loading/error states in light and dark themes, with build/lint checks where available.
