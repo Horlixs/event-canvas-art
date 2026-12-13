@@ -766,3 +766,26 @@ The following additional checks were completed against the live project. These f
 - The live `auth.users` unique email index is partial for `is_sso_user = false`; it is not proof that all SSO/provider combinations are protected by the intended business rule.
 - This confirms that migration reconciliation must include auth-schema functions and triggers, not just `public` objects. Do not assume the historical duplicate-email protection migration is active in production.
 - The active frontend calls `get_provider_for_email` during sign-in, sign-up, and password-reset flows. That dependency must be replaced with a non-enumerating flow before revoking its public access. The unused `check_email_exists_for_other_user` and `cleanup_duplicate_user` RPCs have no call sites in the repository and should not retain client-role execution merely because an old migration granted it.
+
+
+### Stage 0 — Security remediation status update (2026-12-13)
+
+**Completed: narrowly scoped RPC execution revocation**
+- Production project `ugwrndjpzzfgmklijdjy` was rechecked before the change; the exact live signatures were `public.cleanup_duplicate_user(uuid, text)` and `public.check_email_exists_for_other_user(text, uuid)`.
+- Applied direct SQL revokes for `PUBLIC`, `anon`, and `authenticated` on both functions. `service_role` and the database owner retain execution.
+- Post-change privilege verification confirms `anon` and `authenticated` cannot execute either function, while `service_role` and `postgres` can.
+- The change is recorded in `supabase/migrations/202612130002_revoke_unused_auth_rpc_execution.sql` on the current scope branch.
+- This was applied directly because the live project has no migration-history table and the Supabase migration listing is empty. No historical migrations were replayed and no migration-success history was fabricated. The repository migration is a record of the applied SQL, not proof that production migration history is reconciled.
+
+**Follow-up access-control review — read-only**
+- The public template policy still allows every non-deleted template row and does not test `is_private`. `getTemplateBySlug` reads templates by slug without a privacy check; the database policy must become the enforcement boundary while preserving owner/admin access to private templates.
+- The profiles policy still allows every authenticated user to select every profile row, including email. The only repository profile-table read found is in `src/pages/AdminDashboard.tsx`, where the admin dashboard fetches all profiles directly from the browser. Do not narrow this policy until an admin-authorised replacement data path is implemented and verified.
+- The admin dashboard's browser-side gate compares the user email to `VITE_ADMIN_EMAIL` without a fallback, while the auth hook and database `is_admin()` use a hard-coded fallback email. These checks must be unified before introducing admin-only profile access.
+- The current `increment_template_stat` caller sends `amount: 1`; the live SECURITY DEFINER function accepts any positive integer. A safe follow-up should constrain the server-side increment to one and keep the three allowed stat names, after confirming all callers.
+- The existing trash-management RPCs are used by the application. Their grants should be narrowed to `authenticated` only, preserving owner/admin checks in their bodies; do not revoke their signed-in use.
+- The active `get_provider_for_email(text)` call remains in sign-in, sign-up, and password-reset flows. It remains unchanged pending a coordinated non-enumerating auth UX replacement.
+- The security advisor still reports additional SECURITY DEFINER/search-path findings and disabled leaked-password protection. These are separate work items and were not changed.
+
+**Release control**
+- No other production policies, functions, grants, triggers, or application code were changed in this update.
+- The next production DDL batch must be separately scoped and approved. It should be prepared with an access matrix and a migration-baseline strategy before execution.
