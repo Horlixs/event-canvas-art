@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, CalendarDays, ImagePlus, Loader2, MapPin, Save } from "lucide-react";
+import { ArrowLeft, CalendarDays, Compass, Home, ImagePlus, LayoutDashboard, Loader2, MapPin, Save } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
@@ -280,24 +280,40 @@ export default function OrganizerEventForm() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5">
-          <Link to="/organizer" className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"><ArrowLeft className="h-4 w-4" /> Organiser dashboard</Link>
-          <span className="text-sm font-semibold">Dummmy<span className="text-primary">.</span></span>
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+          <Link to="/" className="text-lg font-semibold tracking-tight">Dummmy<span className="text-primary">.</span></Link>
+          <nav aria-label="Main navigation" className="hidden items-center gap-4 text-sm text-muted-foreground sm:flex">
+            <Link to="/" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"><Home className="h-4 w-4" /> Home</Link>
+            <Link to="/dashboard" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"><LayoutDashboard className="h-4 w-4" /> Designs</Link>
+            <Link to="/explore" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"><Compass className="h-4 w-4" /> Explore</Link>
+          </nav>
+          <Link to="/organizer" className="inline-flex shrink-0 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"><ArrowLeft className="h-4 w-4" /><span className="hidden sm:inline">Organiser dashboard</span><span className="sm:hidden">Back</span></Link>
         </div>
       </header>
 
       <div className="mx-auto max-w-5xl px-5 py-8 sm:py-10">
-        <div className="mb-8">
-          <p className="text-sm text-muted-foreground">Event setup · Draft</p>
+        <div className="mb-6">
+          <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+            <Link to="/" className="hover:text-foreground">Home</Link><span aria-hidden="true">/</span>
+            <Link to="/organizer" className="hover:text-foreground">Organiser</Link><span aria-hidden="true">/</span>
+            <span className="text-foreground">{isEditing ? "Edit draft" : "New event"}</span>
+          </nav>
+          <p className="text-sm font-medium text-primary">Event setup · Draft</p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{isEditing ? "Edit event details" : "Create an event"}</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Add the essentials now. You can review everything before publishing becomes available.</p>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Add the essentials now. Your changes are saved as a draft, so you can return and refine the details later.</p>
         </div>
+        <nav aria-label="Event form sections" className="sticky top-16 z-20 mb-6 -mx-1 flex gap-1 overflow-x-auto rounded-xl border bg-background/95 p-1.5 shadow-sm backdrop-blur-xl">
+          <a href="#basic-information" className="shrink-0 rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">1. Basics</a>
+          <a href="#date-and-time" className="shrink-0 rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">2. Date &amp; time</a>
+          <a href="#event-location" className="shrink-0 rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">3. Location</a>
+          <a href="#event-cover" className="shrink-0 rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">4. Cover image</a>
+        </nav>
 
         {formError && <div role="alert" className="mb-6 rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">{formError}</div>}
 
         <form onSubmit={(event) => { event.preventDefault(); setFormError(null); saveEvent.mutate(); }} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
           <div className="space-y-6">
-            <Card>
+            <Card id="basic-information" className="scroll-mt-36">
               <CardHeader><CardTitle className="flex items-center gap-2 text-base"><CalendarDays className="h-4 w-4 text-primary" /> Basic information</CardTitle></CardHeader>
               <CardContent className={sectionClass}>
                 <div className={fieldClass}><Label htmlFor="event-title">Event title <span className="text-destructive">*</span></Label><Input id="event-title" value={draft.title} onChange={(event) => { const value = event.target.value; updateField("title", value); if (!slugTouched) updateField("slug", slugify(value)); }} maxLength={180} placeholder="e.g. Lagos Creative Summit 2027" required /></div>
@@ -308,7 +324,7 @@ export default function OrganizerEventForm() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card id="date-and-time" className="scroll-mt-36">
               <CardHeader><CardTitle className="flex items-center gap-2 text-base"><CalendarDays className="h-4 w-4 text-primary" /> Date and time</CardTitle></CardHeader>
               <CardContent className="grid gap-5 sm:grid-cols-2">
                 <div className={fieldClass}><Label htmlFor="event-start">Start date and time</Label><Input id="event-start" type="datetime-local" value={draft.startsAt} onChange={(event) => updateField("startsAt", event.target.value)} /></div>
@@ -317,7 +333,7 @@ export default function OrganizerEventForm() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card id="event-location" className="scroll-mt-36">
               <CardHeader><CardTitle className="flex items-center gap-2 text-base"><MapPin className="h-4 w-4 text-primary" /> Location</CardTitle></CardHeader>
               <CardContent className={sectionClass}>
                 <div className={fieldClass}><Label>Event format</Label><Select value={draft.locationType} onValueChange={(value) => updateField("locationType", value as EventDraft["locationType"])}><SelectTrigger><SelectValue placeholder="Choose event format" /></SelectTrigger><SelectContent><SelectItem value="in_person">In person</SelectItem><SelectItem value="online">Online</SelectItem><SelectItem value="hybrid">Hybrid</SelectItem></SelectContent></Select></div>
@@ -328,7 +344,7 @@ export default function OrganizerEventForm() {
           </div>
 
           <aside className="space-y-5">
-            <Card>
+            <Card id="event-cover" className="scroll-mt-36">
               <CardHeader><CardTitle className="text-base">Cover image</CardTitle></CardHeader>
               <CardContent className="space-y-3">
                 <div className="flex aspect-[16/9] items-center justify-center overflow-hidden rounded-lg border bg-muted/40">
