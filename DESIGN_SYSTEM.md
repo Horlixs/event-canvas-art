@@ -758,3 +758,11 @@ The following additional checks were completed against the live project. These f
 8. Only after this baseline and security gate are accepted should event-domain schema design and implementation begin.
 
 **Release gate:** The critical duplicate-account RPC issue and the private-template/profile data exposure must have an approved, tested remediation plan before event data is introduced. No live remediation has been applied as part of this audit.
+
+
+**Additional auth-trigger reconciliation finding**
+- The first repository migration defines `auth.prevent_duplicate_email_provider()` and installs `prevent_duplicate_email_trigger` on `auth.users`. The live project does not have that function or trigger; the only inspected non-internal trigger on `auth.users` is `on_auth_user_created`.
+- The live project instead has `prevent_google_identities` on `auth.identities`, invoking `public.prevent_google_link()`. This function is not represented in the repository migrations and its current body only blocks the literal placeholder email `user@example.com`. It is not a general duplicate-provider or identity-linking protection.
+- The live `auth.users` unique email index is partial for `is_sso_user = false`; it is not proof that all SSO/provider combinations are protected by the intended business rule.
+- This confirms that migration reconciliation must include auth-schema functions and triggers, not just `public` objects. Do not assume the historical duplicate-email protection migration is active in production.
+- The active frontend calls `get_provider_for_email` during sign-in, sign-up, and password-reset flows. That dependency must be replaced with a non-enumerating flow before revoking its public access. The unused `check_email_exists_for_other_user` and `cleanup_duplicate_user` RPCs have no call sites in the repository and should not retain client-role execution merely because an old migration granted it.
