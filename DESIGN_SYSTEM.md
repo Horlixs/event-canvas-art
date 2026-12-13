@@ -1131,3 +1131,16 @@ Scope boundary:
 - Do not deploy to Production, promote a Preview, merge a PR, or alter deployment protection as part of this repair.
 
 **Definition of done:** the source parses and the Vite production build completes successfully; the deployment is explicitly a Preview and the corrected commit is identifiable.
+
+
+### Preview build repair — duplicate sign-up string syntax (2026-12-13)
+
+**Scope:** Correct the second occurrence of the same JSX string-literal syntax error, identified by the next Vercel Preview build in `src/components/AuthModal.tsx` (line 64).
+
+- Preserve the existing generic, non-enumerating sign-up confirmation message and authentication behaviour.
+- Change only the string quoting/escaping needed for the apostrophe in “you'll”.
+- Do not modify auth logic, UI, dependencies, database schema, environment variables, Vercel project settings, or unrelated files.
+- Verify the exact source diff and run a fresh Vercel Preview build for the corrected commit.
+- Do not deploy to Production, promote a Preview, merge a PR, or alter deployment protection as part of this repair.
+
+**Definition of done:** both sign-up message occurrences parse correctly and the Vite production build completes successfully; the deployment is explicitly a Preview and the corrected commit is identifiable.
