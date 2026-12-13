@@ -789,3 +789,16 @@ The following additional checks were completed against the live project. These f
 **Release control**
 - No other production policies, functions, grants, triggers, or application code were changed in this update.
 - The next production DDL batch must be separately scoped and approved. It should be prepared with an access matrix and a migration-baseline strategy before execution.
+
+
+### Product clarification — existing attendee DP capability (2026-12-13)
+
+The attendee DP (display-picture / event promotional graphic) flow described in the product requirements is an existing Dummmy capability. It is **not** part of the rebuild or ticketing implementation scope.
+
+- Preserve the current DP creation, generated graphic/dialog, download, and social-sharing behaviour.
+- Do not replace the existing DP editor/generator, introduce a second DP workflow, or redesign its current experience as part of this expansion.
+- When the new registration flow is implemented, connect the existing DP capability at the appropriate post-registration point using the attendee/event context it needs. This is an integration only; any change to the existing DP experience requires a separate, explicit scope decision.
+- Ticket issuance and payment verification remain independent of DP generation: a DP is promotional output, not proof of registration, payment, or admission.
+
+The new platform scope therefore focuses on event lifecycle, organiser tools, ticket types/inventory, attendee registration, payment and financial records, QR tickets/check-in, access policies, and optional referral rewards. The existing DP feature remains a preserved product capability.
+
