@@ -1187,3 +1187,22 @@ Scope boundary:
 
 
 **Implementation note (2026-12-13):** The organiser UX refinement is being implemented only in `src/pages/OrganizerDashboard.tsx` and `src/pages/OrganizerEventForm.tsx`. The existing route map, Supabase schema/RLS, event payload, ownership checks, draft-only save behaviour, validation and query invalidation remain the source of truth. This increment adds navigation to existing routes, dashboard wayfinding/status clarity, and event-form usability/accessibility improvements. No new routes, dependencies, schema changes, deployment, PR or merge are authorised.
+
+
+### Organiser dashboard and event setup visual redesign (2026-12-13)
+
+**Goal:** Replace the current loosely structured organiser screens with a coherent, premium event-management workspace. The redesign covers onboarding, dashboard layout, event list hierarchy, typography, alignment, spacing, colour application, responsive navigation, and event-form progress/navigation.
+
+**Visual direction:** Use the established Inter typeface, semantic light/dark tokens, blue brand accent, lucide-react icons, shadcn/ui primitives, and existing Tailwind foundation. Prefer a calm neutral workspace, strong grid alignment, restrained blue emphasis, crisp typography, consistent card density, and clear primary actions. Avoid decorative gradients, arbitrary colour blocks, oversized headings, excessive rounding, and dense card grids.
+
+**Dashboard:** Establish a consistent application shell and navigation hierarchy; create a clear organiser identity/header area; align overview metrics to a deliberate grid; improve event list/table hierarchy and status/date alignment; make draft edit actions obvious; retain existing loading, error, empty, sign-out, and navigation behaviour. Do not add fake analytics or unavailable event operations.
+
+**Onboarding:** Present workspace setup as a focused, balanced first-run experience with clear value explanation, aligned fields, visible URL preview, validation/loading feedback, and a clear primary action. Preserve idempotent workspace creation and existing database payload.
+
+**Event form:** Recompose the form into a structured setup experience with clear step/section navigation and a progress indicator derived only from actual form completeness. Progress must be descriptive rather than imply that an event is published or ready for sale. Preserve all fields, current validation, timezone conversion, owner checks, draft-only persistence, Supabase payload and query invalidation. Make primary save/cancel actions easy to reach on mobile and desktop.
+
+**Responsive and accessibility:** Check small mobile, tablet, and desktop layouts; no horizontal overflow or overlapping sticky elements; use semantic headings, labels, keyboard focus, aria labels, readable contrast, and reduced reliance on tiny metadata.
+
+**Hard boundaries:** No schema, migration, dependency, payment, ticket, attendee, QR, referral, DP, editor, generator, or global token changes. Do not add routes. Do not change existing business logic or deploy, open a PR, or merge without approval.
+
+**Definition of done:** Dashboard and onboarding share one deliberate visual system; event form has accurate completion progress and clear section navigation; all existing states and route links remain functional; light/dark and responsive behaviour are reviewed; source diffs are scoped and build verification is reported honestly.
