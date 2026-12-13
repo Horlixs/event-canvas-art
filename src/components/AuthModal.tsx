@@ -61,7 +61,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose, defaultTab 
         if (error) {
           setError(error.message);
         } else {
-          setSuccessMessage('Check your email for a confirmation link!');
+          setSuccessMessage('If sign-up can be completed for this address, you'll receive a confirmation email shortly.');
         }
       }
     } catch {
