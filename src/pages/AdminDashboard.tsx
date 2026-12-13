@@ -60,7 +60,7 @@ interface SiteStats {
 }
 
 const AdminDashboard: React.FC = () => {
-  const { user, signOut, loading: authLoading } = useAuth();
+  const { user, signOut, loading: authLoading, isAdmin } = useAuth();
   const navigate = useNavigate();
   const [tab, setTab] = useState<'overview' | 'users' | 'templates' | 'trash'>('overview');
   const [userTab, setUserTab] = useState<'all' | 'with-templates' | 'without-templates'>('all');
@@ -92,11 +92,11 @@ const AdminDashboard: React.FC = () => {
 
   // Check if user is admin
   useEffect(() => {
-    if (!authLoading && (!user || user.email !== import.meta.env.VITE_ADMIN_EMAIL)) {
+    if (!authLoading && (!user || !isAdmin)) {
       navigate('/');
       toast.error('Admin access required');
     }
-  }, [user, authLoading, navigate]);
+  }, [user, isAdmin, authLoading, navigate]);
 
   // Load admin data
   useEffect(() => {
