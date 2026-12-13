@@ -154,10 +154,6 @@ export type Database = {
         Returns: boolean
       }
       empty_trash: { Args: Record<PropertyKey, never>; Returns: number }
-      get_provider_for_email: {
-        Args: { lookup_email: string }
-        Returns: string
-      }
       has_role: { Args: { p_role: string; p_uid: string }; Returns: boolean }
       increment_template_stat: {
         Args: { amount?: number; stat_name: string; template_slug: string }
