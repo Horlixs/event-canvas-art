@@ -874,3 +874,16 @@ Migration record:
 - Applied SQL is recorded in supabase/migrations/202612130004_harden_profile_access_and_auth_rpcs.sql. It was applied directly because the live project has no migration history; this file does not represent a populated migration history.
 
 This pass does not introduce role management, change the current administrator identity, alter OAuth provider configuration, or touch event schemas, payments, or the existing DP/design-editor features. No deployment, merge, or production release was triggered.
+
+
+### Stage 0 — remaining advisor findings and next review boundary (2026-12-13)
+
+A post-change Supabase Security Advisor review reports the following remaining items:
+
+- handle_new_user() and prevent_google_link() are SECURITY DEFINER trigger functions but still have default client EXECUTE grants. Their live triggers are attached to auth.users and auth.identities respectively; no application RPC call sites were found. Proposed next step: revoke PUBLIC/anon/authenticated EXECUTE while preserving trigger operation and owner/service access, after a focused trigger regression check.
+- prevent_google_link() and set_template_user_id() have mutable search_path settings despite SECURITY DEFINER execution. update_updated_at_column() is invoker but also has a mutable search_path. Proposed next step: set explicit safe search paths and schema-qualify any referenced objects without changing trigger behavior.
+- The advisor also flags increment_template_stat() and is_admin() as anonymous SECURITY DEFINER endpoints. Both remain intentionally available: anonymous template-stat tracking is an existing feature, and the public template SELECT policy invokes is_admin() to preserve admin filtering. Do not revoke these without redesigning the relevant public behavior.
+- Leaked-password protection is disabled in Supabase Auth. This is a project Auth setting, not a SQL change, and needs separate review/approval before changing it.
+- Other authenticated SECURITY DEFINER functions are still reported. Review individually; do not mass-revoke functions that the existing dashboard uses.
+
+No changes for these remaining findings were made in this pass. The next production batch should be limited to the two trigger-only function ACLs and safe search_path hardening, with the Auth leaked-password setting handled separately.
