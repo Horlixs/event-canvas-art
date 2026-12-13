@@ -40,29 +40,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
-  // On mount: check for OAuth return and redirect immediately if returning from OAuth
+  // Handle OAuth callback metadata and authentication errors without a second
+  // session lookup. The session itself is initialized once in the effect below.
   useEffect(() => {
-    // Check if we're returning from OAuth with a stored return URL and active session
-    // Do this BEFORE error checking so we can redirect immediately
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session?.user) {
-        const storedReturnTo = sessionStorage.getItem('oauth_return_to');
-        if (storedReturnTo) {
-          try {
-            const returnTo = atob(storedReturnTo);
-            sessionStorage.removeItem('oauth_return_to');
-            window.history.replaceState(null, '', window.location.pathname);
-            // Redirect immediately to bypass homepage
-            window.location.href = returnTo;
-            return; // Stop further execution
-          } catch (e) {
-            console.error('Failed to redirect from OAuth:', e);
-            sessionStorage.removeItem('oauth_return_to');
-          }
-        }
-      }
-    });
-
     const hash = window.location.hash;
     if (hash) {
       const params = new URLSearchParams(hash.substring(1));
@@ -104,15 +84,44 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   useEffect(() => {
-    // Get initial session
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session);
-      setUser(session?.user ?? null);
-      setLoading(false);
-    });
+    let isMounted = true;
 
-    // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+    // Initialize the session once, then keep it synchronized through auth events.
+    const initializeSession = async () => {
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+
+        if (!isMounted) return;
+
+        // Restore the original route only when completing an OAuth sign-in.
+        if (session?.user) {
+          const storedReturnTo = sessionStorage.getItem('oauth_return_to');
+          if (storedReturnTo) {
+            try {
+              const returnTo = atob(storedReturnTo);
+              sessionStorage.removeItem('oauth_return_to');
+              window.history.replaceState(null, '', window.location.pathname);
+              window.location.href = returnTo;
+              return;
+            } catch (error) {
+              console.error('Failed to redirect from OAuth:', error);
+              sessionStorage.removeItem('oauth_return_to');
+            }
+          }
+        }
+
+        setSession(session);
+        setUser(session?.user ?? null);
+        setLoading(false);
+      } catch (error) {
+        console.error('Failed to initialize authentication session:', error);
+        if (isMounted) setLoading(false);
+      }
+    };
+
+    initializeSession();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       setSession(session);
       setUser(session?.user ?? null);
       setLoading(false);
@@ -123,7 +132,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     });
 
-    return () => subscription.unsubscribe();
+    return () => {
+      isMounted = false;
+      subscription.unsubscribe();
+    };
   }, []);
 
   const signInWithEmail = async (email: string, password: string) => {
