@@ -38,14 +38,45 @@ const emptyDraft: EventDraft = {
 const slugify = (value: string) =>
   value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70);
 
-const toLocalInput = (value: string | null) => {
+const toLocalInput = (value: string | null, timeZone: string) => {
   if (!value) return "";
-  const date = new Date(value);
-  const offset = date.getTimezoneOffset() * 60000;
-  return new Date(date.getTime() - offset).toISOString().slice(0, 16);
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(new Date(value));
+  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return `${values.year}-${values.month}-${values.day}T${values.hour}:${values.minute}`;
 };
 
-const toIso = (value: string) => value ? new Date(value).toISOString() : null;
+const toIso = (value: string, timeZone: string) => {
+  if (!value) return null;
+  const [datePart, timePart] = value.split("T");
+  const [year, month, day] = datePart.split("-").map(Number);
+  const [hour, minute] = timePart.split(":").map(Number);
+  const wallClockUtc = Date.UTC(year, month - 1, day, hour, minute);
+  const getOffset = (instant: number) => {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23",
+    }).formatToParts(new Date(instant));
+    const values = Object.fromEntries(parts.map((part) => [part.type, Number(part.value)]));
+    return Date.UTC(values.year, values.month - 1, values.day, values.hour, values.minute, values.second) - instant;
+  };
+  let instant = wallClockUtc - getOffset(wallClockUtc);
+  instant = wallClockUtc - getOffset(instant);
+  return new Date(instant).toISOString();
+};
 
 const fieldClass = "space-y-2";
 const sectionClass = "space-y-5";
@@ -101,8 +132,8 @@ export default function OrganizerEventForm() {
       summary: event.summary || "",
       description: event.description || "",
       category: event.category || "",
-      startsAt: toLocalInput(event.starts_at),
-      endsAt: toLocalInput(event.ends_at),
+      startsAt: toLocalInput(event.starts_at, event.timezone || "Africa/Lagos"),
+      endsAt: toLocalInput(event.ends_at, event.timezone || "Africa/Lagos"),
       timezone: event.timezone || "Africa/Lagos",
       locationType: event.location_type as EventDraft["locationType"],
       venueName: event.venue_name || "",
@@ -127,8 +158,13 @@ export default function OrganizerEventForm() {
       if (!slug) throw new Error("Enter a valid event URL slug.");
       if (draft.summary.trim().length > 300) throw new Error("The short summary must be 300 characters or fewer.");
       if (draft.category.trim().length > 80) throw new Error("Category must be 80 characters or fewer.");
-      if (draft.startsAt && Number.isNaN(new Date(draft.startsAt).getTime())) throw new Error("Enter a valid start date.");
-      if (draft.endsAt && Number.isNaN(new Date(draft.endsAt).getTime())) throw new Error("Enter a valid end date.");
+      if (draft.startsAt && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(draft.startsAt)) throw new Error("Enter a valid start date.");
+      if (draft.endsAt && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(draft.endsAt)) throw new Error("Enter a valid end date.");
+      try {
+        new Intl.DateTimeFormat("en", { timeZone: draft.timezone.trim() || "Africa/Lagos" }).format(new Date());
+      } catch {
+        throw new Error("Enter a valid IANA timezone, such as Africa/Lagos.");
+      }
       if (draft.startsAt && draft.endsAt && new Date(draft.endsAt) <= new Date(draft.startsAt)) {
         throw new Error("The end date must be after the start date.");
       }
@@ -147,8 +183,8 @@ export default function OrganizerEventForm() {
         summary: draft.summary.trim() || null,
         description: draft.description.trim() || null,
         category: draft.category.trim() || null,
-        starts_at: toIso(draft.startsAt),
-        ends_at: toIso(draft.endsAt),
+        starts_at: toIso(draft.startsAt, draft.timezone.trim() || "Africa/Lagos"),
+        ends_at: toIso(draft.endsAt, draft.timezone.trim() || "Africa/Lagos"),
         timezone: draft.timezone.trim() || "Africa/Lagos",
         location_type: draft.locationType,
         venue_name: draft.venueName.trim() || null,
