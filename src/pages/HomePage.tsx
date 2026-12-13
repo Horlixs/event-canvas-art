@@ -165,6 +165,7 @@ const Homepage = () => {
               </div>
             ) : (
               <>
+                <Link to="/organizer" className="text-[12px] font-medium text-[#0842C7] hover:opacity-70 md:hidden">Host an event</Link>
                 <Link to="/signin">
                     <Button variant="ghost" className="text-[13px] hover:bg-[#0953D7] h-8 rounded-full">Sign In</Button>
                 </Link>
