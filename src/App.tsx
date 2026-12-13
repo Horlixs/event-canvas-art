@@ -21,7 +21,19 @@ import ForgotPassword from "@/pages/ForgotPassword";
 import ResetPassword from "@/pages/ResetPassword";
 import NotFound from "@/pages/NotFound";
 
-const queryClient = new QueryClient();
+// Keep cached server data across ordinary focus changes instead of immediately
+// refetching every active query when the user returns to the tab.
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 60_000,
+      gcTime: 5 * 60_000,
+      refetchOnWindowFocus: false,
+      refetchOnReconnect: true,
+      retry: 1,
+    },
+  },
+});
 
 const App = () => {
   return (
@@ -35,13 +47,13 @@ const App = () => {
 
             <Routes>
               <Route path="/" element={<Homepage />} />
-              
+
               {/* Auth Pages */}
               <Route path="/signin" element={<SignIn />} />
               <Route path="/signup" element={<SignUp />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/reset-password" element={<ResetPassword />} />
-              
+
               {/* Create New Designs */}
               <Route path="/create" element={<Index />} />
               <Route path="/edit/:slug" element={<Index />} />
@@ -54,7 +66,7 @@ const App = () => {
 
               {/* Explore all templates */}
               <Route path="/explore" element={<Explore />} />
-              
+
               {/* View & Customize Published Designs */}
               <Route path="/dp/:slug" element={<GeneratorPage />} />
 
@@ -63,7 +75,6 @@ const App = () => {
 
               <Route path="*" element={<NotFound />} />
             </Routes>
-
           </TooltipProvider>
         </AuthProvider>
       </QueryClientProvider>
