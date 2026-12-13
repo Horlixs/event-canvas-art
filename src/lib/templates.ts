@@ -32,18 +32,10 @@ export const publishTemplate = async (
     creator_name: creatorName || null,
   };
 
-  // Try with user_id first; fall back without it if column doesn't exist yet
-  let { error } = await supabase
+  // Ownership is required by the live schema and must never be bypassed.
+  const { error } = await supabase
     .from('templates')
     .insert({ ...baseRow, user_id: userId } as any);
-
-  if (error?.code === 'PGRST204') {
-    // user_id column not in schema yet — publish without it
-    console.warn('user_id column not found, publishing without ownership.');
-    ({ error } = await supabase
-      .from('templates')
-      .insert(baseRow as any));
-  }
 
   if (error) {
     console.error('Error publishing template:', error);
