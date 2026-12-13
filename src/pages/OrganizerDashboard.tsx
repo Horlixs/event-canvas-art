@@ -183,6 +183,7 @@ export default function OrganizerDashboard() {
               <Link to="/" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"><Home className="h-4 w-4" /> Home</Link>
               <Link to="/dashboard" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"><LayoutDashboard className="h-4 w-4" /> Designs</Link>
               <Link to="/explore" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"><Compass className="h-4 w-4" /> Explore</Link>
+              <Link to="/create" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"><Plus className="h-4 w-4" /> Create design</Link>
             </nav>
             <Button variant="ghost" size="sm" onClick={handleSignOut}><LogOut className="mr-2 h-4 w-4" /> Sign out</Button>
           </div>
@@ -190,6 +191,7 @@ export default function OrganizerDashboard() {
             <Link to="/" className="shrink-0 hover:text-foreground">Home</Link>
             <Link to="/dashboard" className="shrink-0 hover:text-foreground">Design dashboard</Link>
             <Link to="/explore" className="shrink-0 hover:text-foreground">Explore</Link>
+            <Link to="/create" className="shrink-0 hover:text-foreground">Create design</Link>
           </nav>
         </header>
         <section className="mx-auto grid min-h-[calc(100vh-4rem)] max-w-6xl items-center gap-12 px-5 py-12 lg:grid-cols-[1fr_440px]">
@@ -265,10 +267,15 @@ export default function OrganizerDashboard() {
           <Link to="/" className="shrink-0 hover:text-foreground">Home</Link>
           <Link to="/dashboard" className="shrink-0 hover:text-foreground">Design dashboard</Link>
           <Link to="/explore" className="shrink-0 hover:text-foreground">Explore</Link>
+            <Link to="/create" className="shrink-0 hover:text-foreground">Create design</Link>
         </nav>
       </header>
 
       <div className="mx-auto max-w-6xl px-5 py-8 sm:py-10">
+        <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-xs text-muted-foreground">
+          <Link to="/" className="transition-colors hover:text-foreground">Home</Link><span aria-hidden="true">/</span>
+          <span className="font-medium text-foreground">Organiser workspace</span>
+        </nav>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-sm text-muted-foreground">Organiser workspace</p>
@@ -327,7 +334,7 @@ export default function OrganizerDashboard() {
                       <p className="text-xs text-muted-foreground">{formatDate(event.starts_at)}</p>
                       <div className="flex items-center justify-between gap-2 sm:justify-end">
                         <p className="text-xs text-muted-foreground">{new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(new Date(event.updated_at))}</p>
-                        {event.status === "draft" ? <span className="inline-flex items-center gap-1 text-xs font-medium text-primary">Continue editing <ArrowRight className="h-3.5 w-3.5" /></span> : <span className="text-[11px] text-muted-foreground">Management tools coming next</span>}
+                        {event.status === "draft" ? <span className="inline-flex items-center gap-1 text-xs font-medium text-primary">Continue editing <ArrowRight className="h-3.5 w-3.5" /></span> : <span className="text-[11px] text-muted-foreground">Editing is currently available for drafts only</span>}
                       </div>
                     </>
                   );
