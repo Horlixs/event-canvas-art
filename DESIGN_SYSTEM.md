@@ -842,3 +842,35 @@ Implementation boundaries:
 - Do not change admin identity, user profile creation, profile columns, OAuth configuration, password policy, or existing DP/design-editor functionality.
 - No event tables, ticketing/payment changes, deployment, production release, or PR merge are included.
 - Verify the profile access matrix (anonymous: none; authenticated non-admin: own row only; current admin: all profiles), admin route consistency, and generic sign-up/sign-in/reset responses before considering this pass complete.
+
+
+### Stage 0 — admin/profile and auth-enumeration hardening applied (2026-12-13)
+
+The scoped admin/profile and authentication hardening pass has been applied to the live database and the active scope branch.
+
+Database:
+- The profiles SELECT policy now applies only to authenticated users and permits either the user's own profile row or the existing database-recognised administrator.
+- All table privileges were revoked from anon on public.profiles. The existing authenticated update-own policy remains unchanged.
+- Client execution was revoked for get_provider_for_email(text), has_role(uuid,text), and is_admin(uuid). No application call sites were found for the latter two RPCs; the provider lookup call sites were removed from the authentication hook before its grant was revoked.
+- is_admin() without arguments remains executable because the public template SELECT policy relies on it for anonymous/public template reads. The database admin identity and predicate were not changed.
+
+Application:
+- Sign-in no longer performs an email-provider lookup; invalid credentials are returned without disclosing provider ownership.
+- Sign-up no longer pre-checks whether an email exists or which provider owns it. Duplicate-account errors are normalized to a generic response.
+- Password reset no longer checks or reveals the account's provider; the existing reset-email flow remains.
+- OAuth callback errors now use generic authentication wording.
+- Sign-up confirmation copy is non-enumerating.
+- AdminDashboard and HomePage now consume the shared useAuth().isAdmin value instead of maintaining separate email comparisons. The existing configured admin email remains unchanged.
+
+Verification:
+- RLS test as a non-admin authenticated user returned exactly one visible profile row.
+- RLS test as the existing administrator returned all 300 profile rows.
+- Verified profiles SELECT policy is TO authenticated and includes own-row/admin predicates.
+- Verified anon has no table privileges on profiles.
+- Verified get_provider_for_email(text), has_role(uuid,text), and is_admin(uuid) deny anon/authenticated execution; is_admin() retains the required grants.
+- Repository search confirmed no remaining application call sites for the retired provider lookup.
+
+Migration record:
+- Applied SQL is recorded in supabase/migrations/202612130004_harden_profile_access_and_auth_rpcs.sql. It was applied directly because the live project has no migration history; this file does not represent a populated migration history.
+
+This pass does not introduce role management, change the current administrator identity, alter OAuth provider configuration, or touch event schemas, payments, or the existing DP/design-editor features. No deployment, merge, or production release was triggered.
