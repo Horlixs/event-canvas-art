@@ -286,6 +286,7 @@ export default function OrganizerEventForm() {
             <Link to="/" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"><Home className="h-4 w-4" /> Home</Link>
             <Link to="/dashboard" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"><LayoutDashboard className="h-4 w-4" /> Designs</Link>
             <Link to="/explore" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"><Compass className="h-4 w-4" /> Explore</Link>
+            <Link to="/create" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground">Create design</Link>
           </nav>
           <Link to="/organizer" className="inline-flex shrink-0 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"><ArrowLeft className="h-4 w-4" /><span className="hidden sm:inline">Organiser dashboard</span><span className="sm:hidden">Back</span></Link>
         </div>
@@ -293,6 +294,7 @@ export default function OrganizerEventForm() {
           <Link to="/" className="shrink-0 hover:text-foreground">Home</Link>
           <Link to="/dashboard" className="shrink-0 hover:text-foreground">Design dashboard</Link>
           <Link to="/explore" className="shrink-0 hover:text-foreground">Explore</Link>
+          <Link to="/create" className="shrink-0 hover:text-foreground">Create design</Link>
           <Link to="/organizer" className="shrink-0 hover:text-foreground">Organiser</Link>
         </nav>
       </header>
@@ -306,9 +308,9 @@ export default function OrganizerEventForm() {
           </nav>
           <p className="text-sm font-medium text-primary">Event setup · Draft</p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{isEditing ? "Edit event details" : "Create an event"}</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Add the essentials now. Your changes are saved as a draft, so you can return and refine the details later.</p>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Add the essential details now. Fields marked with an asterisk are required; the rest can be completed later. Saving keeps this event as a private draft until a future publishing step.</p>
         </div>
-        <nav aria-label="Event form sections" className="sticky top-16 z-20 mb-6 -mx-1 flex gap-1 overflow-x-auto rounded-xl border bg-background/95 p-1.5 shadow-sm backdrop-blur-xl">
+        <nav aria-label="Event form sections" className="sticky top-24 z-20 mb-6 -mx-1 flex gap-1 overflow-x-auto rounded-xl border bg-background/95 p-1.5 shadow-sm backdrop-blur-xl sm:top-16">
           <a href="#basic-information" className="shrink-0 rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">1. Basics</a>
           <a href="#date-and-time" className="shrink-0 rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">2. Date &amp; time</a>
           <a href="#event-location" className="shrink-0 rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">3. Location</a>
@@ -349,15 +351,15 @@ export default function OrganizerEventForm() {
             </Card>
           </div>
 
-          <aside className="space-y-5">
+          <aside className="space-y-5 lg:sticky lg:top-32 lg:self-start">
             <Card id="event-cover" className="scroll-mt-36">
               <CardHeader><CardTitle className="text-base">Cover image</CardTitle></CardHeader>
               <CardContent className="space-y-3">
                 <div className="flex aspect-[16/9] items-center justify-center overflow-hidden rounded-lg border bg-muted/40">
                   {draft.coverImageUrl ? <img src={draft.coverImageUrl} alt="Event cover preview" className="h-full w-full object-cover" onError={(event) => { event.currentTarget.style.display = "none"; }} /> : <div className="text-center text-muted-foreground"><ImagePlus className="mx-auto h-6 w-6" /><p className="mt-2 text-xs">Optional image URL</p></div>}
                 </div>
-                <div className={fieldClass}><Label htmlFor="event-cover">Image URL</Label><Input id="event-cover" type="url" value={draft.coverImageUrl} onChange={(event) => updateField("coverImageUrl", event.target.value)} placeholder="https://…" /></div>
-                <p className="text-xs leading-5 text-muted-foreground">Image upload will be added in a separate step. Use a public image URL for now.</p>
+                <div className={fieldClass}><Label htmlFor="event-cover-url">Image URL <span className="text-muted-foreground">(optional)</span></Label><Input id="event-cover-url" type="url" value={draft.coverImageUrl} onChange={(event) => updateField("coverImageUrl", event.target.value)} placeholder="https://…" /></div>
+                <p className="text-xs leading-5 text-muted-foreground">Use a publicly accessible image URL for now. Direct image uploads will be introduced in a separate step.</p>
               </CardContent>
             </Card>
 
