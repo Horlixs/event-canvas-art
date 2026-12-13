@@ -79,6 +79,7 @@ const Homepage = () => {
           <nav className="hidden md:flex items-center gap-8 text-[13px] font-medium opacity-80">
             <a href="/create" onClick={handleCreateNew} className="hover:text-blue-500 transition-colors">Create</a>
             <Link to="/explore" className="hover:text-blue-500 transition-colors">Explore</Link>
+            <Link to="/organizer" className="hover:text-blue-500 transition-colors">Host an event</Link>
           </nav>
 
           {/* Right — Actions (fixed width for balance) */}
@@ -380,8 +381,8 @@ const Homepage = () => {
                 links={[
                     {name: "Create Campaign", path: "/create"},
                     {name: "Explore", path: "/explore"},
-                    {name: "Pricing", path: "/pricing"},
-                    {name: "Templates", path: "/create"}
+                    {name: "Host an event", path: "/organizer"},
+                    {name: "Templates", path: "/explore"}
                 ]} 
               />
               <FooterGroup 
