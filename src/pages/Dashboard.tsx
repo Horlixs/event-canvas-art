@@ -61,15 +61,14 @@ const Dashboard: React.FC = () => {
   }, [user, authLoading, navigate]);
 
   // Load user templates & trashed templates
-  const loadTemplates = async () => {
-    if (!user) return;
+  const loadTemplates = async (userId: string) => {
     try {
       // Purge expired templates in background
       purgeExpiredTrash();
 
       const [activeList, trashedList] = await Promise.all([
-        getUserTemplatesWithStats(user.id),
-        getUserTrashedTemplates(user.id)
+        getUserTemplatesWithStats(userId),
+        getUserTrashedTemplates(userId)
       ]);
       setTemplates(activeList);
       setTrashedTemplates(trashedList);
@@ -81,19 +80,21 @@ const Dashboard: React.FC = () => {
   };
 
   useEffect(() => {
-    if (!user) return;
+    const userId = user?.id;
+    if (!userId) return;
     setLoading(true);
-    loadTemplates();
-  }, [user]);
+    void loadTemplates(userId);
+  }, [user?.id]);
 
   // Real-time stats subscription
   useEffect(() => {
-    if (!user) return;
+    const userId = user?.id;
+    if (!userId) return;
     const channel = supabase
       .channel('dashboard-stats')
       .on(
         'postgres_changes' as any,
-        { event: 'UPDATE', schema: 'public', table: 'templates', filter: `user_id=eq.${user.id}` },
+        { event: 'UPDATE', schema: 'public', table: 'templates', filter: `user_id=eq.${userId}` },
         (payload: any) => {
           if (payload.new) {
             if (payload.new.deleted_at) {
@@ -119,7 +120,7 @@ const Dashboard: React.FC = () => {
       .subscribe();
 
     return () => { supabase.removeChannel(channel); };
-  }, [user]);
+  }, [user?.id]);
 
   // Move to trash
   const handleMoveToTrash = (id: string) => {
