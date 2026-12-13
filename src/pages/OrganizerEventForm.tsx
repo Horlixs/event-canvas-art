@@ -289,6 +289,12 @@ export default function OrganizerEventForm() {
           </nav>
           <Link to="/organizer" className="inline-flex shrink-0 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"><ArrowLeft className="h-4 w-4" /><span className="hidden sm:inline">Organiser dashboard</span><span className="sm:hidden">Back</span></Link>
         </div>
+        <nav aria-label="Mobile navigation" className="mx-auto flex max-w-6xl gap-5 overflow-x-auto px-5 pb-3 text-xs text-muted-foreground sm:hidden">
+          <Link to="/" className="shrink-0 hover:text-foreground">Home</Link>
+          <Link to="/dashboard" className="shrink-0 hover:text-foreground">Design dashboard</Link>
+          <Link to="/explore" className="shrink-0 hover:text-foreground">Explore</Link>
+          <Link to="/organizer" className="shrink-0 hover:text-foreground">Organiser</Link>
+        </nav>
       </header>
 
       <div className="mx-auto max-w-5xl px-5 py-8 sm:py-10">
