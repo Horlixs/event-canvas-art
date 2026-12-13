@@ -1144,3 +1144,43 @@ Scope boundary:
 - Do not deploy to Production, promote a Preview, merge a PR, or alter deployment protection as part of this repair.
 
 **Definition of done:** both sign-up message occurrences parse correctly and the Vite production build completes successfully; the deployment is explicitly a Preview and the corrected commit is identifiable.
+
+
+### Organiser UX and navigation refinement (2026-12-13)
+
+**Goal:** Improve wayfinding and the usability of the existing organiser onboarding, dashboard and draft event form without expanding the underlying event capabilities.
+
+#### Organiser navigation
+- Provide consistent contextual navigation from organiser pages to the homepage, design dashboard, template Explore page and organiser workspace.
+- Keep the existing account menu entry to Manage events; do not replace the existing design dashboard or editor navigation.
+- Use real client-side routes for internal navigation. Do not introduce links to routes that do not exist.
+- Show clear location/breadcrumb context on the organiser dashboard and event form.
+- Draft event rows link to their existing edit route. Non-draft rows must not masquerade as links or send users back to the same dashboard; present them as non-editable in this stage with a clear status explanation.
+- Provide responsive navigation that remains usable on small screens.
+
+#### Event creation and editing
+- Keep the existing single-page draft form and its current fields/data model.
+- Add compact in-page section links for Basic information, Date and time, Location and Cover image, with matching section anchors and accessible labels.
+- Make the form's save/cancel actions and return-to-organiser navigation consistently visible and understandable.
+- Improve hierarchy and helper copy so required details, optional details, timezone and draft-only save behaviour are clear.
+- Preserve existing validation, timezone conversion, owner checks, draft-only update condition, Supabase payload and query invalidation semantics.
+- Do not add publish controls, ticketing, registration, payments, QR/check-in, image upload, new routes, schema changes, dependencies or migrations.
+
+#### Dashboard refinement
+- Retain accurate event totals/draft/published counts and current loading/error/empty states.
+- Improve event list affordance and clarify which actions are available in this stage.
+- Keep the organiser identity and create-event action prominent without adding fabricated analytics.
+
+#### Website wayfinding
+- Add/strengthen contextual links only to existing routes: `/`, `/create`, `/explore`, `/dashboard`, and `/organizer`.
+- Preserve existing homepage navigation and account menu behaviour.
+- Do not create placeholder destinations or change unrelated footer/company links in this increment.
+
+#### Definition of done
+- [ ] An organiser can move between the organiser workspace and existing design/template areas without relying on browser back.
+- [ ] The dashboard makes draft editability clear and has no dead-end event-row links.
+- [ ] The event form provides working section-jump links on desktop and mobile.
+- [ ] Home, design dashboard, Explore and organiser links resolve to existing routes.
+- [ ] Existing event data, RLS assumptions, draft-only save behaviour and DP/editor routes remain unchanged.
+- [ ] Light/dark and responsive layouts are preserved.
+- [ ] No database, dependency, deployment, PR or merge changes are made as part of this increment.
