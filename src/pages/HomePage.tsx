@@ -7,7 +7,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { getRecentTemplates, PublicTemplate } from "@/lib/templates";
 import { 
   ArrowRight, Share2,
-  ChevronRight, LayoutDashboard, Zap, 
+  ChevronRight, LayoutDashboard, CalendarDays, Zap, 
   Globe2, BarChart3, Shield,
   LogOut, Eye, Download, Image as ImageIcon, Clock
 } from "lucide-react";
@@ -127,6 +127,14 @@ const Homepage = () => {
                         >
                           <LayoutDashboard size={15} className="text-[#86868b]" />
                           Dashboard
+                        </Link>
+                        <Link
+                          to="/organizer"
+                          onClick={() => setProfileOpen(false)}
+                          className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-medium hover:bg-black/[0.04] dark:hover:bg-white/[0.04] transition-colors"
+                        >
+                          <CalendarDays size={15} className="text-[#86868b]" />
+                          Manage events
                         </Link>
                         <Link
                           to="/create"
