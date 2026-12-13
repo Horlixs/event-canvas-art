@@ -40,15 +40,28 @@ const slugify = (value: string) =>
 
 const toLocalInput = (value: string | null, timeZone: string) => {
   if (!value) return "";
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).formatToParts(new Date(value));
+  let parts: Intl.DateTimeFormatPart[];
+  try {
+    parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    }).formatToParts(new Date(value));
+  } catch {
+    parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Africa/Lagos",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    }).formatToParts(new Date(value));
+  }
   const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
   return `${values.year}-${values.month}-${values.day}T${values.hour}:${values.minute}`;
 };
@@ -165,7 +178,7 @@ export default function OrganizerEventForm() {
       } catch {
         throw new Error("Enter a valid IANA timezone, such as Africa/Lagos.");
       }
-      if (draft.startsAt && draft.endsAt && new Date(draft.endsAt) <= new Date(draft.startsAt)) {
+      if (draft.startsAt && draft.endsAt && draft.endsAt <= draft.startsAt) {
         throw new Error("The end date must be after the start date.");
       }
       if (draft.coverImageUrl.trim()) {
