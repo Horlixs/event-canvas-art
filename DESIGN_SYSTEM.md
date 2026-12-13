@@ -715,3 +715,46 @@ Exact route paths and navigation placement must be checked against the current r
 ### Scope and release controls
 
 This section defines the architectural direction and delivery gates. It does not authorise immediate production database changes, payment activation, deployment, or implementation of later-stage capabilities. Each implementation step must have a focused scope, update this document first when the scope changes, and be delivered as a reviewable, isolated change.
+
+
+### Stage 0 — Detailed security review findings (read-only)
+
+The following additional checks were completed against the live project. These findings are a priority for the remediation plan; no function was invoked with destructive arguments and no live object was changed.
+
+**Critical: duplicate-account cleanup RPC**
+- `public.cleanup_duplicate_user(uuid, text)` is SECURITY DEFINER and currently executable by the `anon` role.
+- Its guard is `IF auth.uid() != target_user_id THEN RETURN false;`. For an anonymous request, `auth.uid()` is NULL; the comparison evaluates to NULL, and a PL/pgSQL `IF` does not enter its branch for NULL.
+- The function then checks whether the supplied `target_email` belongs to any other auth user and, if so, deletes the supplied `target_user_id` from `auth.users`. The function does not independently verify that the supplied target email belongs to the target user.
+- This creates a potentially destructive unauthenticated account-deletion path. Do not call this RPC from a browser or test it with destructive parameters. Remediation must revoke execution from `PUBLIC` and `anon`, require a non-null authenticated subject, verify the target user's actual email and duplicate relationship inside the function, and retain only the minimum intended caller permission. Validate with a non-destructive role/privilege test and a reviewed transaction-safe test strategy before release.
+
+**High: auth identity/provider enumeration**
+- `public.get_provider_for_email(text)` is executable by `anon` and returns the identity provider for a supplied email, enabling account/provider discovery.
+- `public.check_email_exists_for_other_user(text, uuid)` is also executable by `anon`, although the migration only explicitly grants it to authenticated users. Its function does not verify that the excluded user ID equals `auth.uid()`.
+- Review the login/OAuth UX dependency in `src/hooks/useAuth.tsx`. Preserve legitimate sign-in behaviour while moving provider checks behind a rate-limited, non-enumerating flow or returning indistinguishable responses. Do not simply revoke the functions until the client flow has a compatible replacement.
+
+**High: template privacy and profile privacy**
+- The live `templates_select_public` policy is `deleted_at IS NULL OR owner OR is_admin()`. It does not exclude `is_private = true`; the client-side gallery filter is not an access-control boundary. Private template records may be read by anonymous callers when not deleted.
+- `profiles_select_authenticated` permits every authenticated user to read every profile row, including email. The existing Admin Dashboard fetches all profiles directly from the browser. Replace this with an admin-authorised access path and retain only the fields the admin workflow needs.
+- The live `is_admin()` checks a hard-coded email address, while the audit-table policies check JWT `role = admin`. These are separate admin-authorisation mechanisms and must be reconciled with the actual token-claim configuration before policies are changed.
+
+**High: audit-table grants and policy mismatch**
+- `auth_identity_unlink_audit` has RLS enabled, but `anon` and `authenticated` currently hold broad table-level grants, including SELECT, INSERT, UPDATE, DELETE, TRUNCATE, TRIGGER, and REFERENCES. RLS currently limits which rows/operations policies allow, but broad grants are unnecessary and increase the impact of a future policy mistake.
+- Its policies rely on a custom JWT `can_insert_audit` claim and `role = admin` claim. The source and trust boundary for those claims have not yet been verified. Keep this table's current behaviour intact until the caller and claim issuance paths are mapped.
+
+**Other SECURITY DEFINER RPC observations**
+- `empty_trash()`, `soft_delete_template(uuid)`, `restore_template(uuid)`, and `permanent_delete_template(uuid)` are executable by `anon` through the default PUBLIC function privilege. Their current bodies check for an authenticated user and apply owner/admin checks, but their execution grants should still be least-privilege.
+- `increment_template_stat(text,text,integer)` is intentionally callable by anonymous users, but accepts an arbitrary positive increment. The current client sends unit increments. Restrict the increment size and validate the intended public use to prevent counter manipulation.
+- `purge_expired_trash()` has already had PUBLIC/anon execution revoked by the latest repository migration and currently returns zero for non-admin callers. Preserve that protection.
+- SECURITY DEFINER routines with an empty or explicit `search_path` must be reviewed individually; do not mass-edit function definitions or grants.
+
+**Migration and type reconciliation plan**
+1. Preserve the four existing repository migration files as historical artefacts; do not replay them against the live project.
+2. Obtain a complete schema/object inventory and compare every table, column, constraint, index, policy, grant, function, and trigger with the four migration files and current generated TypeScript types.
+3. Identify the origin and expected lifecycle of `auth_identity_unlink_audit`, including the auth trigger/function or external process that writes it. The inspected trigger inventory did not show a trigger on that table.
+4. Establish a reviewed baseline using a non-destructive reconciliation/baselining procedure supported by the project's actual Supabase migration workflow. Do not fabricate historical migration success records or mark files applied until their effects have been proven against the live database.
+5. Prepare a separate, forward-only security migration with explicit function EXECUTE revokes/grants, corrected function guards, policy changes, and least-privilege table grants. Keep it separate from event schema creation.
+6. Verify with an access matrix for anon, ordinary authenticated user, resource owner, and administrator. Include direct Data API reads/RPC calls, not just UI behaviour.
+7. Regenerate TypeScript types from the reconciled schema and verify application compile/type compatibility.
+8. Only after this baseline and security gate are accepted should event-domain schema design and implementation begin.
+
+**Release gate:** The critical duplicate-account RPC issue and the private-template/profile data exposure must have an approved, tested remediation plan before event data is introduced. No live remediation has been applied as part of this audit.
