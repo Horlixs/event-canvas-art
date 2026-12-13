@@ -39,16 +39,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const type = params.get('type');
 
       if (error && errorDescription && type !== 'recovery') {
-        let message = 'Authentication failed. Please try again.';
-        if (
-          errorDescription.includes('already exists') ||
-          errorDescription.includes('duplicate') ||
-          errorDescription.includes('unique_violation')
-        ) {
-          message = 'An account with this email already exists. Please sign in using your original sign-in method.';
-        }
-        // Delay toast slightly to ensure Sonner is mounted
-        setTimeout(() => toast.error(message), 300);
+        // Keep provider and account-existence details out of authentication errors.
+        setTimeout(() => toast.error('Authentication failed. Please try again.'), 300);
         window.history.replaceState(null, '', window.location.pathname);
       }
     }
