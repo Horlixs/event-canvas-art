@@ -45,6 +45,112 @@ export type Database = {
         }
         Relationships: []
       }
+      events: {
+        Row: {
+          category: string | null
+          city: string | null
+          country_code: string | null
+          cover_image_url: string | null
+          created_at: string
+          description: string | null
+          ends_at: string | null
+          id: string
+          location_type: string
+          organizer_id: string
+          published_at: string | null
+          slug: string
+          starts_at: string | null
+          status: string
+          summary: string | null
+          timezone: string
+          title: string
+          updated_at: string
+          venue_address: string | null
+          venue_name: string | null
+          visibility: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string | null
+          city?: string | null
+          country_code?: string | null
+          cover_image_url?: string | null
+          created_at?: string
+          description?: string | null
+          ends_at?: string | null
+          id?: string
+          location_type?: string
+          organizer_id: string
+          published_at?: string | null
+          slug: string
+          starts_at?: string | null
+          status?: string
+          summary?: string | null
+          timezone?: string
+          title: string
+          updated_at?: string
+          venue_address?: string | null
+          venue_name?: string | null
+          visibility?: string
+        }
+        Update: {
+          category?: string | null
+          city?: string | null
+          country_code?: string | null
+          cover_image_url?: string | null
+          created_at?: string
+          description?: string | null
+          ends_at?: string | null
+          id?: string
+          location_type?: string
+          organizer_id?: string
+          published_at?: string | null
+          slug?: string
+          starts_at?: string | null
+          status?: string
+          summary?: string | null
+          timezone?: string
+          title?: string
+          updated_at?: string
+          venue_address?: string | null
+          venue_name?: string | null
+          visibility?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "events_organizer_id_fkey"
+            columns: ["organizer_id"]
+            isOneToOne: false
+            referencedRelation: "organizers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      organizers: {
+        Row: {
+          created_at: string
+          display_name: string
+          id: string
+          slug: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          display_name: string
+          id?: string
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string
+          id?: string
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -145,23 +251,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      check_email_exists_for_other_user: {
-        Args: { check_email: string; exclude_user_id: string }
-        Returns: string
-      }
-      cleanup_duplicate_user: {
-        Args: { target_email: string; target_user_id: string }
-        Returns: boolean
-      }
       empty_trash: { Args: Record<PropertyKey, never>; Returns: number }
-      has_role: { Args: { p_role: string; p_uid: string }; Returns: boolean }
-      increment_template_stat: {
-        Args: { amount?: number; stat_name: string; template_slug: string }
-        Returns: undefined
-      }
-      is_admin:
-        | { Args: Record<PropertyKey, never>; Returns: boolean }
-        | { Args: { p_uid: string }; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       permanent_delete_template: {
         Args: { p_template_id: string }
         Returns: boolean
