@@ -812,3 +812,16 @@ The user explicitly authorised a narrowly scoped live-database remediation batch
 3. Revoke PUBLIC and anon execution on empty_trash(), soft_delete_template(uuid), restore_template(uuid), and permanent_delete_template(uuid), while retaining authenticated and service_role execution and the existing function-body owner/admin checks.
 
 No profile policy, admin identity, provider lookup, identity audit table, event schema, payment workflow, or other database object is in this approved batch. No deployment or merge is authorised. Production migration-history reconciliation remains a separate task; do not fabricate historical entries or replay the legacy migration directory.
+
+
+### Stage 0 — approved security remediation applied and verified (2026-12-13)
+
+The approved live Supabase batch has been applied directly and verified:
+
+- The public templates SELECT policy now exposes only rows with deleted_at IS NULL and is_private = false to the public. Authenticated owners retain access to their own templates, including private/trashed records, and the existing is_admin() branch preserves admin access.
+- increment_template_stat(text,text,integer) now rejects any amount other than exactly 1, retains the existing views/downloads/shares allowlist, and retains public execution so anonymous template-stat tracking continues. A rollback-only test confirmed one increment occurs for amount=1 and that amount=2 and an unsupported stat name are rejected.
+- empty_trash(), soft_delete_template(uuid), restore_template(uuid), and permanent_delete_template(uuid) now deny anon/PUBLIC execution while retaining authenticated and service_role execution. Existing owner/admin checks inside the functions were not changed.
+- Post-change permission checks confirmed anon_execute=false and authenticated_execute=true and service_role_execute=true for all four trash RPCs.
+- The migration SQL is recorded in supabase/migrations/202612130003_harden_template_visibility_and_rpcs.sql. It was applied directly because the live project still has no migration history; this repository file is an audit record, not a claim that Supabase migration history was populated.
+
+This batch did not modify profiles, admin identity, get_provider_for_email, auth_identity_unlink_audit, event schemas, payments, or other application functionality. No deployment or merge was triggered. Continue the remaining Stage 0 audit separately before creating event-domain tables.
