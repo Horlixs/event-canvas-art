@@ -528,3 +528,190 @@ This is a focused application-continuity and loading-behaviour repair. Preserve 
 - [ ] Existing routes and core interactions remain unchanged.
 - [ ] Build and lint pass, and the relevant tab-return scenarios are manually verified where browser testing is available.
 - [ ] No database, dependency, deployment, or unrelated UI changes are included.
+
+
+---
+
+## 18. Event platform expansion: product and architecture scope
+
+### Product direction
+
+Dummmy is evolving from an event-design and template-publishing product into an event creation, discovery, registration, ticketing, and attendee-management platform. This expansion must extend the current product; it must not replace or break the existing design editor, generator, template gallery, published designs, authentication, or user dashboard.
+
+The event platform is a distinct product domain from design templates. A template may be used as an event's visual asset or starting point, but a template is not itself an event, ticket, registration, or attendee record.
+
+### Existing foundation and constraints
+
+The current live application and database audit establishes the following baseline:
+
+- The live public schema currently contains `templates`, `profiles`, and `auth_identity_unlink_audit`.
+- The live schema has no dedicated event, ticket type, order, payment, registration, attendee, refund, or check-in tables.
+- Existing template records contain fields such as `event_name` and `registration_link`; these must not be repurposed as the event data model.
+- Existing Explore, Template Detail, Published Design, and user Dashboard routes have existing template/design responsibilities. Preserve them and add event-specific experiences separately.
+- The repository contains historical SQL migration files, but the connected Supabase project currently reports no migration history. The live schema also contains an audit table without a corresponding migration in the repository. This is schema/migration drift and must be reconciled before any new schema migration is applied.
+- Existing access-control policies require review before exposing additional personal or event data. In particular, profile reads are currently available to all authenticated users, and template visibility must explicitly respect private-template settings.
+
+Do not infer that an empty migration-history response means the live database is empty or safe to rebuild. Do not replay existing migration files against the live project without a verified baseline and a reviewed reconciliation plan.
+
+### Read-only backend audit snapshot
+
+The following findings were confirmed against the connected Supabase project during the initial Stage 0 review. They are recorded here to prevent future implementation from assuming the repository and live database are already in sync.
+
+**Schema and migration tracking**
+- Live public tables: `templates`, `profiles`, and `auth_identity_unlink_audit`.
+- Live event/ticketing tables: none.
+- Repository migration files present at the time of review: four SQL files under `supabase/migrations/`.
+- Supabase migration listing: empty. No migration-tracking tables were found in the inspected `supabase_migrations` or `supabase_internal` schemas.
+- `auth_identity_unlink_audit` exists live but has no matching migration file in the repository.
+- No public views or Storage buckets were found in the inspected project.
+- Existing functions and triggers include auth/profile creation, identity-provider restrictions, template ownership, template timestamps, admin checks, template trash/restore/purge, and template-stat updates. These are part of the existing application contract and must not be recreated or removed casually.
+
+**Access-control findings requiring remediation design**
+- `profiles` has an authenticated SELECT policy with an unrestricted `USING (true)` condition. The table includes email addresses. Before tightening this policy, inspect every profile lookup in the application and replace any legitimate cross-user display need with a minimal, non-sensitive profile projection or a narrowly authorised server-side path.
+- `templates` has a public SELECT policy that permits every non-deleted row but does not include `is_private = false`. The application gallery filters private templates in its query, but client-side filtering is not an access-control boundary. A known private template slug may therefore remain readable through the Data API.
+- Several template policies overlap. PostgreSQL combines permissive policies with OR, so retaining a restrictive policy does not neutralise a broader permissive policy. The complete policy set must be reviewed together.
+- `auth_identity_unlink_audit` has RLS enabled but also has broad table grants and multiple overlapping policies. Its intended write/read actors and JWT claim assumptions need verification.
+- Multiple public-schema functions are SECURITY DEFINER. Their function bodies, search paths, execution grants, caller checks, and intended public exposure must be reviewed individually. In particular, account-provider lookup and template-stat mutation endpoints deserve an abuse/privacy review before being treated as safe public APIs.
+
+These are audit findings, not permission to modify production. Before remediation, map each affected policy/function to its actual application call sites, prepare a reversible migration, test the expected anonymous/owner/other-user/admin access matrix, and verify the result against the live schema.
+
+### Foundational product domains
+
+The following are conceptual domains, not approval to create tables immediately. Exact table names, columns, constraints, and relationships must be finalised after the migration and schema reconciliation stage.
+
+1. **Events**
+   - Organiser ownership and event identity.
+   - Title, description, category, cover/branding assets, location or online-event details, timezone, start/end dates, and public URL/slug.
+   - Draft, published, cancelled, and archived lifecycle states.
+   - Public, unlisted, and private visibility.
+   - Publication validation and clear organiser controls.
+   - Optional links to existing design templates or published design assets without coupling the event lifecycle to the template lifecycle.
+
+2. **Ticket types and inventory**
+   - Free and paid ticket types, with capacity and availability windows.
+   - Support for general admission and multiple named tiers such as VIP or early-bird where appropriate.
+   - Currency and monetary amounts stored as integer minor units; never use floating-point values for financial amounts.
+   - Server-enforced inventory and capacity; concurrent registrations must not oversell available tickets.
+   - Ticket availability and sales status must be derived from dates, capacity, and lifecycle rules rather than trusted client values.
+
+3. **Guest-first registration**
+   - Attendees must be able to register for free events without creating a Dummmy account.
+   - Capture only the information required by the organiser's registration form and event operations.
+   - Keep attendee contact and registration data private to the relevant organiser and authorised platform operations.
+   - Prevent duplicate or conflicting registrations using explicit, reviewed business rules.
+   - Support confirmation, cancellation, and attendee-facing confirmation details.
+   - Do not require an account merely to view an event or complete a free registration.
+
+4. **Orders, payments, and refunds**
+   - Keep order records, ticket allocations, payment attempts, provider references, and refunds distinct.
+   - Payment status must be confirmed by trusted server-side provider verification/webhooks, never by a browser redirect or client-supplied status.
+   - Design idempotent payment and webhook handling before accepting live payments.
+   - Define supported payment providers, settlement assumptions, fees, currencies, and refund rules before implementing paid ticket checkout.
+   - Free registrations must work independently of payment-provider availability.
+
+5. **Tickets and check-in**
+   - Issue a unique ticket or admission credential for each confirmed attendee/ticket allocation.
+   - QR codes must contain opaque, non-guessable references; do not encode attendee personal data in the QR payload.
+   - Check-in must be authorised to event staff, prevent accidental duplicate admission, and record auditable check-in state.
+   - Offline check-in, transfer, re-entry, and multi-session admission are not assumed in the first release; assess them separately if required.
+
+6. **Organiser operations**
+   - A dedicated organiser dashboard for event creation, publishing, ticket configuration, registration monitoring, and attendee management.
+   - Search, filtering, and export of attendee records with access controls.
+   - Event-level metrics must be based on authoritative records, not UI-only counters.
+   - Team permissions, staff invitations, promotions, automated campaigns, and advanced analytics are later capabilities unless explicitly added to the approved release scope.
+
+### Route and experience boundaries
+
+Add event experiences without changing the purpose of existing routes:
+
+- Public event discovery is a dedicated experience; it does not replace the existing template Explore gallery.
+- Event detail is a dedicated public event page; it is not the existing template detail or published-design page.
+- Organiser event management is a dedicated dashboard area; it does not overload the current design dashboard.
+- Registration and checkout are event-specific flows with their own confirmation, loading, validation, and error states.
+- Existing design routes and user workflows remain available and continue to use their current data contracts.
+
+Exact route paths and navigation placement must be checked against the current router and navigation components before implementation.
+
+### Delivery sequence and gates
+
+**Stage 0 — Reconciliation and security baseline (mandatory before feature schema work)**
+
+- Inventory all live tables, columns, indexes, constraints, grants, RLS policies, triggers, functions, views, and storage policies relevant to the application.
+- Compare the live schema with every repository migration and generated Supabase type.
+- Determine the origin and intended ownership of live objects missing from repository migrations.
+- Establish a safe, reviewable migration baseline without dropping, recreating, or blindly replaying live objects.
+- Resolve or explicitly scope existing profile and private-template access-control gaps.
+- Confirm the Data API exposure and explicit-grant requirements for every new exposed table. Supabase's October 30, 2026 enforcement means new public-schema tables must not rely on automatic Data API grants; see the [Supabase breaking-change notice](https://supabase.com/changelog/45329-breaking-change-tables-not-exposed-to-data-and-graphql-api-automatically).
+- Regenerate and reconcile TypeScript database types only after the schema contract is established.
+- No event feature implementation or production schema mutation is part of this stage unless separately approved.
+
+**Stage 1 — Event foundation**
+
+- Define and implement the event domain and ownership model.
+- Implement event draft, preview, publishing, visibility, editing, cancellation, and archive rules.
+- Add organiser event creation and management foundations.
+- Preserve the current template/design data model and existing routes.
+
+**Stage 2 — Public event experience**
+
+- Build public event discovery, search/filter foundations, and dedicated event detail pages.
+- Only published events with the appropriate visibility may appear publicly.
+- Respect event timezone, cancellation, capacity, and registration availability in displayed states.
+
+**Stage 3 — Ticket configuration and free registration**
+
+- Create ticket types and enforce capacity.
+- Build guest-first registration for free events.
+- Create attendee/registration records, confirmation, and organiser attendee views.
+- Verify duplicate submission, concurrent capacity, privacy, and authorisation behaviour.
+
+**Stage 4 — Paid ticketing**
+
+- Add order and payment records, provider integration, verified webhooks, idempotency, ticket issuance, and refund handling.
+- Do not enable live paid checkout until end-to-end payment verification and reconciliation are complete.
+
+**Stage 5 — Attendee operations**
+
+- Add secure ticket presentation, QR check-in, duplicate-scan handling, check-in audit records, and attendee exports.
+- Validate organiser/staff permissions and mobile check-in usability.
+
+**Later scope — Growth and advanced operations**
+
+- Team roles and staff permissions.
+- Promotions, discount codes, and group bookings.
+- Automated attendee communications.
+- Advanced analytics, revenue reporting, and multi-session event operations.
+
+### Security and data-handling requirements
+
+- Enable RLS on every exposed application table and define policies from the actual ownership and access model.
+- Use least-privilege SQL grants independently of RLS. Grant only the Data API operations each client role needs.
+- Never expose service-role or secret keys to browser code.
+- Do not use user-editable auth metadata as an authorisation source.
+- Keep attendee contact details, order/payment details, and private event data inaccessible to unrelated users and organisers.
+- Do not expose profile email addresses or other personal fields merely to support organiser discovery or attendee lists.
+- Use trusted server-side code for payment verification, inventory-sensitive operations, and privileged workflows.
+- Avoid public `SECURITY DEFINER` functions unless their need, execution grants, search path, and internal authorisation checks have been explicitly reviewed.
+- Index foreign keys and columns used by ownership policies and common event/attendee queries.
+- Add auditability for sensitive organiser and administrative actions.
+
+### Definition of done for the event-platform expansion
+
+- [ ] Existing design/editor/generator/template flows continue to work.
+- [ ] The event domain is separate from the template domain.
+- [ ] Schema, migrations, generated types, grants, RLS policies, and application queries agree.
+- [ ] Migration history and live schema have a documented, verified baseline.
+- [ ] Public visibility and organiser ownership are enforced by the database, not only by UI filtering.
+- [ ] Free registration works without attendee account creation.
+- [ ] Capacity and duplicate-registration rules are enforced under concurrent requests.
+- [ ] Payment status and paid-ticket issuance are based on trusted provider verification.
+- [ ] Attendee personal data is only available to authorised parties.
+- [ ] Event pages and organiser tools satisfy the existing Dummmy responsive, light/dark, accessibility, and reusable-component standards.
+- [ ] Loading, empty, validation, success, and failure states are complete.
+- [ ] Relevant existing and new workflows are verified before release.
+- [ ] No unrelated refactors, dependencies, design systems, or route replacements are introduced.
+
+### Scope and release controls
+
+This section defines the architectural direction and delivery gates. It does not authorise immediate production database changes, payment activation, deployment, or implementation of later-stage capabilities. Each implementation step must have a focused scope, update this document first when the scope changes, and be delivered as a reviewable, isolated change.
