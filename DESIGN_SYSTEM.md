@@ -802,3 +802,13 @@ The attendee DP (display-picture / event promotional graphic) flow described in 
 
 The new platform scope therefore focuses on event lifecycle, organiser tools, ticket types/inventory, attendee registration, payment and financial records, QR tickets/check-in, access policies, and optional referral rewards. The existing DP feature remains a preserved product capability.
 
+
+### Stage 0 — approved security remediation batch (2026-12-13)
+
+The user explicitly authorised a narrowly scoped live-database remediation batch. The approved boundary is limited to:
+
+1. Correct the existing templates_select_public policy so anonymous/public reads are limited to non-private, non-trashed templates, while authenticated owners and admins retain access to their own/private and administrative template workflows.
+2. Restrict increment_template_stat(text,text,integer) to exactly one increment per call and the existing supported stat names (views, downloads, shares); preserve anonymous public stat tracking.
+3. Revoke PUBLIC and anon execution on empty_trash(), soft_delete_template(uuid), restore_template(uuid), and permanent_delete_template(uuid), while retaining authenticated and service_role execution and the existing function-body owner/admin checks.
+
+No profile policy, admin identity, provider lookup, identity audit table, event schema, payment workflow, or other database object is in this approved batch. No deployment or merge is authorised. Production migration-history reconciliation remains a separate task; do not fabricate historical entries or replay the legacy migration directory.
