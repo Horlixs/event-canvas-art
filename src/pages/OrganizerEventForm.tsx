@@ -60,7 +60,7 @@ const toLocalInput = (value: string | null, timeZone: string) => {
     parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(value));
   }
   const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
-  return \`\${values.year}-\${values.month}-\${values.day}T\${values.hour}:\${values.minute}\`;
+  return values.year + "-" + values.month + "-" + values.day + "T" + values.hour + ":" + values.minute;
 };
 
 const toIso = (value: string, timeZone: string) => {
@@ -225,7 +225,7 @@ export default function OrganizerEventForm() {
         queryClient.invalidateQueries({ queryKey: ["organizer-event", user?.id, eventId] }),
       ]);
       toast.success(isEditing ? "Draft event updated." : "Draft event created.");
-      navigate(isEditing ? "/organizer" : \`/organizer/events/\${savedId}/edit\`);
+      navigate(isEditing ? "/organizer" : "/organizer/events/" + savedId + "/edit");
     },
     onError: (error: Error) => setFormError(error.message || "We couldn't save this event."),
   });
@@ -268,7 +268,7 @@ export default function OrganizerEventForm() {
               <OrganizerField label="Event URL" htmlFor="event-slug" hint="Lowercase letters, numbers and hyphens. The URL must be unique.">
                 <div className="org-url-control"><span className="org-url-prefix">/e/</span><input id="event-slug" value={draft.slug} onChange={(event) => { setSlugTouched(true); updateField("slug", slugify(event.target.value)); }} maxLength={70} required /></div>
               </OrganizerField>
-              <OrganizerField label="Short summary" htmlFor="event-summary" hint={\`\${draft.summary.length}/300 characters\`}>
+              <OrganizerField label="Short summary" htmlFor="event-summary" hint={draft.summary.length + "/300 characters"}>
                 <Textarea className="org-control" id="event-summary" value={draft.summary} onChange={(event) => updateField("summary", event.target.value)} maxLength={300} rows={3} placeholder="A concise introduction to your event." />
               </OrganizerField>
               <OrganizerField label="Description" htmlFor="event-description" hint="Describe what the event is about, what to expect and who should attend.">
