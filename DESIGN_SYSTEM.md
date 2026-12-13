@@ -887,3 +887,21 @@ A post-change Supabase Security Advisor review reports the following remaining i
 - Other authenticated SECURITY DEFINER functions are still reported. Review individually; do not mass-revoke functions that the existing dashboard uses.
 
 No changes for these remaining findings were made in this pass. The next production batch should be limited to the two trigger-only function ACLs and safe search_path hardening, with the Auth leaked-password setting handled separately.
+
+
+### Stage 0 — trigger-function hardening scope (2026-12-13)
+
+The next approved security pass is limited to the four existing trigger functions and their existing triggers:
+
+- public.handle_new_user() on auth.users
+- public.prevent_google_link() on auth.identities
+- public.set_template_user_id() on public.templates
+- public.update_updated_at_column() on public.templates
+
+Planned changes:
+1. Revoke direct EXECUTE from PUBLIC, anon and authenticated on handle_new_user() and prevent_google_link(). Preserve owner/service-role execution as appropriate. PostgreSQL trigger invocation does not depend on the invoking client role having EXECUTE on the trigger function; verify the attached triggers remain enabled.
+2. Pin all four function search paths to the empty path. Fully qualify every non-built-in reference (including public.profiles and auth.uid()) so function behavior is independent of caller-controlled search_path.
+3. Do not change trigger conditions, profile creation fields, Google identity checks, template ownership assignment, timestamp behavior, or trigger definitions.
+4. Verify function ACLs/search_path and trigger attachment/enabled state after applying. Do not invoke the Google identity trigger directly or simulate user creation in production.
+
+This pass does not touch Auth leaked-password protection, other RPC permissions, event schema, app code, deployment, merge, or production release. The Auth password-protection setting remains a separately scoped review item.
