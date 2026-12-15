@@ -394,3 +394,293 @@
   .org-app .org-wizard-actions .org-action { min-width:0; flex:1; padding-inline:var(--org-space-2); }
   .org-app .org-event-link-row { align-items:flex-start; }
 }
+
+
+/* Event wizard — composed as one focused, premium workspace */
+.org-app .org-page--wizard {
+  width: min(calc(100% - var(--org-page-gutter) - var(--org-page-gutter)), 960px);
+  max-width: 960px;
+  padding-top: 36px;
+}
+.org-app .org-page--wizard .org-breadcrumbs {
+  margin-bottom: 18px;
+}
+.org-app .org-page--wizard .org-page-header {
+  align-items: flex-start;
+  padding-bottom: 28px;
+  border-bottom-color: hsl(var(--org-border) / .72);
+}
+.org-app .org-page--wizard .org-eyebrow {
+  margin-bottom: 10px;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.org-app .org-page--wizard .org-page-title {
+  font-size: clamp(30px, 3.2vw, 38px);
+  letter-spacing: -.045em;
+  line-height: 1.12;
+}
+.org-app .org-page--wizard .org-page-description {
+  max-width: 560px;
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.org-app .org-progress-section {
+  margin: 28px 0 32px;
+}
+.org-app .org-progress-card {
+  padding: 24px 28px 22px;
+  border-color: hsl(var(--org-border));
+  border-radius: 16px;
+  background: hsl(var(--org-surface));
+  box-shadow: 0 8px 28px hsl(222 30% 10% / .045);
+}
+.org-app .org-progress-head {
+  align-items: center;
+  gap: 20px;
+}
+.org-app .org-progress-intro {
+  display: grid;
+  gap: 4px;
+}
+.org-app .org-progress-kicker {
+  color: hsl(var(--org-brand-text));
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.org-app .org-progress-card .org-surface-title {
+  font-size: 19px;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+.org-app .org-progress-card .org-surface-description {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.org-app .org-progress-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid hsl(var(--org-border));
+  border-radius: 8px;
+  color: hsl(var(--org-text-muted));
+  background: hsl(var(--org-surface-subtle));
+  font-size: 12px;
+  font-weight: 500;
+}
+.org-app .org-progress-count strong {
+  color: hsl(var(--org-text));
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.org-app .org-progress-track {
+  height: 4px;
+  margin-top: 20px;
+  background: hsl(var(--org-border));
+}
+.org-app .org-progress-fill {
+  background: hsl(var(--org-brand));
+}
+.org-app .org-progress-steps {
+  gap: 8px;
+  margin-top: 16px;
+}
+.org-app .org-progress-step {
+  position: relative;
+  min-height: 48px;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: hsl(var(--org-text-secondary));
+  font-size: 13px;
+  font-weight: 550;
+}
+.org-app .org-progress-step:hover {
+  background: hsl(var(--org-surface-subtle));
+  border-color: hsl(var(--org-border));
+}
+.org-app .org-progress-step--active {
+  color: hsl(var(--org-brand-text));
+  background: hsl(var(--org-brand-soft));
+  border-color: hsl(var(--org-brand) / .22);
+}
+.org-app .org-progress-step--complete:not(.org-progress-step--active) {
+  color: hsl(var(--org-text));
+}
+.org-app .org-step-number {
+  width: 28px;
+  height: 28px;
+  border-width: 1px;
+  font-size: 11px;
+  font-weight: 650;
+}
+.org-app .org-progress-step--active .org-step-number {
+  color: hsl(var(--org-on-brand));
+  border-color: hsl(var(--org-brand));
+  background: hsl(var(--org-brand));
+}
+.org-app .org-progress-step--complete:not(.org-progress-step--active) .org-step-number {
+  color: hsl(var(--org-on-brand));
+  border-color: hsl(var(--org-success));
+  background: hsl(var(--org-success));
+}
+.org-app .org-page--wizard .org-alert {
+  margin: 0 0 24px;
+  padding: 13px 16px;
+  border-radius: 10px;
+}
+.org-app .org-page--wizard .org-wizard-content {
+  width: 100%;
+  gap: 20px;
+}
+.org-app .org-page--wizard .org-form-section {
+  overflow: hidden;
+  border-radius: 16px;
+  border-color: hsl(var(--org-border));
+  box-shadow: 0 10px 32px hsl(222 30% 10% / .045);
+}
+.org-app .org-page--wizard .org-form-section-head {
+  align-items: center;
+  gap: 14px;
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid hsl(var(--org-border) / .72);
+}
+.org-app .org-page--wizard .org-form-section-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+}
+.org-app .org-page--wizard .org-form-section-head .org-surface-title {
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+.org-app .org-page--wizard .org-form-section-head .org-surface-description {
+  margin-top: 4px;
+  font-size: 13px;
+}
+.org-app .org-page--wizard .org-form-section-body {
+  gap: 22px;
+  padding: 26px 28px 30px;
+}
+.org-app .org-page--wizard .org-field {
+  gap: 9px;
+}
+.org-app .org-page--wizard .org-field-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.org-app .org-page--wizard .org-field-hint {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.org-app .org-page--wizard .org-control {
+  min-height: 46px;
+  height: 46px;
+  padding-inline: 14px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+.org-app .org-page--wizard textarea.org-control {
+  height: auto;
+  min-height: 112px;
+  padding-block: 12px;
+}
+.org-app .org-page--wizard .org-wizard-actions {
+  min-height: 76px;
+  padding: 14px 18px;
+  border: 1px solid hsl(var(--org-border));
+  border-radius: 13px;
+  background: hsl(var(--org-surface));
+  box-shadow: 0 6px 20px hsl(222 30% 10% / .035);
+}
+.org-app .org-page--wizard .org-wizard-actions .org-action {
+  min-width: 144px;
+  min-height: 44px;
+  height: 44px;
+  padding-inline: 18px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.org-app .org-page--wizard .org-event-link-panel {
+  padding: 18px;
+  border-radius: 12px;
+}
+.org-app .org-page--wizard .org-cover-upload {
+  gap: 16px;
+}
+.org-app .org-page--wizard .org-cover-preview {
+  max-height: 360px;
+  border-radius: 12px;
+}
+.dark .org-app .org-progress-card,
+.dark .org-app .org-page--wizard .org-form-section,
+.dark .org-app .org-page--wizard .org-wizard-actions {
+  box-shadow: 0 12px 32px hsl(0 0% 0% / .18);
+}
+.dark .org-app .org-progress-step--active {
+  background: hsl(var(--org-brand) / .13);
+  border-color: hsl(var(--org-brand) / .32);
+}
+@media (max-width: 760px) {
+  .org-app .org-page--wizard {
+    width: calc(100% - 32px);
+    padding-top: 24px;
+  }
+  .org-app .org-page--wizard .org-page-header {
+    padding-bottom: 22px;
+  }
+  .org-app .org-progress-section {
+    margin: 22px 0 24px;
+  }
+  .org-app .org-progress-card {
+    padding: 18px 16px 16px;
+  }
+  .org-app .org-progress-head {
+    align-items: flex-start;
+  }
+  .org-app .org-progress-count {
+    padding: 6px 8px;
+    white-space: nowrap;
+  }
+  .org-app .org-progress-steps {
+    gap: 4px;
+    margin-top: 14px;
+  }
+  .org-app .org-progress-step {
+    min-height: 58px;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 8px 6px;
+    font-size: 11px;
+    line-height: 1.25;
+  }
+  .org-app .org-step-number {
+    width: 25px;
+    height: 25px;
+  }
+  .org-app .org-page--wizard .org-form-section-head {
+    padding: 18px 16px 16px;
+  }
+  .org-app .org-page--wizard .org-form-section-body {
+    gap: 18px;
+    padding: 20px 16px 22px;
+  }
+  .org-app .org-page--wizard .org-wizard-actions {
+    min-height: 68px;
+    padding: 10px;
+  }
+  .org-app .org-page--wizard .org-wizard-actions .org-action {
+    min-width: 0;
+    padding-inline: 12px;
+  }
+}

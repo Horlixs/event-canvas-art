@@ -483,14 +483,14 @@ export default function OrganizerEventForm() {
   return (
     <main className="org-app">
       <OrganizerTopBar back />
-      <div className="org-page org-page--narrow">
+      <div className="org-page org-page--wizard">
         <OrganizerBreadcrumbs current={isEditing ? "Edit draft" : "New event"} />
         <OrganizerPageHeader
           eyebrow={"Event setup · Step " + (activeStepIndex + 1) + " of " + steps.length}
           title={isEditing ? "Edit your event" : "Create an event"}
           description="Work through one section at a time. Each step is saved as a draft before you continue."
         />
-        <div className="org-section">
+        <div className="org-progress-section">
           <OrganizerFormProgress sections={completionSections} activeStep={activeStep} onSelect={(step) => { if (isStepId(step)) void moveToStep(step); }} />
         </div>
 

@@ -67,8 +67,8 @@ export function OrganizerFormProgress({ sections, activeStep, onSelect }: { sect
   const percent = Math.round((completed / sections.length) * 100);
   return <section className="org-surface org-progress-card" aria-label="Event details">
     <div className="org-progress-head">
-      <div><h2 className="org-surface-title">Event details</h2><p className="org-surface-description">Move through each step to build your event draft.</p></div>
-      <p className="org-progress-count">{completed} of {sections.length} complete</p>
+      <div className="org-progress-intro"><span className="org-progress-kicker">YOUR EVENT</span><h2 className="org-surface-title">Event details</h2><p className="org-surface-description">A few focused steps to get your event ready.</p></div>
+      <p className="org-progress-count"><strong>{completed}</strong><span> of {sections.length} steps complete</span></p>
     </div>
     <div className="org-progress-track" role="progressbar" aria-label="Event setup progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}><div className="org-progress-fill" style={{ width: percent + "%" }} /></div>
     <nav className="org-progress-steps" aria-label="Event details steps">
