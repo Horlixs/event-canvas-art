@@ -1288,3 +1288,42 @@ Each component must have a clear responsibility, consistent dimensions, semantic
 - [ ] Mobile, tablet, and desktop layouts are intentionally designed with no overflow or sticky collisions.
 - [ ] All existing routes, navigation, data behaviour, validation, and draft-only rules are preserved.
 - [ ] Build/lint and available Preview checks are reported accurately; no claim of visual verification without actually inspecting the rendered routes.
+
+## Event creation wizard, generated URLs, and cover upload (2026-12-15)
+
+### Product behaviour
+
+- Remove the manually editable primary event URL/slug field from event creation.
+- Generate each event's primary slug with the same algorithm used by the existing DP publisher: eight random characters from `abcdefghijklmnopqrstuvwxyz0123456789`. Do not derive the primary slug from the event title.
+- Keep an optional custom URL as a separate action, mirroring the existing DP custom URL editor:
+  - lowercase and strip characters outside `a-z0-9-`;
+  - maximum 30 characters and minimum 3;
+  - show availability/validation feedback;
+  - save it separately from the generated slug;
+  - keep both the generated and custom URLs active.
+- Event routes use `/event/:slug`; DP routes remain `/dp/:slug`. Do not change or refactor DP generation, slug logic, or UI.
+- Check event slug/custom-slug collisions against both event slug columns before saving. Database enforcement must prevent route collisions, not rely only on client checks.
+
+### Guided event creation
+
+- Replace the long multi-section event form with four single-step screens: **Basics**, **Date & time**, **Location**, and **Cover image**.
+- Retain one **Event details** progress/navigation component. It must contain the four step links exactly once, be keyboard accessible, show the active/completed state, and allow navigation between steps without a second duplicate navigation list.
+- Render only the active step's fields. Every step has a working **Back** action and **Save & Continue** action; the first step's Back action returns to the organiser dashboard. The final step uses a clear save-draft completion action.
+- Persist each step as a draft before advancing. A newly created draft receives its generated slug when the Basics step is first saved; later steps update the same owned draft. Returning to an earlier step must reload/preserve saved values.
+- Step navigation, breadcrumbs, top-bar back, dashboard return, and edit-draft links must all resolve to valid destinations. Do not publish an event or imply it is live during draft creation.
+- Remove duplicated section navigation and progress summaries. The single Event details component owns step navigation and progress.
+
+### Cover image upload
+
+- Replace the non-functional URL-only cover field with a real, keyboard-accessible file picker/dropzone and image preview.
+- Store event cover images in a dedicated Supabase Storage bucket with a 5 MB limit and allowlisted image MIME types.
+- Publicly serve the image only as an event-cover asset; restrict upload, replacement, and deletion to the authenticated owner of the matching event. Storage paths must be namespaced by user and event ID.
+- Upload and save errors must be visible; show upload progress and do not save a broken cover URL. Retain the ability to remove/replace a selected cover.
+- Do not add gallery or additional image upload in this increment.
+
+### Boundaries and definition of done
+
+- Keep the existing organiser workspace onboarding and its separate workspace identity intact; this change concerns the event's public URL, not the organiser workspace slug.
+- No changes to DP generation, template editor, generator, auth, global tokens, payment, tickets, attendee registration, QR, or event publishing.
+- No unrelated refactors, new dependencies, PR, merge, or Production deployment.
+- Verify each step's save/reload/back/jump behaviour, generated and custom URL collision handling, upload ownership, MIME/size rejection, replacement, and light/dark responsive states before calling the work complete.
