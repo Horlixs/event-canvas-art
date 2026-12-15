@@ -48,6 +48,7 @@ export type Database = {
       events: {
         Row: {
           category: string | null
+          custom_slug: string | null
           city: string | null
           country_code: string | null
           cover_image_url: string | null
@@ -72,6 +73,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           category?: string | null
+          custom_slug?: string | null
           city?: string | null
           country_code?: string | null
           cover_image_url?: string | null
@@ -95,6 +97,7 @@ export type Database = {
         }
         Update: {
           category?: string | null
+          custom_slug?: string | null
           city?: string | null
           country_code?: string | null
           cover_image_url?: string | null

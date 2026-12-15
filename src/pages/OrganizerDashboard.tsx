@@ -56,14 +56,11 @@ export default function OrganizerDashboard() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [displayName, setDisplayName] = useState(String(user?.user_metadata?.full_name || "").trim());
-  const [workspaceSlug, setWorkspaceSlug] = useState("");
-  const [slugTouched, setSlugTouched] = useState(false);
 
   useEffect(() => {
     if (!user) return;
     const suggestedName = String(user.user_metadata?.full_name || user.email?.split("@")[0] || "").trim();
     setDisplayName((current) => current || suggestedName);
-    setWorkspaceSlug((current) => current || slugify(suggestedName || "organizer"));
   }, [user]);
 
   const organizerQuery = useQuery({
@@ -94,20 +91,26 @@ export default function OrganizerDashboard() {
     mutationFn: async () => {
       if (!user) throw new Error("Please sign in to create an organiser workspace.");
       const cleanName = displayName.trim();
-      const cleanSlug = slugify(workspaceSlug);
       if (cleanName.length < 2) throw new Error("Enter an organiser or organisation name.");
-      if (!cleanSlug) throw new Error("Choose a valid public workspace URL.");
 
-      const { error } = await supabase.from("organizers").insert({ id: user.id, display_name: cleanName, slug: cleanSlug });
-      if (error) {
-        if (error.code === "23505") {
-          const { data: existing, error: lookupError } = await supabase.from("organizers").select("*").eq("id", user.id).maybeSingle();
-          if (lookupError) throw lookupError;
-          if (existing) return existing as Organizer;
-          throw new Error("That workspace URL is already in use. Choose another one.");
+      let created = false;
+      const baseSlug = slugify(cleanName) || "organizer";
+      for (let attempt = 0; attempt < 5; attempt += 1) {
+        const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
+        let suffix = "";
+        for (let index = 0; index < 6; index += 1) suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+        const generatedSlug = baseSlug.slice(0, 60) + "-" + suffix;
+        const { error } = await supabase.from("organizers").insert({ id: user.id, display_name: cleanName, slug: generatedSlug });
+        if (!error) {
+          created = true;
+          break;
         }
-        throw error;
+        if (error.code !== "23505") throw error;
+        const { data: existing, error: lookupError } = await supabase.from("organizers").select("*").eq("id", user.id).maybeSingle();
+        if (lookupError) throw lookupError;
+        if (existing) return existing as Organizer;
       }
+      if (!created) throw new Error("We couldn't reserve your organiser workspace. Please try again.");
       const { data, error: lookupError } = await supabase.from("organizers").select("*").eq("id", user.id).single();
       if (lookupError) throw lookupError;
       return data as Organizer;
@@ -164,11 +167,7 @@ export default function OrganizerDashboard() {
                 <input className="org-control" id="organizer-name" value={displayName} onChange={(event) => {
                   const value = event.target.value;
                   setDisplayName(value);
-                  if (!slugTouched) setWorkspaceSlug(slugify(value));
                 }} placeholder="e.g. The Creative Collective" maxLength={100} required />
-              </OrganizerField>
-              <OrganizerField label="Public workspace URL" htmlFor="organizer-slug" hint="Use lowercase letters, numbers and hyphens. This address identifies your organiser workspace.">
-                <div className="org-url-control"><span className="org-url-prefix">dummmy.com/o/</span><input id="organizer-slug" value={workspaceSlug} onChange={(event) => { setSlugTouched(true); setWorkspaceSlug(slugify(event.target.value)); }} maxLength={70} required /></div>
               </OrganizerField>
               <Button type="submit" disabled={createWorkspace.isPending} className="org-action org-action--primary org-action--block">{createWorkspace.isPending ? <Loader2 className="org-icon org-spin" /> : null}Create workspace</Button>
             </form>

@@ -62,12 +62,25 @@ export function OrganizerEventRow({ event, formatDate, formatUpdated, onEdit }: 
   return event.status === "draft" ? <Link to={onEdit} aria-label={"Continue editing " + event.title} className="org-event-row">{content}</Link> : <div className="org-event-row">{content}</div>;
 }
 
-export function OrganizerFormProgress({ completed, percent, sections }: { completed: number; percent: number; sections: { label: string; complete: boolean }[] }) {
-  return <section className="org-surface org-progress-card" aria-label="Event setup progress"><div className="org-progress-head"><div><h2 className="org-surface-title">Event details</h2><p className="org-surface-description">Complete the core sections to build your event draft.</p></div><p className="org-progress-count">{completed} of {sections.length} complete</p></div><div className="org-progress-track" role="progressbar" aria-label="Core event details completed" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}><div className="org-progress-fill" style={{ width: percent + "%" }} /></div><div className="org-progress-steps">{sections.map((section, index) => <div key={section.label} className={section.complete ? "org-progress-step org-progress-step--complete" : "org-progress-step"}><span className="org-step-number">{section.complete ? <Check className="org-icon" /> : index + 1}</span><span>{section.label}</span></div>)}</div></section>;
-}
-
-export function OrganizerFormNavigation() {
-  return <nav aria-label="Event form sections" className="org-section-nav"><a className="org-section-link" href="#basic-information">1. Basics</a><a className="org-section-link" href="#date-and-time">2. Date &amp; time</a><a className="org-section-link" href="#event-location">3. Location</a><a className="org-section-link" href="#event-cover">4. Cover image</a></nav>;
+export function OrganizerFormProgress({ sections, activeStep, onSelect }: { sections: { id: string; label: string; complete: boolean }[]; activeStep: string; onSelect: (step: string) => void }) {
+  const completed = sections.filter((section) => section.complete).length;
+  const percent = Math.round((completed / sections.length) * 100);
+  return <section className="org-surface org-progress-card" aria-label="Event details">
+    <div className="org-progress-head">
+      <div><h2 className="org-surface-title">Event details</h2><p className="org-surface-description">Move through each step to build your event draft.</p></div>
+      <p className="org-progress-count">{completed} of {sections.length} complete</p>
+    </div>
+    <div className="org-progress-track" role="progressbar" aria-label="Event setup progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}><div className="org-progress-fill" style={{ width: percent + "%" }} /></div>
+    <nav className="org-progress-steps" aria-label="Event details steps">
+      {sections.map((section, index) => {
+        const active = activeStep === section.id;
+        return <button key={section.id} type="button" onClick={() => onSelect(section.id)} aria-current={active ? "step" : undefined} className={["org-progress-step", section.complete ? "org-progress-step--complete" : "", active ? "org-progress-step--active" : ""].filter(Boolean).join(" ")}>
+          <span className="org-step-number">{section.complete ? <Check className="org-icon" /> : index + 1}</span>
+          <span>{section.label}</span>
+        </button>;
+      })}
+    </nav>
+  </section>;
 }
 
 export function OrganizerFormSection({ id, title, description, icon: Icon, children }: { id: string; title: string; description?: string; icon: typeof CalendarDays; children: ReactNode }) {
