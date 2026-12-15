@@ -146,9 +146,15 @@
     width: min(calc(100% - var(--app-page-gutter) - var(--app-page-gutter)), var(--app-container-standard));
     margin-inline: auto;
   }
-  .app-container--wide { max-width: var(--app-container-wide); }
-  .app-container--form { max-width: var(--app-container-form); }
-  .app-container--auth { max-width: var(--app-container-auth); }
+  .app-container--wide {
+    width: min(calc(100% - var(--app-page-gutter) - var(--app-page-gutter)), var(--app-container-wide));
+  }
+  .app-container--form {
+    width: min(calc(100% - var(--app-page-gutter) - var(--app-page-gutter)), var(--app-container-form));
+  }
+  .app-container--auth {
+    width: min(calc(100% - var(--app-page-gutter) - var(--app-page-gutter)), var(--app-container-auth));
+  }
   .app-edge-container {
     padding-inline: max(var(--app-page-gutter), calc((100vw - var(--app-container-wide)) / 2));
   }
