@@ -394,7 +394,7 @@ const AdminDashboard: React.FC = () => {
     <div className="h-[100dvh] flex flex-col bg-[#fafafa] dark:bg-[#000] text-[#1d1d1f] dark:text-[#f5f5f7] font-sans tracking-tight transition-colors duration-300">
       
       {/* HEADER */}
-      <header className="h-14 border-b border-black/5 dark:border-white/5 bg-white/80 dark:bg-[#1c1c1e]/80 backdrop-blur-2xl flex items-center px-6 gap-4">
+      <header className="h-14 border-b border-black/5 dark:border-white/5 bg-white/80 dark:bg-[#1c1c1e]/80 backdrop-blur-2xl flex items-center app-edge-container gap-4">
         <div className="flex items-center gap-3 flex-1">
           <Link
             to="/"
@@ -422,7 +422,7 @@ const AdminDashboard: React.FC = () => {
 
       <div className="flex-1 overflow-auto">
         {/* TABS */}
-        <div className="sticky top-0 z-10 border-b border-black/5 dark:border-white/5 bg-white/50 dark:bg-[#1c1c1e]/50 backdrop-blur-md px-6 flex gap-8">
+        <div className="sticky top-0 z-10 border-b border-black/5 dark:border-white/5 bg-white/50 dark:bg-[#1c1c1e]/50 backdrop-blur-md app-edge-container flex gap-8">
           {['overview', 'users', 'templates', 'trash'].map(t => (
             <button
               key={t}
@@ -450,7 +450,7 @@ const AdminDashboard: React.FC = () => {
           ))}
         </div>
 
-        <div className="max-w-7xl mx-auto px-6 py-8">
+        <div className="app-container app-container--wide py-8">
           {/* OVERVIEW TAB */}
           {tab === 'overview' && (
             <motion.div

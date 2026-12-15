@@ -60,7 +60,7 @@ const SignUp: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-[#fafafa] dark:bg-[#000] text-[#1d1d1f] dark:text-[#f5f5f7] transition-colors duration-500">
       {/* Minimal Header */}
       <header className="w-full border-b border-black/[0.05] dark:border-white/[0.05] bg-white/70 dark:bg-black/70 backdrop-blur-2xl">
-        <div className="max-w-[1440px] mx-auto h-14 flex items-center justify-between px-6">
+        <div className="app-container app-container--wide h-14 flex items-center justify-between">
           <Link to="/" className="text-xl font-semibold tracking-tighter hover:opacity-70 transition-opacity">
             Dummmy<span className="text-blue-500">.</span>
           </Link>
@@ -73,7 +73,7 @@ const SignUp: React.FC = () => {
           initial={{ y: 30, opacity: 0, scale: 0.97 }}
           animate={{ y: 0, opacity: 1, scale: 1 }}
           transition={{ type: 'spring', damping: 28, stiffness: 300 }}
-          className="w-full max-w-[420px] bg-white dark:bg-[#1c1c1e] rounded-2xl shadow-2xl border border-black/5 dark:border-white/10 overflow-hidden"
+          className="w-full app-auth-card-width bg-white dark:bg-[#1c1c1e] rounded-2xl shadow-2xl border border-black/5 dark:border-white/10 overflow-hidden"
         >
           {/* Header */}
           <div className="p-6 pb-0">

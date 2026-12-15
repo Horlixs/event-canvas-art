@@ -66,7 +66,7 @@ const Homepage = () => {
       
       {/* 1. NAV - Restored All Links */}
       <header className="fixed top-0 w-full z-[100] border-b border-black/[0.05] dark:border-white/[0.05] bg-white/70 dark:bg-black/70 backdrop-blur-2xl">
-        <div className="max-w-[1440px] mx-auto h-14 flex items-center px-6">
+        <div className="app-container app-container--wide h-14 flex items-center">
           {/* Left — Logo (fixed width for balance) */}
           <div className="flex-1 flex items-center">
             <Link to="/" className="inline-flex items-center gap-2.5 text-xl font-semibold tracking-tighter hover:opacity-70 transition-opacity">
@@ -218,7 +218,7 @@ const Homepage = () => {
       </section>
 
       {/* 3. BENTO GRID */}
-      <SectionWrapper className="max-w-[1200px] mx-auto px-6 py-20">
+      <SectionWrapper className="app-container app-container--wide py-20">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
           {/* Main Card — row 1, 8 cols */}
           <a href="/create" onClick={handleCreateNew} className="md:col-span-8 group relative overflow-hidden rounded-3xl bg-white dark:bg-[#111] p-8 md:p-10 border border-black/[0.05] dark:border-white/[0.05] shadow-sm transition-all hover:shadow-xl flex flex-col gap-4 min-h-[260px]">
@@ -270,7 +270,7 @@ const Homepage = () => {
 
       {/* MOST RECENT TEMPLATES */}
       {recentTemplates.length > 0 && (
-        <SectionWrapper className="max-w-[1200px] mx-auto px-6 py-20">
+        <SectionWrapper className="app-container app-container--wide px-6 py-20">
           <div className="flex items-center justify-between mb-10">
             <div>
               <h2 className="text-3xl md:text-5xl font-bold tracking-tight">Most Recent</h2>
@@ -347,7 +347,7 @@ const Homepage = () => {
 
       {/* 4. SHOWCASE - Generic Links */}
       <SectionWrapper className="bg-[#f5f5f7] dark:bg-[#121212] py-32 mt-20">
-        <div className="max-w-[1200px] mx-auto px-6 text-center">
+        <div className="app-container app-container--wide text-center">
           <h2 className="text-4xl md:text-6xl font-bold mb-20 tracking-tight">Available for Campaigns and Communities</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-12 opacity-50">
              <div className="font-bold text-2xl cursor-default">Onboard3UITHIlorin</div>
@@ -364,7 +364,7 @@ const Homepage = () => {
       </SectionWrapper>
 
       {/* 5. FOOTER - Full Link Restoration */}
-      <footer className="pt-32 pb-12 px-6">
+      <footer className="pt-24 pb-12">
         <div className="max-w-[1200px] mx-auto">
           <div className="flex flex-col md:flex-row justify-between gap-16 pb-20 border-b border-black/[0.05] dark:border-white/[0.05]">
             <div className="max-w-xs">

@@ -270,7 +270,7 @@ const Dashboard: React.FC = () => {
     <div className="min-h-[100dvh] bg-[#fafafa] dark:bg-[#000] text-[#1d1d1f] dark:text-[#f5f5f7] font-sans tracking-tight transition-colors duration-300">
       {/* Header */}
       <header className="sticky top-0 z-50 bg-white/80 dark:bg-[#111]/80 backdrop-blur-2xl border-b border-black/[0.05] dark:border-white/[0.05] safe-top">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 h-14 flex items-center justify-between">
+        <div className="app-container app-container--wide h-14 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link to="/" className="p-1.5 -ml-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors active:scale-95">
               <ChevronLeft size={18} className="text-[#86868b]" />
@@ -298,7 +298,7 @@ const Dashboard: React.FC = () => {
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 md:px-6 py-6 md:py-10">
+      <main className="app-container app-container--wide py-6 md:py-10">
         {/* PROFILE HEADER */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
