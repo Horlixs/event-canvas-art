@@ -1327,3 +1327,92 @@ Each component must have a clear responsibility, consistent dimensions, semantic
 - No changes to DP generation, template editor, generator, auth, global tokens, payment, tickets, attendee registration, QR, or event publishing.
 - No unrelated refactors, new dependencies, PR, merge, or Production deployment.
 - Verify each step's save/reload/back/jump behaviour, generated and custom URL collision handling, upload ownership, MIME/size rejection, replacement, and light/dark responsive states before calling the work complete.
+
+## 18. Premium product experience and cross-page composition
+
+This section is a standing product-wide requirement. It applies to every future Dummmy change, including pages that are not part of the event platform.
+
+### Experience benchmark principles
+
+Use competitor research as a source of interaction patterns, not as a visual template to copy.
+
+- **Trankets:** make the organiser's next task obvious; keep event setup focused; separate event basics, location, descriptive details, ticket configuration, and operational settings into understandable stages; show useful event state and next actions together; keep the attendee, ticket, and event records connected.
+- **TixTango:** reduce the path from discovery to ticket purchase; prioritise mobile-first event discovery; make ticket purchase feel direct; support guest checkout; communicate private/invite-only access and QR entry clearly.
+- **Dummmy's product distinction:** preserve the existing design/template/DP workflows as first-class experiences. Event ticketing must feel like a natural extension of Dummmy, not a disconnected microsite or a second product with unrelated navigation and styling.
+
+Never copy competitor branding, layouts, text, or proprietary visual assets.
+
+### One authoritative content grid
+
+- Use one shared page container system across the product. Default wide content width is 1200px; standard application content is 1120px; focused forms and reading columns are 760px; narrow authentication content is 440px.
+- Every section within the same page must align to the same container edges unless a deliberate full-bleed media or background treatment is documented.
+- Nested cards, forms, section headers, tables, and action rows must not silently introduce a wider or narrower alignment plane.
+- Use a single responsive page gutter: 32px on wide desktop, 24px on tablet, and 16px on mobile. Safe-area insets must be respected.
+- A two-column layout must use an explicit content/aside grid and a consistent gap. The main column, aside, and page header must share the same parent grid.
+- Do not mix arbitrary max-width classes or hard-coded widths within one page. Add a named container variant only when the content genuinely requires it.
+
+### Composition and rhythm
+
+- Define page structure before styling individual cards. A page must have a clear header, primary task or content region, supporting context, and next action.
+- Keep section order aligned with the user's real workflow. A section must explain why it exists and how it relates to the previous and next section.
+- Use the spacing scale consistently: 4, 8, 12, 16, 24, 32, 40, 48, 64, 80px. Use 24–32px between major sections, 16–24px inside cards, and 8–12px between related controls.
+- Align titles, descriptions, controls, card edges, and action groups to a common grid. Avoid visually drifting columns, uneven card widths, inconsistent gutters, and isolated controls.
+- Use whitespace to establish hierarchy; do not fill every gap with a card, divider, badge, or decorative element.
+- Repeated cards in a row share a consistent grid, padding, radius, and internal alignment. Variable content may grow vertically but must not distort the grid.
+- Use full-bleed or asymmetric composition only when it serves a clear editorial or media purpose, never accidentally.
+
+### Typography and hierarchy
+
+- Keep Inter as the interface font and use a deliberate type scale with restrained weight contrast.
+- Page title: 28–32px desktop, 24–28px mobile. Section title: 18–22px. Card title: 15–17px. Body: 14–16px. Supporting text: 13–14px. Metadata: 12px minimum where practical.
+- Establish hierarchy through size, weight, line-height, and spacing—not by making every heading oversized or bold.
+- Use consistent line heights: display 1.1–1.2, headings 1.25–1.35, body 1.45–1.6.
+- Avoid arbitrary letter spacing, all-caps labels as a default, text that is too small to scan, and mixed font families.
+- Use tabular numerals for prices, metrics, dates, counts, and table values.
+
+### Shape, surfaces, and visual restraint
+
+- Use a coherent radius family: 8px controls, 10px compact surfaces, 12px standard cards, 16px large panels/dialogs. Pills are reserved for tags, status indicators, and genuinely pill-shaped controls.
+- Use one border treatment and a restrained elevation scale. Do not layer border + shadow + tinted background on every nested card.
+- Establish surface hierarchy with background and spacing first; use borders only to clarify boundaries.
+- Buttons in the same action group must have the same height, radius, typography, and icon alignment.
+- Inputs, selects, textareas, uploaders, and date/time controls must share heights, border, focus, helper text, and error treatment.
+- Avoid gratuitous gradients, oversized rounded cards, floating controls without purpose, and inconsistent corner shapes.
+
+### Task flow and information architecture
+
+- Prefer progressive disclosure: show only the decisions needed for the current task, while keeping progress and next steps understandable.
+- A multi-step workflow must have one coherent step navigation/progress system, clear completed/current/available states, and predictable Back/Continue behaviour.
+- Save behaviour must be explicit: users should know whether changes are saved automatically, saved as draft, or published.
+- Keep related tasks together. For event management, event overview, details, tickets, attendees, check-in, promotion, and settings must be connected through a consistent event workspace. Do not create isolated pages with no wayfinding.
+- Distinguish setup tasks from ongoing management tasks. Do not mix event creation fields with attendee operations or finance metrics prematurely.
+- Show context at the point of decision: event name, draft/published state, date, location, ticket availability, and relevant next action.
+- Avoid duplicate fields, duplicate navigation, duplicate progress indicators, and repeated calls to action.
+- All links and buttons must have clear labels and meaningful destinations. Do not present an element as interactive if it is not.
+
+### Responsive and accessibility quality
+
+- Design mobile layouts intentionally; do not simply stack desktop cards and preserve desktop spacing.
+- Use consistent breakpoints and ensure page gutters and content widths remain aligned at every viewport.
+- Use minimum 44px touch targets for primary mobile controls where possible.
+- Preserve visible keyboard focus, semantic heading order, accessible labels, reduced-motion preferences, and readable contrast.
+- Avoid horizontal scrolling for primary workflows. If a data table requires horizontal scrolling, provide a deliberate mobile alternative.
+
+### Review gate for every implementation
+
+Before coding:
+1. Map the user's task and the relationships between all sections involved.
+2. Inspect existing components, tokens, route structure, and relevant adjacent pages.
+3. Identify the page container and alignment grid before choosing component widths.
+4. Reuse existing primitives and remove inconsistency at the shared source rather than patching individual instances.
+5. Update this document before changing implementation.
+
+Before considering work complete:
+1. Review the entire page from top to bottom, not isolated components.
+2. Compare the left and right edges of all section headers, cards, forms, tables, and action areas.
+3. Check typography hierarchy, spacing rhythm, component shape, and alignment as one composition.
+4. Test mobile, tablet, desktop, light mode, and dark mode.
+5. Walk through the real user task from entry to completion and check every link, button, validation, save, and back action.
+6. Confirm no unrelated workflow or existing Dummmy capability was changed.
+
+**Standing acceptance standard:** Every Dummmy screen must feel like part of one carefully art-directed product. No section may look wider, narrower, heavier, denser, or more decorative than its neighbours without a clear product reason.
