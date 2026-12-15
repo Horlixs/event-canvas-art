@@ -1323,7 +1323,7 @@ Each component must have a clear responsibility, consistent dimensions, semantic
 
 ### Boundaries and definition of done
 
-- Keep the existing organiser workspace onboarding and its separate workspace identity intact; this change concerns the event's public URL, not the organiser workspace slug.
+- Keep the organiser display-name onboarding, but remove the manual public workspace URL input. Generate the internal organiser slug automatically from the display name with a collision-safe suffix; do not add or imply a public organiser page in this increment.
 - No changes to DP generation, template editor, generator, auth, global tokens, payment, tickets, attendee registration, QR, or event publishing.
 - No unrelated refactors, new dependencies, PR, merge, or Production deployment.
 - Verify each step's save/reload/back/jump behaviour, generated and custom URL collision handling, upload ownership, MIME/size rejection, replacement, and light/dark responsive states before calling the work complete.
