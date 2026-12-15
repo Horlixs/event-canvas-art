@@ -1301,7 +1301,7 @@ Each component must have a clear responsibility, consistent dimensions, semantic
   - show availability/validation feedback;
   - save it separately from the generated slug;
   - keep both the generated and custom URLs active.
-- Event routes use `/event/:slug`; DP routes remain `/dp/:slug`. Do not change or refactor DP generation, slug logic, or UI.
+- Event URLs use the `/event/:slug` convention; DP routes remain `/dp/:slug`. The public event-page resolver belongs to the public event pages stage and is not part of this organiser-flow increment. Do not change or refactor DP generation, slug logic, or UI.
 - Check event slug/custom-slug collisions against both event slug columns before saving. Database enforcement must prevent route collisions, not rely only on client checks.
 
 ### Guided event creation
