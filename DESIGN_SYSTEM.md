@@ -1416,3 +1416,31 @@ Before considering work complete:
 6. Confirm no unrelated workflow or existing Dummmy capability was changed.
 
 **Standing acceptance standard:** Every Dummmy screen must feel like part of one carefully art-directed product. No section may look wider, narrower, heavier, denser, or more decorative than its neighbours without a clear product reason.
+
+## 19. Organiser wizard visual redesign — corrective scope (2026-12-15)
+
+The previous shared-token pass is not accepted as the finished visual redesign. It improved alignment primitives but did not materially elevate the organiser UI. This corrective scope authorises a focused visual redesign of the organiser dashboard and event creation wizard, retaining all existing behaviour and data contracts.
+
+### Event creation page composition
+- The page header, progress navigator, active step content, and footer actions must share one consistent content grid and width.
+- The Event details progress surface must have explicit bottom separation from the active step surface: at least 32px desktop and 24px mobile. No adjacent section may visually collide or appear merged.
+- Give the progress navigator a deliberate visual hierarchy: compact eyebrow/context, readable heading and completion state, a thin progress indicator, and clearly differentiated step controls. Active, completed, upcoming, hover, focus, and disabled states must be visually distinct without relying on colour alone.
+- On wide screens, compose the wizard as a balanced workspace: main form column plus a restrained contextual side panel only where it provides useful event-specific guidance or preview. Both columns must share a parent grid and align to the same top and bottom rhythm. On smaller screens, collapse the side panel cleanly without losing essential information.
+- The active step must read as the primary task. Use a strong section title, concise explanation, grouped fields, consistent field labels/help/errors, and a clear action footer. Avoid stacking several visually identical bordered cards.
+- Keep the four-step flow and all current persistence, validation, generated URL, custom URL, cover upload and draft-only semantics unchanged.
+
+### Premium art direction
+- Create depth through canvas/surface contrast, deliberate whitespace, typographic scale, and restrained elevation—not decorative gradients or piles of cards.
+- Introduce a refined, restrained brand accent treatment for active navigation and primary actions; maintain semantic theme compatibility in light and dark modes.
+- Improve typography hierarchy materially: page title, step title, field label, supporting copy, and metadata must be distinguishable at a glance.
+- Standardise the shape system across the entire organiser experience; controls, progress navigation, panels, upload surfaces and buttons must feel like one family.
+- Avoid small low-contrast metadata, cramped navigation, huge empty panels, arbitrary width differences, and redundant helper copy.
+- Dashboard composition must receive the same attention: page intro and primary action, metric row, event list and empty state must form one aligned and balanced composition.
+
+### Required acceptance checks
+- The progress panel and next section have a visibly intentional gap at desktop, tablet and mobile sizes.
+- Header, progress panel, active form, and action footer share the same content edges.
+- The organiser experience has a noticeable and coherent visual improvement beyond width/token changes.
+- All four wizard steps, jump navigation, back/continue, save/reload, upload selection, remove/replace and route links retain their existing behaviour.
+- No unrelated Dummmy pages or the existing DP workflow are changed in this corrective pass.
+- Do not claim final visual QA unless rendered screens are actually inspected at multiple viewport sizes and themes.
