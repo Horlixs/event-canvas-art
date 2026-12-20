@@ -62,10 +62,10 @@ const Homepage = () => {
     : user?.email?.[0]?.toUpperCase() || '?';
 
   return (
-    <main className="min-h-screen bg-[#fafafa] dark:bg-[#000] text-[#1d1d1f] dark:text-[#f5f5f7] selection:bg-blue-500/30 font-sans tracking-tight transition-colors duration-500">
+    <main className="min-h-screen bg-paper dark:bg-background text-ink dark:text-ink selection:bg-blue-500/30 font-sans tracking-tight transition-colors duration-500">
       
       {/* 1. NAV - Restored All Links */}
-      <header className="fixed top-0 w-full z-[100] border-b border-black/[0.05] dark:border-white/[0.05] bg-white/70 dark:bg-black/70 backdrop-blur-2xl">
+      <header className="fixed top-0 w-full z-[100] border-b border-line dark:border-line bg-white/70 dark:bg-black/70 backdrop-blur-2xl">
         <div className="max-w-[1440px] mx-auto h-14 flex items-center px-6">
           {/* Left — Logo (fixed width for balance) */}
           <div className="flex-1 flex items-center">
@@ -89,7 +89,7 @@ const Homepage = () => {
                   onClick={() => setProfileOpen(!profileOpen)}
                   className="flex items-center gap-2.5 h-9 pl-1 pr-3 rounded-full bg-black/[0.04] dark:bg-white/[0.06] hover:bg-black/[0.07] dark:hover:bg-white/[0.1] transition-all active:scale-95"
                 >
-                  <div className="w-7 h-7 rounded-full bg-[#0842C7] flex items-center justify-center text-white text-[11px] font-bold shadow-sm">
+                  <div className="w-7 h-7 rounded-full bg-[#aa4128] flex items-center justify-center text-white text-[11px] font-bold shadow-sm">
                     {userInitials}
                   </div>
                   <span className="text-[13px] font-medium hidden sm:block max-w-[120px] truncate">
@@ -104,18 +104,18 @@ const Homepage = () => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 6, scale: 0.95 }}
                       transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute right-0 top-full mt-2 w-[240px] bg-white dark:bg-[#1c1c1e] rounded-2xl shadow-2xl border border-black/[0.06] dark:border-white/[0.08] overflow-hidden z-50"
+                      className="absolute right-0 top-full mt-2 w-[240px] bg-white dark:bg-card rounded-2xl shadow-2xl border border-line dark:border-white/[0.08] overflow-hidden z-50"
                     >
-                      <div className="p-4 border-b border-black/[0.05] dark:border-white/[0.05]">
+                      <div className="p-4 border-b border-line dark:border-line">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full bg-[#0842C7] flex items-center justify-center text-white text-[13px] font-bold shadow-sm">
+                          <div className="w-10 h-10 rounded-full bg-[#aa4128] flex items-center justify-center text-white text-[13px] font-bold shadow-sm">
                             {userInitials}
                           </div>
                           <div className="min-w-0 flex-1">
                             <p className="text-[13px] font-semibold truncate">
                               {user.user_metadata?.full_name || 'User'}
                             </p>
-                            <p className="text-[11px] text-[#86868b] truncate">{user.email}</p>
+                            <p className="text-[11px] text-muted-foreground truncate">{user.email}</p>
                           </div>
                         </div>
                       </div>
@@ -125,7 +125,7 @@ const Homepage = () => {
                           onClick={() => setProfileOpen(false)}
                           className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-medium hover:bg-black/[0.04] dark:hover:bg-white/[0.04] transition-colors"
                         >
-                          <LayoutDashboard size={15} className="text-[#86868b]" />
+                          <LayoutDashboard size={15} className="text-muted-foreground" />
                           Dashboard
                         </Link>
                         <Link
@@ -133,7 +133,7 @@ const Homepage = () => {
                           onClick={(e) => { setProfileOpen(false); handleCreateNew(e); }}
                           className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-medium hover:bg-black/[0.04] dark:hover:bg-white/[0.04] transition-colors"
                         >
-                          <Zap size={15} className="text-[#86868b]" />
+                          <Zap size={15} className="text-muted-foreground" />
                           Create New
                         </Link>
                         {import.meta.env.VITE_ADMIN_EMAIL && user?.email === import.meta.env.VITE_ADMIN_EMAIL && (
@@ -157,10 +157,10 @@ const Homepage = () => {
             ) : (
               <>
                 <Link to="/signin">
-                    <Button variant="ghost" className="text-[13px] hover:bg-[#0953D7] h-8 rounded-full">Sign In</Button>
+                    <Button variant="ghost" className="text-[13px] hover:bg-[#923720] h-8 rounded-full">Sign In</Button>
                 </Link>
                 <a href="/create" onClick={handleCreateNew}>
-                    <Button className="bg-[#0842C7] hover:bg-[#0842C7] text-white text-[13px] h-8 px-4 rounded-full transition-all">
+                    <Button className="bg-[#aa4128] hover:bg-[#aa4128] text-white text-[13px] h-8 px-4 rounded-full transition-all">
                     Get Started
                     </Button>
                 </a>
@@ -189,7 +189,7 @@ const Homepage = () => {
                 A Self-Editable Template
               </span>
             </h1>
-            <p className="text-md md:text-xl text-[#86868b] max-w-2xl mx-auto leading-relaxed mb-12">
+            <p className="text-md md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-12">
               Upload a design, add editable fields, and share a link.
               Anyone can generate their own personalized version instantly.
             </p>
@@ -211,13 +211,13 @@ const Homepage = () => {
       <SectionWrapper className="max-w-[1200px] mx-auto px-6 py-20">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
           {/* Main Card — row 1, 8 cols */}
-          <a href="/create" onClick={handleCreateNew} className="md:col-span-8 group relative overflow-hidden rounded-3xl bg-white dark:bg-[#111] p-8 md:p-10 border border-black/[0.05] dark:border-white/[0.05] shadow-sm transition-all hover:shadow-xl flex flex-col gap-4 min-h-[260px]">
+          <a href="/create" onClick={handleCreateNew} className="md:col-span-8 group relative overflow-hidden rounded-3xl bg-white dark:bg-card p-8 md:p-10 border border-line dark:border-line shadow-sm transition-all hover:shadow-xl flex flex-col gap-4 min-h-[260px]">
             <div className="w-10 h-10 rounded-2xl bg-blue-500/10 flex items-center justify-center shrink-0">
               <Zap size={18} className="text-blue-500" />
             </div>
             <div className="flex-1">
               <h3 className="text-2xl md:text-3xl font-bold mb-3">Instant Studio</h3>
-              <p className="text-[15px] text-[#86868b] leading-relaxed max-w-sm">Turn any design into a self-editable template in seconds.</p>
+              <p className="text-[15px] text-muted-foreground leading-relaxed max-w-sm">Turn any design into a self-editable template in seconds.</p>
             </div>
             <span className="text-blue-500 text-[14px] font-semibold flex items-center gap-1.5 mt-auto">
               Open editor <ArrowRight size={14} />
@@ -232,23 +232,23 @@ const Homepage = () => {
             </div>
             <div className="flex-1 flex flex-col justify-end">
               <h3 className="text-xl font-bold mb-2">Built for Campaigns</h3>
-              <p className="text-[14px] text-[#86868b] leading-relaxed">Event flyers, department campaigns, and community profile frames — one link does it all.</p>
+              <p className="text-[14px] text-muted-foreground leading-relaxed">Event flyers, department campaigns, and community profile frames — one link does it all.</p>
             </div>
           </Link>
 
           {/* Analytics Card — row 2, 4 cols */}
-          <div className="md:col-span-4 rounded-3xl border border-black/[0.05] dark:border-white/[0.05] bg-white dark:bg-[#111] p-8 md:p-10 flex flex-col gap-4 min-h-[220px]">
+          <div className="md:col-span-4 rounded-3xl border border-line dark:border-line bg-white dark:bg-card p-8 md:p-10 flex flex-col gap-4 min-h-[220px]">
             <div className="w-10 h-10 rounded-2xl bg-purple-500/10 flex items-center justify-center shrink-0">
               <BarChart3 size={18} className="text-purple-500" />
             </div>
             <div className="flex-1 flex flex-col justify-end">
               <h3 className="text-xl font-bold mb-2">Realtime Insights</h3>
-              <p className="text-[14px] text-[#86868b] leading-relaxed">Track views and downloads across every template you publish.</p>
+              <p className="text-[14px] text-muted-foreground leading-relaxed">Track views and downloads across every template you publish.</p>
             </div>
           </div>
 
           {/* CTA Card — row 2, 8 cols */}
-          <div className="md:col-span-8 rounded-3xl bg-[#0842C7] text-white p-8 md:p-10 flex flex-col justify-between overflow-hidden relative min-h-[220px]">
+          <div className="md:col-span-8 rounded-3xl bg-[#aa4128] text-white p-8 md:p-10 flex flex-col justify-between overflow-hidden relative min-h-[220px]">
             <div className="relative z-10">
               <h3 className="text-2xl md:text-3xl font-bold mb-3">One link. Infinite personalizations.</h3>
               <p className="text-[15px] opacity-75 max-w-sm leading-relaxed">Your audience opens the link, fills in their details, and downloads their version. No account needed.</p>
@@ -264,7 +264,7 @@ const Homepage = () => {
           <div className="flex items-center justify-between mb-10">
             <div>
               <h2 className="text-3xl md:text-5xl font-bold tracking-tight">Most Recent</h2>
-              <p className="text-[#86868b] text-[15px] mt-2">Fresh templates from the community</p>
+              <p className="text-muted-foreground text-[15px] mt-2">Fresh templates from the community</p>
             </div>
             <Link to="/explore" className="hidden sm:flex border-black/10 dark:border-white/20 items-center gap-1.5 text-[13px] font-semibold bg-[#f5f5f7] dark:bg-[#121212] rounded-full border-black/10 dark:border-white/10 h-12 px-8 hover:bg-black/5 dark:hover:bg-white/5 transition-all active:scale-95">
               View all <ChevronRight size={14} />
@@ -283,7 +283,7 @@ const Homepage = () => {
                   to={`/dp/${t.custom_slug || t.slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group bg-white dark:bg-[#1c1c1e] border border-black/[0.05] dark:border-white/[0.05] rounded-2xl overflow-hidden hover:shadow-xl hover:border-blue-500/10 transition-all duration-300 block"
+                  className="group bg-white dark:bg-card border border-line dark:border-line rounded-2xl overflow-hidden hover:shadow-xl hover:border-blue-500/10 transition-all duration-300 block"
                 >
                   {/* Thumbnail */}
                   <div
@@ -304,7 +304,7 @@ const Homepage = () => {
                     )}
                     {/* Hover overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3">
-                      <span className="h-8 px-3.5 rounded-full bg-white/95 text-[11px] font-semibold text-[#1d1d1f] flex items-center gap-1.5 shadow-lg">
+                      <span className="h-8 px-3.5 rounded-full bg-white/95 text-[11px] font-semibold text-ink flex items-center gap-1.5 shadow-lg">
                         Generate DP <ArrowRight size={12} />
                       </span>
                     </div>
@@ -313,9 +313,9 @@ const Homepage = () => {
                   <div className="p-4">
                     <h3 className="text-[14px] font-semibold truncate mb-2 group-hover:text-blue-500 transition-colors">{t.name}</h3>
                     {t.creator_name && (
-                      <p className="text-[11px] text-[#86868b] mb-1.5 truncate">Created by: {t.creator_name}</p>
+                      <p className="text-[11px] text-muted-foreground mb-1.5 truncate">Created by: {t.creator_name}</p>
                     )}
-                    <div className="flex items-center gap-3 text-[11px] text-[#86868b]">
+                    <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
                       <span className="flex items-center gap-1"><Eye size={10} /> {(t.views || 0).toLocaleString()}</span>
                       <span className="flex items-center gap-1"><Download size={10} /> {(t.downloads || 0).toLocaleString()}</span>
                       <span className="flex items-center gap-1"><Clock size={10} /> {new Date(t.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
@@ -356,13 +356,13 @@ const Homepage = () => {
       {/* 5. FOOTER - Full Link Restoration */}
       <footer className="pt-32 pb-12 px-6">
         <div className="max-w-[1200px] mx-auto">
-          <div className="flex flex-col md:flex-row justify-between gap-16 pb-20 border-b border-black/[0.05] dark:border-white/[0.05]">
+          <div className="flex flex-col md:flex-row justify-between gap-16 pb-20 border-b border-line dark:border-line">
             <div className="max-w-xs">
               <Link to="/" className="inline-flex items-center gap-2.5 text-xl font-bold tracking-tighter">
                 <img src="/favicon.ico" alt="Dummmy logo" className="w-8 h-8 rounded-md object-cover" />
                 <span>Dummmy</span>
               </Link>
-              <p className="mt-4 text-[13px] text-[#86868b] leading-relaxed">
+              <p className="mt-4 text-[13px] text-muted-foreground leading-relaxed">
                 Dummmy helps you turn designs into self-editable templates people can personalize and share.
               </p>
             </div>
@@ -394,7 +394,7 @@ const Homepage = () => {
               />
             </div>
           </div>
-          <div className="pt-8 text-[12px] text-[#86868b] flex flex-col md:flex-row justify-between gap-4">
+          <div className="pt-8 text-[12px] text-muted-foreground flex flex-col md:flex-row justify-between gap-4">
             <p>© {new Date().getFullYear()} HSD Inc. All rights reserved.</p>
             <div className="flex gap-6">
               <p>Nigeria</p>
@@ -411,14 +411,14 @@ const FooterGroup = ({ title, links }) => {
   const navigate = useNavigate();
   return (
     <div className="flex flex-col gap-3">
-      <h4 className="text-[12px] font-semibold uppercase tracking-widest text-[#1d1d1f] dark:text-[#f5f5f7] mb-2">{title}</h4>
+      <h4 className="text-[12px] font-semibold uppercase tracking-widest text-ink dark:text-ink mb-2">{title}</h4>
       {links.map(link => (
         link.path === '/create' ? (
           <a
             key={link.name}
             href="/create"
             onClick={(e) => { e.preventDefault(); localStorage.removeItem('canvas_editor_state'); navigate('/create'); }}
-            className="text-[13px] text-[#86868b] hover:text-blue-500 transition-colors"
+            className="text-[13px] text-muted-foreground hover:text-blue-500 transition-colors"
           >
             {link.name}
           </a>
@@ -426,7 +426,7 @@ const FooterGroup = ({ title, links }) => {
           <Link 
             key={link.name} 
             to={link.path} 
-            className="text-[13px] text-[#86868b] hover:text-blue-500 transition-colors"
+            className="text-[13px] text-muted-foreground hover:text-blue-500 transition-colors"
           >
             {link.name}
           </Link>
