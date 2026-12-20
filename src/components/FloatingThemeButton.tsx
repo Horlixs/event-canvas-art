@@ -4,18 +4,19 @@ import { useTheme } from '@/hooks/useTheme';
 
 export const FloatingThemeButton: React.FC = () => {
   const { theme, setTheme } = useTheme();
+  const nextTheme = theme === 'light' ? 'dark' : 'light';
 
   return (
     <button
-      onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-      className="fixed bottom-6 right-6 w-12 h-12 rounded-full bg-white dark:bg-[#2a2a2a] border border-black/10 dark:border-white/10 shadow-lg hover:shadow-xl dark:shadow-black/30 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 z-50"
-      aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-      title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+      onClick={() => setTheme(nextTheme)}
+      className="fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink shadow-subtle transition-colors hover:bg-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      aria-label={`Switch to ${nextTheme} mode`}
+      title={`Switch to ${nextTheme} mode`}
     >
       {theme === 'dark' ? (
-        <Sun size={20} className="text-yellow-500" />
+        <Sun size={18} className="text-primary" />
       ) : (
-        <Moon size={20} className="text-slate-700" />
+        <Moon size={18} className="text-primary" />
       )}
     </button>
   );
