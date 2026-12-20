@@ -735,7 +735,7 @@ export const Editor: React.FC = () => {
                 <div className="flex-1 overflow-y-auto p-4 overscroll-contain">
                   {activeTab !== 'layers' ? (
                     !selectedId ? (
-                      {activeTab === 'style' ? <div className="space-y-8 px-1 py-2">
+                      activeTab === 'style' ? <div className="space-y-8 px-1 py-2">
                         {/* Canvas info */}
                         <div className="space-y-4">
                           <h3 className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#86868b]">Artboard</h3>
@@ -846,7 +846,7 @@ export const Editor: React.FC = () => {
                           <p className="text-[12px] font-semibold">Select a text layer</p>
                           <p className="mt-1 text-[11px] leading-relaxed text-[#635a54] dark:text-[#d0bdb0]">Choose a text element from the canvas or Layers to edit its content and typography.</p>
                         </div>
-                      )}
+                      )
                     ) : (
                       <PropertiesPanel element={selectedElement!} activeSection={activeTab} onUpdate={(updates) => updateElement(selectedId, updates)} onClose={clearSelection} />
                     )
