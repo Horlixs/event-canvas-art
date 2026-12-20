@@ -61,9 +61,9 @@ const ResetPassword: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fafafa] dark:bg-[#000] text-[#1d1d1f] dark:text-[#f5f5f7] transition-colors duration-500">
+    <div className="min-h-screen flex flex-col bg-paper dark:bg-background text-ink dark:text-ink transition-colors duration-500">
       {/* Minimal Header */}
-      <header className="w-full border-b border-black/[0.05] dark:border-white/[0.05] bg-white/70 dark:bg-black/70 backdrop-blur-2xl">
+      <header className="w-full border-b border-line dark:border-line bg-white/70 dark:bg-black/70 backdrop-blur-2xl">
         <div className="max-w-[1440px] mx-auto h-14 flex items-center justify-between px-6">
           <Link to="/" className="text-xl font-semibold tracking-tighter hover:opacity-70 transition-opacity">
             Dummmy<span className="text-blue-500">.</span>
@@ -77,15 +77,15 @@ const ResetPassword: React.FC = () => {
           initial={{ y: 30, opacity: 0, scale: 0.97 }}
           animate={{ y: 0, opacity: 1, scale: 1 }}
           transition={{ type: 'spring', damping: 28, stiffness: 300 }}
-          className="w-full max-w-[420px] bg-white dark:bg-[#1c1c1e] rounded-2xl shadow-2xl border border-black/5 dark:border-white/10 overflow-hidden"
+          className="w-full max-w-[420px] bg-white dark:bg-card rounded-2xl shadow-2xl border border-black/5 dark:border-white/10 overflow-hidden"
         >
           {success ? (
             <div className="p-6 space-y-4 text-center">
               <CheckCircle2 size={48} className="mx-auto text-green-500" />
-              <h2 className="text-[22px] font-bold text-[#1d1d1f] dark:text-[#f5f5f7]">
+              <h2 className="text-[22px] font-bold text-ink dark:text-ink">
                 Password updated
               </h2>
-              <p className="text-[13px] text-[#86868b]">
+              <p className="text-[13px] text-muted-foreground">
                 Your password has been reset successfully. Redirecting to dashboard...
               </p>
             </div>
@@ -93,10 +93,10 @@ const ResetPassword: React.FC = () => {
             <>
               {/* Header */}
               <div className="p-6 pb-0">
-                <h2 className="text-[22px] font-bold text-[#1d1d1f] dark:text-[#f5f5f7]">
+                <h2 className="text-[22px] font-bold text-ink dark:text-ink">
                   Set new password
                 </h2>
-                <p className="text-[13px] text-[#86868b] mt-1">
+                <p className="text-[13px] text-muted-foreground mt-1">
                   Choose a strong password for your account
                 </p>
               </div>
@@ -120,7 +120,7 @@ const ResetPassword: React.FC = () => {
 
                   {/* New Password */}
                   <div className="relative">
-                    <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#86868b]" />
+                    <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
                     <input
                       type={showPassword ? 'text' : 'password'}
                       placeholder="New password (min 6 characters)"
@@ -128,12 +128,12 @@ const ResetPassword: React.FC = () => {
                       onChange={(e) => setPassword(e.target.value)}
                       required
                       minLength={6}
-                      className="w-full pl-10 pr-12 py-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.03] text-[14px] outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500/30 transition-all placeholder:text-[#86868b]/50"
+                      className="w-full pl-10 pr-12 py-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.03] text-[14px] outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500/30 transition-all placeholder:text-muted-foreground/50"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#86868b] hover:text-[#1d1d1f] dark:hover:text-[#f5f5f7] transition-colors"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-ink dark:hover:text-[#f5f5f7] transition-colors"
                     >
                       {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                     </button>
@@ -141,7 +141,7 @@ const ResetPassword: React.FC = () => {
 
                   {/* Confirm Password */}
                   <div className="relative">
-                    <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#86868b]" />
+                    <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
                     <input
                       type={showPassword ? 'text' : 'password'}
                       placeholder="Confirm new password"
@@ -149,7 +149,7 @@ const ResetPassword: React.FC = () => {
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       required
                       minLength={6}
-                      className="w-full pl-10 pr-4 py-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.03] text-[14px] outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500/30 transition-all placeholder:text-[#86868b]/50"
+                      className="w-full pl-10 pr-4 py-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.03] text-[14px] outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500/30 transition-all placeholder:text-muted-foreground/50"
                     />
                   </div>
 
@@ -157,7 +157,7 @@ const ResetPassword: React.FC = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3 rounded-xl bg-[#0842C7] hover:bg-[#0953D7] text-white text-[14px] font-semibold transition-all disabled:opacity-50 flex items-center justify-center gap-2 active:scale-[0.98]"
+                    className="w-full py-3 rounded-xl bg-[#aa4128] hover:bg-[#923720] text-white text-[14px] font-semibold transition-all disabled:opacity-50 flex items-center justify-center gap-2 active:scale-[0.98]"
                   >
                     {loading && <Loader2 size={16} className="animate-spin" />}
                     Update Password
