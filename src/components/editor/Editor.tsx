@@ -44,13 +44,13 @@ const LayerItem: React.FC<{
       onClick={onSelect}
       className={cn(
         "group flex items-center gap-2 p-2 rounded-xl border transition-all cursor-pointer active:scale-[0.98]",
-        isSelected ? "bg-blue-500/[0.06] border-blue-500/20 shadow-sm" : "border-transparent hover:bg-black/[0.02] dark:hover:bg-white/[0.02]"
+        isSelected ? "bg-[#aa4128]/[0.06] border-[#aa4128]/20 shadow-sm" : "border-transparent hover:bg-black/[0.02] dark:hover:bg-white/[0.02]"
       )}
     >
       {showReorder && <GripVertical size={12} className="text-[#86868b]/30 shrink-0" />}
       <div className={cn(
         "w-6 h-6 rounded-md flex items-center justify-center text-[9px] font-bold shrink-0",
-        isSelected ? "bg-blue-500/10 text-blue-500" : "bg-black/[0.05] dark:bg-white/[0.05] opacity-60"
+        isSelected ? "bg-[#aa4128]/10 text-[#aa4128]" : "bg-black/[0.05] dark:bg-white/[0.05] opacity-60"
       )}>
         {el.type.charAt(0).toUpperCase()}
       </div>
@@ -59,7 +59,7 @@ const LayerItem: React.FC<{
           autoFocus
           defaultValue={el.name || ''}
           placeholder={defaultLabel}
-          className="text-[11px] font-semibold flex-1 min-w-0 bg-transparent border-b border-blue-500 outline-none px-0.5 py-0"
+          className="text-[11px] font-semibold flex-1 min-w-0 bg-transparent border-b border-[#aa4128] outline-none px-0.5 py-0"
           maxLength={40}
           onClick={(e) => e.stopPropagation()}
           onBlur={(e) => { onRename(e.target.value.trim()); setIsRenaming(false); }}
@@ -75,14 +75,14 @@ const LayerItem: React.FC<{
         </span>
       )}
       {el.isPlaceholder && (
-        <span className="text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-blue-500/10 text-blue-500 shrink-0">PH</span>
+        <span className="text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#aa4128]/10 text-[#aa4128] shrink-0">PH</span>
       )}
       {showReorder && (
         <div className="flex flex-col shrink-0 opacity-0 group-hover:opacity-100 transition-all">
-          <button onClick={(e) => { e.stopPropagation(); onMoveUp(); }} className="p-0.5 text-[#86868b] hover:text-blue-500 transition-colors" title="Move forward">
+          <button onClick={(e) => { e.stopPropagation(); onMoveUp(); }} className="p-0.5 text-[#86868b] hover:text-[#aa4128] transition-colors" title="Move forward">
             <ChevronUp size={11} />
           </button>
-          <button onClick={(e) => { e.stopPropagation(); onMoveDown(); }} className="p-0.5 text-[#86868b] hover:text-blue-500 transition-colors" title="Move backward">
+          <button onClick={(e) => { e.stopPropagation(); onMoveDown(); }} className="p-0.5 text-[#86868b] hover:text-[#aa4128] transition-colors" title="Move backward">
             <ChevronDown size={11} />
           </button>
         </div>
@@ -468,7 +468,7 @@ export const Editor: React.FC = () => {
   const showSidebar = isPreview ? false : (isMobile ? sidebarOpen : true);
 
   return (
-    <div className="h-[100dvh] flex flex-col bg-[#faf8f5] dark:bg-[#1c1715] text-[#28211e] dark:text-[#faf0e5] selection:bg-blue-500/30 font-sans tracking-tight overflow-hidden transition-colors duration-300">
+    <div className="h-[100dvh] flex flex-col bg-[#faf8f5] dark:bg-[#1c1715] text-[#28211e] dark:text-[#faf0e5] selection:bg-[#aa4128]/30 font-sans tracking-tight overflow-hidden transition-colors duration-300">
       
       {/* TOP NAVIGATION BAR */}
       <header className="h-12 px-3 md:px-4 bg-[#fffcf9]/95 dark:bg-[#251e1b]/95 backdrop-blur-2xl border-b border-[#e7dfd6] dark:border-[#493a32] flex items-center justify-between z-[100] safe-top shrink-0">
@@ -484,13 +484,13 @@ export const Editor: React.FC = () => {
                 onChange={(e) => setTemplateName(e.target.value)}
                 onBlur={() => setIsEditingName(false)}
                 onKeyDown={(e) => { if (e.key === 'Enter') setIsEditingName(false); }}
-                className="text-[12px] font-semibold leading-tight bg-transparent border-b border-blue-500 outline-none px-0.5 py-0 max-w-[160px]"
+                className="text-[12px] font-semibold leading-tight bg-transparent border-b border-[#aa4128] outline-none px-0.5 py-0 max-w-[160px]"
                 maxLength={60}
               />
             ) : (
               <button
                 onClick={() => setIsEditingName(true)}
-                className="text-[12px] font-semibold leading-tight truncate block max-w-[160px] hover:text-blue-500 transition-colors text-left"
+                className="text-[12px] font-semibold leading-tight truncate block max-w-[160px] hover:text-[#aa4128] transition-colors text-left"
               >
                 {templateName}
               </button>
@@ -548,7 +548,7 @@ export const Editor: React.FC = () => {
               onClick={() => setSidebarOpen(!sidebarOpen)}
               className={cn(
                 "h-8 w-8 rounded-lg flex items-center justify-center transition-all active:scale-95",
-                sidebarOpen ? "bg-blue-500/10 text-blue-500" : "hover:bg-black/5 dark:hover:bg-white/5"
+                sidebarOpen ? "bg-[#aa4128]/10 text-[#aa4128]" : "hover:bg-black/5 dark:hover:bg-white/5"
               )}
             >
               <PanelRight size={16} />
@@ -562,7 +562,7 @@ export const Editor: React.FC = () => {
               <Button
                 onClick={handlePublishAsNew}
                 disabled={isPublishing}
-                className="h-8 bg-transparent hover:bg-[#0842C7]/10 text-[#0842C7] border border-[#0842C7]/30 text-[11px] md:text-[12px] px-3 md:px-4 rounded-full font-semibold transition-all active:scale-95"
+                className="h-8 bg-transparent hover:bg-[#aa4128]/10 text-[#aa4128] border border-[#aa4128]/30 text-[11px] md:text-[12px] px-3 md:px-4 rounded-full font-semibold transition-all active:scale-95"
               >
                 <CopyPlus size={13} className="mr-1" />
                 <span className="hidden sm:inline">Publish New</span>
@@ -571,7 +571,7 @@ export const Editor: React.FC = () => {
               <Button 
                 onClick={handleDirectUpdate} 
                 disabled={isPublishing} 
-                className="h-8 bg-[#0842C7] hover:bg-[#0953D7] text-white text-[11px] md:text-[12px] px-3 md:px-4 rounded-full font-semibold transition-all shadow-lg shadow-blue-500/20 active:scale-95"
+                className="h-8 bg-[#aa4128] hover:bg-[#963820] text-white text-[11px] md:text-[12px] px-3 md:px-4 rounded-full font-semibold transition-all shadow-lg shadow-[#aa4128]/20 active:scale-95"
               >
                 {isPublishing ? 'Updating...' : 'Update'}
               </Button>
@@ -580,7 +580,7 @@ export const Editor: React.FC = () => {
             <Button 
               onClick={handlePublish} 
               disabled={isPublishing} 
-              className="h-8 bg-[#0842C7] hover:bg-[#0953D7] text-white text-[11px] md:text-[12px] px-3 md:px-4 rounded-full font-semibold transition-all shadow-lg shadow-blue-500/20 active:scale-95"
+              className="h-8 bg-[#aa4128] hover:bg-[#963820] text-white text-[11px] md:text-[12px] px-3 md:px-4 rounded-full font-semibold transition-all shadow-lg shadow-[#aa4128]/20 active:scale-95"
             >
               {isPublishing ? 'Publishing...' : 'Publish'}
             </Button>
@@ -645,7 +645,7 @@ export const Editor: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 onClick={() => bgImageInputRef.current?.click()}
-                className="pointer-events-auto group flex flex-col items-center gap-5 p-10 md:p-14 rounded-3xl bg-white/70 dark:bg-[#000000] backdrop-blur-2xl border-2 border-dashed border-black/[0.08] dark:border-white/[0.08] hover:border-[#0842C7]/40 dark:hover:border-[#0842C7]/40 transition-all duration-300 shadow-xl cursor-pointer active:scale-[0.98] max-w-[90vw]"
+                className="pointer-events-auto group flex flex-col items-center gap-5 p-10 md:p-14 rounded-3xl bg-white/70 dark:bg-[#000000] backdrop-blur-2xl border-2 border-dashed border-black/[0.08] dark:border-white/[0.08] hover:border-[#aa4128]/40 dark:hover:border-[#aa4128]/40 transition-all duration-300 shadow-xl cursor-pointer active:scale-[0.98] max-w-[90vw]"
               >
                 <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-[#86868b]/15 flex items-center justify-center group-hover:bg-[#86868b]/25 transition-colors">
                   <Upload size={28} className="text-[#000000] dark:text-[#ffffff]" />
@@ -669,7 +669,7 @@ export const Editor: React.FC = () => {
             <div className="w-px h-3.5 bg-black/[0.08] dark:bg-white/[0.08] mx-0.5" />
             <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full" onClick={fitToScreen}><Maximize size={13} /></Button>
             <div className="w-px h-3.5 bg-black/[0.08] dark:bg-white/[0.08] mx-0.5 hidden md:block" />
-            <Button variant="ghost" size="icon" className={cn("h-7 w-7 rounded-full hidden md:flex", showGrid && "text-blue-500")} onClick={() => setShowGrid(!showGrid)}><Grid size={13} /></Button>
+            <Button variant="ghost" size="icon" className={cn("h-7 w-7 rounded-full hidden md:flex", showGrid && "text-[#aa4128]")} onClick={() => setShowGrid(!showGrid)}><Grid size={13} /></Button>
           </div>
 
           {/* FLOATING TOOLBAR - Center bottom (hidden in preview) */}
@@ -706,25 +706,25 @@ export const Editor: React.FC = () => {
                 exit={isMobile ? { x: 300 } : undefined}
                 transition={{ type: 'spring', damping: 30, stiffness: 300 }}
                 className={cn(
-                  "bg-[#fffcf9] dark:bg-[#251e1b] border-l border-[#e7dfd6] dark:border-[#493a32] flex flex-col z-[60]",
+                  "bg-[#fffcf9] dark:bg-[#251e1b] border-l border-[#e7dfd6] dark:border-[#493a32] flex flex-col z-[60] shadow-[-12px_0_32px_rgba(40,33,30,0.04)] dark:shadow-[-12px_0_32px_rgba(0,0,0,0.18)]",
                   isMobile 
-                    ? "absolute right-0 top-0 bottom-0 w-[85vw] max-w-[340px] shadow-2xl" 
-                    : "w-[300px]"
+                    ? "absolute right-0 top-0 bottom-0 w-[85vw] max-w-[360px] shadow-2xl" 
+                    : "w-[320px]"
                 )}
               >
                 {/* Tab switcher */}
-                <div className="flex p-1 bg-black/[0.03] dark:bg-white/[0.03] m-3 rounded-lg shrink-0">
+                <div className="flex p-1 bg-[#f3eee8] dark:bg-[#1c1715] m-3 rounded-xl border border-[#e7dfd6] dark:border-[#493a32] shrink-0">
                   <button 
                     onClick={() => setActiveTab('properties')} 
                     className={cn("flex-1 py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-md transition-all", 
-                    activeTab === 'properties' ? "bg-white dark:bg-[#2c2c2e] shadow-sm text-blue-500" : "opacity-40 hover:opacity-100")}
+                    activeTab === 'properties' ? "bg-[#fffcf9] dark:bg-[#322823] shadow-sm text-[#aa4128]" : "opacity-40 hover:opacity-100")}
                   >
-                    Inspect
+                    Properties
                   </button>
                   <button 
                     onClick={() => setActiveTab('layers')} 
                     className={cn("flex-1 py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-md transition-all", 
-                    activeTab === 'layers' ? "bg-white dark:bg-[#2c2c2e] shadow-sm text-blue-500" : "opacity-40 hover:opacity-100")}
+                    activeTab === 'layers' ? "bg-[#fffcf9] dark:bg-[#322823] shadow-sm text-[#aa4128]" : "opacity-40 hover:opacity-100")}
                   >
                     Layers
                   </button>
@@ -760,7 +760,7 @@ export const Editor: React.FC = () => {
                           <h3 className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#86868b]">Frame Image</h3>
                           <button 
                             onClick={() => bgImageInputRef.current?.click()} 
-                            className="group w-full h-28 rounded-2xl border-2 border-dashed border-black/[0.06] dark:border-white/[0.06] flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-blue-500/40 hover:bg-blue-500/[0.02] transition-all active:scale-[0.98]"
+                            className="group w-full h-28 rounded-2xl border-2 border-dashed border-black/[0.06] dark:border-white/[0.06] flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-[#aa4128]/40 hover:bg-[#aa4128]/[0.02] transition-all active:scale-[0.98]"
                           >
                             {backgroundImage ? (
                               <div className="flex items-center gap-3">
@@ -774,7 +774,7 @@ export const Editor: React.FC = () => {
                               </div>
                             ) : (
                               <>
-                                <Upload size={20} className="text-[#86868b] group-hover:text-blue-500 transition-colors" />
+                                <Upload size={20} className="text-[#86868b] group-hover:text-[#aa4128] transition-colors" />
                                 <span className="text-[11px] font-semibold text-[#86868b]">Upload Base Frame</span>
                                 <span className="text-[9px] text-[#86868b]/60">PNG, JPG up to 10MB</span>
                               </>
@@ -784,9 +784,9 @@ export const Editor: React.FC = () => {
 
                         {/* Empty state guide */}
                         {elements.length === 0 && !backgroundImage && (
-                          <div className="mt-4 p-4 rounded-2xl bg-blue-500/[0.04] border border-blue-500/10">
+                          <div className="mt-4 p-4 rounded-2xl bg-[#aa4128]/[0.04] border border-[#aa4128]/10">
                             <div className="flex items-start gap-3">
-                              <Sparkles size={16} className="text-blue-500 mt-0.5 shrink-0" />
+                              <Sparkles size={16} className="text-[#aa4128] mt-0.5 shrink-0" />
                               <div className="space-y-1">
                                 <p className="text-[12px] font-semibold">Getting started</p>
                                 <p className="text-[11px] text-[#86868b] leading-relaxed">
@@ -815,13 +815,13 @@ export const Editor: React.FC = () => {
 
                         <div className={cn(
                           "p-3 rounded-2xl border",
-                          isPrivate ? "bg-amber-500/[0.04] border-amber-500/10" : "bg-blue-500/[0.04] border-blue-500/10"
+                          isPrivate ? "bg-amber-500/[0.04] border-amber-500/10" : "bg-[#aa4128]/[0.04] border-[#aa4128]/10"
                         )}>
                           <div className="flex items-center justify-between gap-3">
                             <div>
                               <p className={cn(
                                 "text-[10px] font-bold uppercase tracking-[0.1em]",
-                                isPrivate ? "text-amber-600 dark:text-amber-400" : "text-blue-600 dark:text-blue-400"
+                                isPrivate ? "text-amber-600 dark:text-amber-400" : "text-[#aa4128] dark:text-[#ffad91]"
                               )}>
                                 Template Visibility
                               </p>
@@ -838,32 +838,7 @@ export const Editor: React.FC = () => {
                           </div>
                         </div>
 
-                        {/* Quick layer list */}
-                        {elements.length > 0 && (
-                          <div className="space-y-3">
-                            <h3 className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#86868b]">Elements</h3>
-                            <div className="space-y-1">
-                              {reversedElements.map((el) => {
-                                const label = el.name || (el.type === 'text' ? (el as any).text : el.type);
-                                return (
-                                  <button
-                                    key={el.id}
-                                    onClick={() => setSelectedId(el.id)}
-                                    className="w-full flex items-center gap-2.5 p-2 rounded-xl border border-transparent hover:bg-black/[0.02] dark:hover:bg-white/[0.02] hover:border-black/[0.04] dark:hover:border-white/[0.04] transition-all active:scale-[0.98] text-left"
-                                  >
-                                    <div className="w-6 h-6 rounded-md bg-black/[0.05] dark:bg-white/[0.05] flex items-center justify-center text-[9px] font-bold opacity-60 shrink-0">
-                                      {el.type.charAt(0).toUpperCase()}
-                                    </div>
-                                    <span className="text-[11px] font-semibold truncate flex-1">{label}</span>
-                                    {el.isPlaceholder && (
-                                      <span className="text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-blue-500/10 text-blue-500 shrink-0">PH</span>
-                                    )}
-                                  </button>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        )}
+
                       </div>
                     ) : (
                       <PropertiesPanel element={selectedElement!} onUpdate={(updates) => updateElement(selectedId, updates)} onClose={clearSelection} />
@@ -936,8 +911,8 @@ export const Editor: React.FC = () => {
               exit={{ scale: 0.9, opacity: 0 }}
               className="bg-white dark:bg-[#1c1c1e] rounded-3xl p-8 max-w-xs w-full shadow-2xl border border-black/5 dark:border-white/10 text-center space-y-5"
             >
-              <div className="w-14 h-14 rounded-2xl bg-[#0842C7]/10 flex items-center justify-center mx-auto">
-                <Loader2 size={28} className="text-[#0842C7] animate-spin" />
+              <div className="w-14 h-14 rounded-2xl bg-[#aa4128]/10 flex items-center justify-center mx-auto">
+                <Loader2 size={28} className="text-[#aa4128] animate-spin" />
               </div>
               <div>
                 <h3 className="text-base font-bold tracking-tight">Processing Image</h3>
@@ -946,7 +921,7 @@ export const Editor: React.FC = () => {
               <div className="space-y-2">
                 <div className="w-full h-2 bg-black/[0.06] dark:bg-white/[0.06] rounded-full overflow-hidden">
                   <motion.div
-                    className="h-full bg-[#0842C7] rounded-full"
+                    className="h-full bg-[#aa4128] rounded-full"
                     initial={{ width: 0 }}
                     animate={{ width: `${uploadProgress}%` }}
                     transition={{ duration: 0.3, ease: 'easeOut' }}
@@ -999,7 +974,7 @@ export const Editor: React.FC = () => {
                     <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     Original Link
                   </label>
-                  <div className="flex bg-[#f5f5f7] dark:bg-white/[0.04] rounded-2xl items-center border border-black/[0.04] dark:border-white/[0.06] overflow-hidden transition-all focus-within:border-[#0842C7]/30 focus-within:ring-2 focus-within:ring-[#0842C7]/10">
+                  <div className="flex bg-[#f5f5f7] dark:bg-white/[0.04] rounded-2xl items-center border border-black/[0.04] dark:border-white/[0.06] overflow-hidden transition-all focus-within:border-[#aa4128]/30 focus-within:ring-2 focus-within:ring-[#aa4128]/10">
                     <input 
                       value={`${window.location.origin}/dp/${originalSlug}`} 
                       readOnly 
@@ -1008,7 +983,7 @@ export const Editor: React.FC = () => {
                     />
                     <Button 
                       onClick={() => { navigator.clipboard.writeText(`${window.location.origin}/dp/${originalSlug}`); toast.success("Link copied!"); }} 
-                      className="bg-[#0842C7] hover:bg-[#0953D7] rounded-xl h-9 px-4 text-[11px] font-bold text-white shrink-0 mr-1.5 shadow-sm shadow-blue-500/20 active:scale-95 transition-all"
+                      className="bg-[#aa4128] hover:bg-[#963820] rounded-xl h-9 px-4 text-[11px] font-bold text-white shrink-0 mr-1.5 shadow-sm shadow-[#aa4128]/20 active:scale-95 transition-all"
                     >
                       Copy
                     </Button>
@@ -1025,20 +1000,20 @@ export const Editor: React.FC = () => {
                       transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                       className="space-y-1.5 overflow-hidden"
                     >
-                      <label className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#0842C7] flex items-center gap-1.5">
+                      <label className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#aa4128] flex items-center gap-1.5">
                         <Link2 size={10} />
                         Custom Link
                       </label>
-                      <div className="flex bg-[#0842C7]/[0.03] dark:bg-[#0842C7]/[0.06] rounded-2xl items-center border border-[#0842C7]/15 dark:border-[#0842C7]/20 overflow-hidden transition-all focus-within:border-[#0842C7]/30 focus-within:ring-2 focus-within:ring-[#0842C7]/10">
+                      <div className="flex bg-[#aa4128]/[0.03] dark:bg-[#aa4128]/[0.06] rounded-2xl items-center border border-[#aa4128]/15 dark:border-[#aa4128]/20 overflow-hidden transition-all focus-within:border-[#aa4128]/30 focus-within:ring-2 focus-within:ring-[#aa4128]/10">
                         <input 
                           value={`${window.location.origin}/dp/${savedCustomSlug}`} 
                           readOnly 
-                          className="bg-transparent flex-1 pl-4 pr-2 py-3 text-[13px] font-medium outline-none truncate text-[#0842C7] dark:text-[#2997ff]" 
+                          className="bg-transparent flex-1 pl-4 pr-2 py-3 text-[13px] font-medium outline-none truncate text-[#aa4128] dark:text-[#ffad91]" 
                           onFocus={(e) => e.target.select()}
                         />
                         <Button 
                           onClick={() => { navigator.clipboard.writeText(`${window.location.origin}/dp/${savedCustomSlug}`); toast.success("Custom link copied!"); }} 
-                          className="bg-[#0842C7] hover:bg-[#0953D7] rounded-xl h-9 px-4 text-[11px] font-bold text-white shrink-0 mr-1.5 shadow-sm shadow-blue-500/20 active:scale-95 transition-all"
+                          className="bg-[#aa4128] hover:bg-[#963820] rounded-xl h-9 px-4 text-[11px] font-bold text-white shrink-0 mr-1.5 shadow-sm shadow-[#aa4128]/20 active:scale-95 transition-all"
                         >
                           Copy
                         </Button>
@@ -1061,25 +1036,25 @@ export const Editor: React.FC = () => {
                     className={cn(
                       "w-full flex items-center gap-3 px-4 py-3 rounded-2xl border transition-all active:scale-[0.98]",
                       isEditingSlug 
-                        ? "border-[#0842C7]/20 bg-[#0842C7]/[0.03] dark:bg-[#0842C7]/[0.06]" 
-                        : "border-black/[0.04] dark:border-white/[0.06] bg-[#f5f5f7] dark:bg-white/[0.04] hover:border-[#0842C7]/20"
+                        ? "border-[#aa4128]/20 bg-[#aa4128]/[0.03] dark:bg-[#aa4128]/[0.06]" 
+                        : "border-black/[0.04] dark:border-white/[0.06] bg-[#f5f5f7] dark:bg-white/[0.04] hover:border-[#aa4128]/20"
                     )}
                   >
                     <div className={cn(
                       "w-9 h-9 rounded-xl flex items-center justify-center transition-colors",
-                      isEditingSlug ? "bg-[#0842C7]/10 text-[#0842C7]" : "bg-black/[0.04] dark:bg-white/[0.06] text-[#86868b]"
+                      isEditingSlug ? "bg-[#aa4128]/10 text-[#aa4128]" : "bg-black/[0.04] dark:bg-white/[0.06] text-[#86868b]"
                     )}>
                       <Link2 size={16} />
                     </div>
                     <div className="text-left flex-1">
-                      <p className={cn("text-[13px] font-semibold", isEditingSlug ? "text-[#0842C7]" : "")}>
+                      <p className={cn("text-[13px] font-semibold", isEditingSlug ? "text-[#aa4128]" : "")}>
                         {savedCustomSlug ? 'Change Custom URL' : 'Customize URL'}
                       </p>
                       <p className="text-[11px] text-[#86868b]">
                         {savedCustomSlug ? 'Update your branded link' : 'Make it memorable & branded'}
                       </p>
                     </div>
-                    <Pencil size={14} className={cn("transition-colors", isEditingSlug ? "text-[#0842C7]" : "text-[#86868b]/40")} />
+                    <Pencil size={14} className={cn("transition-colors", isEditingSlug ? "text-[#aa4128]" : "text-[#86868b]/40")} />
                   </button>
                   
                   <AnimatePresence>
@@ -1092,7 +1067,7 @@ export const Editor: React.FC = () => {
                         className="overflow-hidden"
                       >
                         <div className="space-y-3 pt-1">
-                          <div className="rounded-2xl border border-black/[0.06] dark:border-white/[0.06] bg-[#f5f5f7] dark:bg-white/[0.04] overflow-hidden transition-all focus-within:border-[#0842C7]/30 focus-within:ring-2 focus-within:ring-[#0842C7]/10">
+                          <div className="rounded-2xl border border-black/[0.06] dark:border-white/[0.06] bg-[#f5f5f7] dark:bg-white/[0.04] overflow-hidden transition-all focus-within:border-[#aa4128]/30 focus-within:ring-2 focus-within:ring-[#aa4128]/10">
                             <div className="flex items-center px-4 pt-2">
                               <span className="text-[10px] font-semibold text-[#86868b] select-none uppercase tracking-wider">URL Preview</span>
                             </div>
@@ -1133,7 +1108,7 @@ export const Editor: React.FC = () => {
                                 }
                                 setSlugSaving(false);
                               }}
-                              className="h-9 bg-[#0842C7] hover:bg-[#0953D7] rounded-xl px-5 text-[12px] font-bold text-white shadow-sm shadow-blue-500/20 active:scale-95 transition-all disabled:opacity-40"
+                              className="h-9 bg-[#aa4128] hover:bg-[#963820] rounded-xl px-5 text-[12px] font-bold text-white shadow-sm shadow-[#aa4128]/20 active:scale-95 transition-all disabled:opacity-40"
                             >
                               {slugSaving ? <Loader2 size={14} className="animate-spin" /> : savedCustomSlug ? 'Update' : 'Save'}
                             </Button>
@@ -1192,8 +1167,8 @@ export const Editor: React.FC = () => {
             >
               {/* Step indicator */}
               <div className="flex items-center gap-2 px-7 pt-6 pb-2">
-                <div className={cn("h-1 flex-1 rounded-full transition-colors duration-300", "bg-[#0842C7]")} />
-                <div className={cn("h-1 flex-1 rounded-full transition-colors duration-300", publishStep === 'registration' ? "bg-[#0842C7]" : "bg-black/[0.06] dark:bg-white/[0.06]")} />
+                <div className={cn("h-1 flex-1 rounded-full transition-colors duration-300", "bg-[#aa4128]")} />
+                <div className={cn("h-1 flex-1 rounded-full transition-colors duration-300", publishStep === 'registration' ? "bg-[#aa4128]" : "bg-black/[0.06] dark:bg-white/[0.06]")} />
               </div>
 
               <AnimatePresence mode="wait">
@@ -1207,8 +1182,8 @@ export const Editor: React.FC = () => {
                     className="px-7 pt-4 pb-7 space-y-5"
                   >
                     <div className="text-center space-y-1.5">
-                      <div className="w-12 h-12 rounded-2xl bg-[#0842C7]/10 flex items-center justify-center mx-auto mb-3">
-                        <Pencil size={22} className="text-[#0842C7]" />
+                      <div className="w-12 h-12 rounded-2xl bg-[#aa4128]/10 flex items-center justify-center mx-auto mb-3">
+                        <Pencil size={22} className="text-[#aa4128]" />
                       </div>
                       <h2 className="text-[20px] font-bold tracking-tight">Name your template</h2>
                       <p className="text-[13px] text-[#86868b] leading-relaxed">Give your template a memorable name</p>
@@ -1221,7 +1196,7 @@ export const Editor: React.FC = () => {
                         onChange={(e) => setPublishName(e.target.value)}
                         placeholder="e.g. Birthday Party 2026"
                         maxLength={60}
-                        className="w-full bg-[#f5f5f7] dark:bg-white/[0.04] border border-black/[0.04] dark:border-white/[0.06] rounded-2xl px-4 py-3.5 text-[15px] font-semibold outline-none focus:border-[#0842C7]/30 focus:ring-2 focus:ring-[#0842C7]/10 transition-all placeholder:text-[#86868b]/40"
+                        className="w-full bg-[#f5f5f7] dark:bg-white/[0.04] border border-black/[0.04] dark:border-white/[0.06] rounded-2xl px-4 py-3.5 text-[15px] font-semibold outline-none focus:border-[#aa4128]/30 focus:ring-2 focus:ring-[#aa4128]/10 transition-all placeholder:text-[#86868b]/40"
                       />
                       <p className="text-[10px] text-[#86868b] text-right">{publishName.length}/60</p>
                     </div>
@@ -1236,7 +1211,7 @@ export const Editor: React.FC = () => {
                       <button
                         disabled={!publishName.trim()}
                         onClick={() => setPublishStep('registration')}
-                        className="flex-1 py-3 rounded-2xl text-[13px] font-bold text-white bg-[#0842C7] hover:bg-[#0953D7] shadow-lg shadow-blue-500/20 transition-all active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none"
+                        className="flex-1 py-3 rounded-2xl text-[13px] font-bold text-white bg-[#aa4128] hover:bg-[#963820] shadow-lg shadow-[#aa4128]/20 transition-all active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none"
                       >
                         Continue
                       </button>
@@ -1378,7 +1353,7 @@ export const Editor: React.FC = () => {
                       <button
                         disabled={(hasRegLink && (!regLinkInput.trim() || !eventNameInput.trim())) || isPublishing}
                         onClick={publishMode === 'publish-as-new' ? handlePublishAsNewConfirm : handlePublishConfirm}
-                        className="flex-1 py-3 rounded-2xl text-[13px] font-bold text-white bg-[#0842C7] hover:bg-[#0953D7] shadow-lg shadow-blue-500/20 transition-all active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center gap-2"
+                        className="flex-1 py-3 rounded-2xl text-[13px] font-bold text-white bg-[#aa4128] hover:bg-[#963820] shadow-lg shadow-[#aa4128]/20 transition-all active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center gap-2"
                       >
                         {isPublishing ? <Loader2 size={15} className="animate-spin" /> : (publishMode === 'publish-as-new' ? <CopyPlus size={15} /> : (editingSlug ? <Check size={15} /> : <Upload size={15} />))}
                         {isPublishing ? (editingSlug && publishMode !== 'publish-as-new' ? 'Updating...' : 'Publishing...') : (publishMode === 'publish-as-new' ? 'Publish as New' : (editingSlug ? 'Update Template' : 'Publish'))}
