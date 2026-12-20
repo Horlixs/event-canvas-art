@@ -74,7 +74,7 @@ const ControlRow = ({ label, children }: { label: string; children: React.ReactN
 );
 
 const CompactInput = ({ value, onChange, unit, className }: { value: any; onChange: (v: string) => void; unit?: string; className?: string }) => (
-  <div className={`relative flex items-center bg-black/[0.03] dark:bg-white/[0.04] rounded-lg border border-black/[0.04] dark:border-white/[0.04] px-3 py-1.5 focus-within:ring-2 ring-[#aa4128]/25 transition-all ${className || ''}`}>
+  <div className={`relative flex items-center bg-black/[0.03] dark:bg-white/[0.04] rounded-lg border border-[#e7dfd6] dark:border-[#40332d] px-3 py-1.5 focus-within:ring-2 ring-[#aa4128]/25 transition-all ${className || ''}`}>
     <input
       className="bg-transparent border-none text-[12px] font-mono w-14 text-right outline-none text-[#28211e] dark:text-[#faf0e5]"
       value={value}
@@ -228,9 +228,9 @@ export const PropertiesPanel = ({ element, onUpdate, onClose, activeSection = 's
   };
 
   return (
-    <div className="h-full flex flex-col">
+    <div className="h-full flex flex-col text-[#28211e] dark:text-[#faf0e5]">
       {/* Header */}
-      <div className="flex items-center justify-between pb-4 mb-4 border-b border-black/[0.05] dark:border-white/[0.05]">
+      <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#e7dfd6] dark:border-[#40332d]">
         <div className="flex items-center gap-2 min-w-0 flex-1">
           <div className="w-1.5 h-1.5 rounded-full bg-[#aa4128] shrink-0" />
           <input
@@ -246,11 +246,11 @@ export const PropertiesPanel = ({ element, onUpdate, onClose, activeSection = 's
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto space-y-6 overscroll-contain scrollbar-thin">
+      <div className="flex-1 overflow-y-auto space-y-5 overscroll-contain scrollbar-thin">
         {activeSection === 'style' && (
           <>
         {/* Position */}
-        <section className="space-y-2">
+        <section className="space-y-3">
           <h4 className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#86868b]">Position</h4>
           <div className="space-y-0.5">
             <ControlRow label="X"><CompactInput value={Math.round(element.x)} onChange={(x) => onUpdate({ x: Number(x) })} unit="px" /></ControlRow>
@@ -277,7 +277,7 @@ export const PropertiesPanel = ({ element, onUpdate, onClose, activeSection = 's
         )}
 
         {/* Appearance */}
-        <section className="space-y-3 pt-4 border-t border-black/[0.05] dark:border-white/[0.05]">
+        <section className="space-y-3 pt-4 border-t border-[#e7dfd6] dark:border-[#40332d]">
           <h4 className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#86868b]">Appearance</h4>
 
           {/* Opacity */}
@@ -356,7 +356,7 @@ export const PropertiesPanel = ({ element, onUpdate, onClose, activeSection = 's
 
         {/* Typography */}
         {activeSection === 'text' && element.type === 'text' && (
-          <section className="space-y-3 pt-4 border-t border-black/[0.05] dark:border-white/[0.05]">
+          <section className="space-y-3 pt-4 border-t border-[#e7dfd6] dark:border-[#40332d]">
             <h4 className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#86868b]">Typography</h4>
             <div className="space-y-3">
               {/* Content */}
@@ -365,7 +365,7 @@ export const PropertiesPanel = ({ element, onUpdate, onClose, activeSection = 's
                 <input
                   value={element.text}
                   onChange={e => onUpdate({ text: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-black/[0.06] dark:border-white/[0.06] bg-black/[0.02] dark:bg-white/[0.03] text-[13px] outline-none focus:ring-2 focus:ring-[#aa4128]/25 transition-all"
+                  className="w-full px-3 py-2 rounded-lg border border-[#e7dfd6] dark:border-[#40332d] bg-black/[0.02] dark:bg-white/[0.03] text-[13px] outline-none focus:ring-2 focus:ring-[#aa4128]/25 transition-all"
                 />
               </div>
 
