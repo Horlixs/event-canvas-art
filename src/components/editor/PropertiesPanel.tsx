@@ -211,7 +211,7 @@ const FontFamilyDropdown = ({ value, onChange }: { value: string; onChange: (fon
 };
 
 // ── Main Panel ───────────────────────────────────────────────────────────
-export const PropertiesPanel = ({ element, onUpdate, onClose }: any) => {
+export const PropertiesPanel = ({ element, onUpdate, onClose, activeSection = 'style' }: any) => {
   const fontData = element.type === 'text' ? FONT_DATA[element.fontFamily] || FONT_DATA['Inter'] : null;
   const currentWeight = Number(element.fontWeight) || 400;
 
@@ -247,6 +247,8 @@ export const PropertiesPanel = ({ element, onUpdate, onClose }: any) => {
       </div>
 
       <div className="flex-1 overflow-y-auto space-y-6 overscroll-contain scrollbar-thin">
+        {activeSection === 'style' && (
+          <>
         {/* Position */}
         <section className="space-y-2">
           <h4 className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#86868b]">Position</h4>
@@ -349,8 +351,11 @@ export const PropertiesPanel = ({ element, onUpdate, onClose }: any) => {
           </div>
         </section>
 
+          </>
+        )}
+
         {/* Typography */}
-        {element.type === 'text' && (
+        {activeSection === 'text' && element.type === 'text' && (
           <section className="space-y-3 pt-4 border-t border-black/[0.05] dark:border-white/[0.05]">
             <h4 className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#86868b]">Typography</h4>
             <div className="space-y-3">
@@ -514,6 +519,13 @@ export const PropertiesPanel = ({ element, onUpdate, onClose }: any) => {
             </div>
           </button>
         </section>
+        {activeSection === 'text' && element.type !== 'text' && (
+          <div className="rounded-xl border border-[#e7dfd6] dark:border-[#493a32] bg-[#f3eee8] dark:bg-[#1c1715] p-4">
+            <p className="text-[12px] font-semibold">No text layer selected</p>
+            <p className="mt-1 text-[11px] leading-relaxed text-[#635a54] dark:text-[#d0bdb0]">Select a text layer to edit its content, font, weight, alignment and decoration.</p>
+          </div>
+        )}
+
       </div>
     </div>
   );
