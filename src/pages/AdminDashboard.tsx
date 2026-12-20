@@ -377,30 +377,30 @@ const AdminDashboard: React.FC = () => {
 
   if (authLoading || loading) {
     return (
-      <div className="h-[100dvh] flex items-center justify-center bg-[#fafafa] dark:bg-[#000]">
+      <div className="h-[100dvh] flex items-center justify-center bg-paper dark:bg-background">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           className="flex flex-col items-center gap-4"
         >
           <Loader2 className="w-8 h-8 animate-spin text-blue-500" />
-          <p className="text-[#86868b] text-sm font-medium">Loading admin dashboard...</p>
+          <p className="text-muted-foreground text-sm font-medium">Loading admin dashboard...</p>
         </motion.div>
       </div>
     );
   }
 
   return (
-    <div className="h-[100dvh] flex flex-col bg-[#fafafa] dark:bg-[#000] text-[#1d1d1f] dark:text-[#f5f5f7] font-sans tracking-tight transition-colors duration-300">
+    <div className="h-[100dvh] flex flex-col bg-paper dark:bg-background text-ink dark:text-ink font-sans tracking-tight transition-colors duration-300">
       
       {/* HEADER */}
-      <header className="h-14 border-b border-black/5 dark:border-white/5 bg-white/80 dark:bg-[#1c1c1e]/80 backdrop-blur-2xl flex items-center px-6 gap-4">
+      <header className="h-14 border-b border-black/5 dark:border-white/5 bg-white/80 dark:bg-card/80 backdrop-blur-2xl flex items-center px-6 gap-4">
         <div className="flex items-center gap-3 flex-1">
           <Link
             to="/"
             className="p-2 -ml-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
           >
-            <ChevronLeft size={20} className="text-[#86868b]" />
+            <ChevronLeft size={20} className="text-muted-foreground" />
           </Link>
           <div className="flex items-center gap-2">
             <Shield size={22} className="text-blue-500" />
@@ -422,7 +422,7 @@ const AdminDashboard: React.FC = () => {
 
       <div className="flex-1 overflow-auto">
         {/* TABS */}
-        <div className="sticky top-0 z-10 border-b border-black/5 dark:border-white/5 bg-white/50 dark:bg-[#1c1c1e]/50 backdrop-blur-md px-6 flex gap-8">
+        <div className="sticky top-0 z-10 border-b border-black/5 dark:border-white/5 bg-white/50 dark:bg-card/50 backdrop-blur-md px-6 flex gap-8">
           {['overview', 'users', 'templates', 'trash'].map(t => (
             <button
               key={t}
@@ -430,8 +430,8 @@ const AdminDashboard: React.FC = () => {
               className={cn(
                 'py-4 text-[13px] font-medium border-b-2 transition-all flex items-center gap-2',
                 tab === t
-                  ? 'text-[#1d1d1f] dark:text-[#f5f5f7] border-blue-500'
-                  : 'text-[#86868b] border-transparent hover:border-black/10 dark:hover:border-white/10'
+                  ? 'text-ink dark:text-ink border-blue-500'
+                  : 'text-muted-foreground border-transparent hover:border-black/10 dark:hover:border-white/10'
               )}
             >
               {t === 'trash' ? (
@@ -472,11 +472,11 @@ const AdminDashboard: React.FC = () => {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: i * 0.1 }}
-                      className="p-6 rounded-2xl bg-white dark:bg-[#1c1c1e] border border-black/5 dark:border-white/10"
+                      className="p-6 rounded-2xl bg-white dark:bg-card border border-black/5 dark:border-white/10"
                     >
                       <div className="flex items-start justify-between mb-4">
                         <div>
-                          <p className="text-[#86868b] text-[12px] font-medium mb-2">{stat.label}</p>
+                          <p className="text-muted-foreground text-[12px] font-medium mb-2">{stat.label}</p>
                           <p className="text-3xl font-bold">{stat.value.toLocaleString()}</p>
                         </div>
                         <stat.icon className="text-blue-500/40" size={24} />
@@ -494,7 +494,7 @@ const AdminDashboard: React.FC = () => {
                       key={t.id}
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
-                      className="p-4 rounded-xl bg-white dark:bg-[#1c1c1e] border border-black/5 dark:border-white/10 flex items-start gap-4 cursor-pointer hover:border-blue-500/30 transition-colors"
+                      className="p-4 rounded-xl bg-white dark:bg-card border border-black/5 dark:border-white/10 flex items-start gap-4 cursor-pointer hover:border-blue-500/30 transition-colors"
                       onClick={() => setSelectedTemplate(t)}
                     >
                       {/* Template Thumbnail */}
@@ -502,14 +502,14 @@ const AdminDashboard: React.FC = () => {
                         {t.background_image ? (
                           <img src={t.background_image} alt={t.name} className="w-full h-full object-cover" />
                         ) : (
-                          <LayoutGrid size={24} className="text-[#86868b] opacity-40" />
+                          <LayoutGrid size={24} className="text-muted-foreground opacity-40" />
                         )}
                       </div>
                       {/* Template Info */}
                       <div className="flex-1 min-w-0">
                         <h3 className="font-semibold truncate">{t.name}</h3>
-                        {t.creator_name && <p className="text-[12px] text-[#86868b] mt-1 truncate">Creator: {t.creator_name}</p>}
-                        <div className="flex gap-4 mt-2 text-[12px] text-[#86868b]">
+                        {t.creator_name && <p className="text-[12px] text-muted-foreground mt-1 truncate">Creator: {t.creator_name}</p>}
+                        <div className="flex gap-4 mt-2 text-[12px] text-muted-foreground">
                           <span className="flex items-center gap-1">
                             <Eye size={12} /> {t.views}
                           </span>
@@ -543,7 +543,7 @@ const AdminDashboard: React.FC = () => {
                     animate={{ opacity: 1, y: 0 }}
                     className="p-4 rounded-xl bg-blue-500/5 border border-blue-500/20"
                   >
-                    <p className="text-[12px] text-[#86868b] font-medium mb-1">Total Users</p>
+                    <p className="text-[12px] text-muted-foreground font-medium mb-1">Total Users</p>
                     <p className="text-3xl font-bold text-blue-600">{allUsers.length}</p>
                     <button
                       onClick={() => downloadCSV(
@@ -571,7 +571,7 @@ const AdminDashboard: React.FC = () => {
                     transition={{ delay: 0.1 }}
                     className="p-4 rounded-xl bg-green-500/5 border border-green-500/20"
                   >
-                    <p className="text-[12px] text-[#86868b] font-medium mb-1">Users with Templates</p>
+                    <p className="text-[12px] text-muted-foreground font-medium mb-1">Users with Templates</p>
                     <p className="text-3xl font-bold text-green-600">{usersWithTemplates.length}</p>
                     <button
                       onClick={() => downloadCSV(
@@ -599,7 +599,7 @@ const AdminDashboard: React.FC = () => {
                     transition={{ delay: 0.2 }}
                     className="p-4 rounded-xl bg-orange-500/5 border border-orange-500/20"
                   >
-                    <p className="text-[12px] text-[#86868b] font-medium mb-1">Inactive Users</p>
+                    <p className="text-[12px] text-muted-foreground font-medium mb-1">Inactive Users</p>
                     <p className="text-3xl font-bold text-orange-600">{usersWithoutTemplates.length}</p>
                     <button
                       onClick={() => downloadCSV(
@@ -628,8 +628,8 @@ const AdminDashboard: React.FC = () => {
                     className={cn(
                       'py-3 px-4 text-[13px] font-medium border-b-2 transition-all',
                       userTab === t
-                        ? 'text-[#1d1d1f] dark:text-[#f5f5f7] border-blue-500'
-                        : 'text-[#86868b] border-transparent hover:border-black/10 dark:hover:border-white/10'
+                        ? 'text-ink dark:text-ink border-blue-500'
+                        : 'text-muted-foreground border-transparent hover:border-black/10 dark:hover:border-white/10'
                     )}
                   >
                     {t === 'all' ? 'All Users' : t === 'with-templates' ? 'With Templates' : 'Inactive'}
@@ -639,13 +639,13 @@ const AdminDashboard: React.FC = () => {
 
               {/* User Search */}
               <div className="relative">
-                <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#86868b]" />
+                <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
                 <input
                   type="text"
                   placeholder="Search by name, email, or ID..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#1c1c1e] text-[14px] outline-none focus:ring-2 focus:ring-blue-500/30"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-card text-[14px] outline-none focus:ring-2 focus:ring-blue-500/30"
                 />
               </div>
 
@@ -656,7 +656,7 @@ const AdminDashboard: React.FC = () => {
                     key={u.id}
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
-                    className="p-4 rounded-xl bg-white dark:bg-[#1c1c1e] border border-black/5 dark:border-white/10 cursor-pointer hover:border-blue-500/30 transition-colors"
+                    className="p-4 rounded-xl bg-white dark:bg-card border border-black/5 dark:border-white/10 cursor-pointer hover:border-blue-500/30 transition-colors"
                     onClick={() => handleViewUserDetails(u.id)}
                   >
                     <div className="flex items-start justify-between">
@@ -665,12 +665,12 @@ const AdminDashboard: React.FC = () => {
                           <UserIcon size={16} className="text-blue-500" />
                           <p className="font-medium text-sm">{u.username}</p>
                         </div>
-                        <p className="text-[12px] text-[#86868b] mb-2">{u.email}</p>
-                        <p className="text-[12px] text-[#86868b] mb-3">
+                        <p className="text-[12px] text-muted-foreground mb-2">{u.email}</p>
+                        <p className="text-[12px] text-muted-foreground mb-3">
                           Joined: {new Date(u.created_at).toLocaleDateString()}
                         </p>
                         {u.template_count! > 0 && (
-                          <div className="flex gap-4 text-[12px] text-[#86868b]">
+                          <div className="flex gap-4 text-[12px] text-muted-foreground">
                             <span className="flex items-center gap-1">
                               <LayoutGrid size={12} /> {u.template_count} templates
                             </span>
@@ -703,21 +703,21 @@ const AdminDashboard: React.FC = () => {
               <div>
                 <h2 className="text-2xl font-bold mb-4">All Templates</h2>
                 <div className="relative mb-6">
-                  <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#86868b]" />
+                  <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
                   <input
                     type="text"
                     placeholder="Search templates by name, slug, or creator..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#1c1c1e] text-[14px] outline-none focus:ring-2 focus:ring-blue-500/30"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-card text-[14px] outline-none focus:ring-2 focus:ring-blue-500/30"
                   />
                 </div>
               </div>
 
               {filteredTemplates.length === 0 ? (
                 <div className="text-center py-12">
-                  <AlertCircle className="w-12 h-12 text-[#86868b] mx-auto mb-4" />
-                  <p className="text-[#86868b]">No templates found</p>
+                  <AlertCircle className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+                  <p className="text-muted-foreground">No templates found</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -727,7 +727,7 @@ const AdminDashboard: React.FC = () => {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: idx * 0.05 }}
-                      className="group relative rounded-xl bg-white dark:bg-[#1c1c1e] border border-black/5 dark:border-white/10 overflow-hidden cursor-pointer hover:border-blue-500/30 transition-all hover:shadow-lg"
+                      className="group relative rounded-xl bg-white dark:bg-card border border-black/5 dark:border-white/10 overflow-hidden cursor-pointer hover:border-blue-500/30 transition-all hover:shadow-lg"
                       onClick={() => setSelectedTemplate(t)}
                     >
                       {/* Thumbnail */}
@@ -735,7 +735,7 @@ const AdminDashboard: React.FC = () => {
                         {t.background_image ? (
                           <img src={t.background_image} alt={t.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
                         ) : (
-                          <LayoutGrid size={32} className="text-[#86868b] opacity-40" />
+                          <LayoutGrid size={32} className="text-muted-foreground opacity-40" />
                         )}
                       </div>
                       {/* Content */}
@@ -750,11 +750,11 @@ const AdminDashboard: React.FC = () => {
                           <span className={cn('px-2 py-1 text-[10px] rounded font-medium', t.is_private ? 'bg-yellow-500/20 text-yellow-600' : 'bg-green-500/20 text-green-600')}>
                             {t.is_private ? 'Private' : 'Public'}
                           </span>
-                          <span className="text-[10px] text-[#86868b] px-2 py-1 bg-black/[0.02] dark:bg-white/[0.02] rounded">
+                          <span className="text-[10px] text-muted-foreground px-2 py-1 bg-black/[0.02] dark:bg-white/[0.02] rounded">
                             {new Date(t.created_at).toLocaleDateString()}
                           </span>
                         </div>
-                        <div className="flex gap-3 text-[11px] text-[#86868b]">
+                        <div className="flex gap-3 text-[11px] text-muted-foreground">
                           <span className="flex items-center gap-1">
                             <Eye size={10} /> {t.views}
                           </span>
@@ -773,7 +773,7 @@ const AdminDashboard: React.FC = () => {
                           handleDeleteTemplate(t.id);
                         }}
                         disabled={deletingId === t.id}
-                        className="absolute top-3 right-3 p-2 rounded-lg bg-white/90 dark:bg-[#1c1c1e]/90 hover:bg-red-500/20 text-red-500 transition-colors disabled:opacity-50 opacity-0 group-hover:opacity-100"
+                        className="absolute top-3 right-3 p-2 rounded-lg bg-white/90 dark:bg-card/90 hover:bg-red-500/20 text-red-500 transition-colors disabled:opacity-50 opacity-0 group-hover:opacity-100"
                       >
                         {deletingId === t.id ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}
                       </button>
@@ -817,26 +817,26 @@ const AdminDashboard: React.FC = () => {
               {/* Search */}
               <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
                 <div className="relative w-full sm:w-80">
-                  <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#86868b]" />
+                  <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
                   <input
                     type="text"
                     placeholder="Search trashed templates..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-9 pr-4 py-2 rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/5 dark:border-white/10 text-[13px] placeholder:text-[#86868b] focus:outline-none focus:border-blue-500"
+                    className="w-full pl-9 pr-4 py-2 rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/5 dark:border-white/10 text-[13px] placeholder:text-muted-foreground focus:outline-none focus:border-blue-500"
                   />
                 </div>
-                <div className="text-[12px] text-[#86868b]">
+                <div className="text-[12px] text-muted-foreground">
                   {trashedTemplates.length} trashed template{trashedTemplates.length !== 1 ? 's' : ''}
                 </div>
               </div>
 
               {/* Grid */}
               {trashedTemplates.length === 0 ? (
-                <div className="text-center py-16 p-8 rounded-2xl bg-white dark:bg-[#1c1c1e] border border-black/5 dark:border-white/10">
-                  <Trash2 size={36} className="mx-auto text-[#86868b]/30 mb-3" />
+                <div className="text-center py-16 p-8 rounded-2xl bg-white dark:bg-card border border-black/5 dark:border-white/10">
+                  <Trash2 size={36} className="mx-auto text-muted-foreground/30 mb-3" />
                   <p className="font-semibold text-[15px] mb-1">Platform trash is empty</p>
-                  <p className="text-[13px] text-[#86868b]">No templates have been deleted.</p>
+                  <p className="text-[13px] text-muted-foreground">No templates have been deleted.</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -855,7 +855,7 @@ const AdminDashboard: React.FC = () => {
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: i * 0.03 }}
                           onClick={() => setSelectedTemplate(t)}
-                          className="group relative rounded-2xl overflow-hidden bg-white dark:bg-[#1c1c1e] border border-black/5 dark:border-white/10 hover:border-blue-500/20 transition-all cursor-pointer shadow-sm hover:shadow-md"
+                          className="group relative rounded-2xl overflow-hidden bg-white dark:bg-card border border-black/5 dark:border-white/10 hover:border-blue-500/20 transition-all cursor-pointer shadow-sm hover:shadow-md"
                         >
                           {/* Thumbnail */}
                           <div className="aspect-[4/3] bg-black/5 dark:bg-white/5 relative overflow-hidden opacity-75">
@@ -867,7 +867,7 @@ const AdminDashboard: React.FC = () => {
                                 loading="lazy"
                               />
                             ) : (
-                              <div className="w-full h-full flex items-center justify-center text-[#86868b]/30">
+                              <div className="w-full h-full flex items-center justify-center text-muted-foreground/30">
                                 <LayoutGrid size={32} />
                               </div>
                             )}
@@ -889,7 +889,7 @@ const AdminDashboard: React.FC = () => {
                                 Creator: {t.creator_name}
                               </p>
                             )}
-                            <p className="text-[10px] text-[#86868b] mb-4">
+                            <p className="text-[10px] text-muted-foreground mb-4">
                               Deleted: {t.deleted_at ? new Date(t.deleted_at).toLocaleDateString() : 'recently'}
                             </p>
 
@@ -946,17 +946,17 @@ const AdminDashboard: React.FC = () => {
               initial={{ y: 40, opacity: 0, scale: 0.97 }}
               animate={{ y: 0, opacity: 1, scale: 1 }}
               exit={{ y: 40, opacity: 0, scale: 0.97 }}
-              className="bg-white dark:bg-[#1c1c1e] w-full sm:max-w-4xl sm:rounded-2xl rounded-t-2xl shadow-2xl overflow-hidden border border-black/5 dark:border-white/10 max-h-[90vh] flex flex-col sm:flex-row"
+              className="bg-white dark:bg-card w-full sm:max-w-4xl sm:rounded-2xl rounded-t-2xl shadow-2xl overflow-hidden border border-black/5 dark:border-white/10 max-h-[90vh] flex flex-col sm:flex-row"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Fixed Image Section */}
               <div className="flex-shrink-0 w-full sm:w-80 bg-black/5 dark:bg-white/5 border-b sm:border-b-0 sm:border-r border-black/5 dark:border-white/10 flex flex-col">
-                <div className="sticky top-0 z-10 flex items-center justify-between p-4 bg-white/50 dark:bg-[#1c1c1e]/50 backdrop-blur border-b border-black/5 dark:border-white/10 sm:hidden">
+                <div className="sticky top-0 z-10 flex items-center justify-between p-4 bg-white/50 dark:bg-card/50 backdrop-blur border-b border-black/5 dark:border-white/10 sm:hidden">
                   <div className="flex items-center gap-2">
                     {previousModal && (
                       <button
                         onClick={handleModalBack}
-                        className="p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-[#86868b]"
+                        className="p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-muted-foreground"
                         title="Go back"
                       >
                         <ChevronLeft size={20} />
@@ -983,10 +983,10 @@ const AdminDashboard: React.FC = () => {
                   ) : (
                     <div className="w-full aspect-square rounded-xl overflow-hidden border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 flex items-center justify-center">
                       <div className="text-center">
-                        <LayoutGrid size={48} className="text-[#86868b] mx-auto mb-3 opacity-40" />
-                        <p className="text-[13px] text-[#86868b]">No preview available</p>
+                        <LayoutGrid size={48} className="text-muted-foreground mx-auto mb-3 opacity-40" />
+                        <p className="text-[13px] text-muted-foreground">No preview available</p>
                         {selectedTemplate.canvas_width && selectedTemplate.canvas_height && (
-                          <p className="text-[11px] text-[#86868b] mt-2">
+                          <p className="text-[11px] text-muted-foreground mt-2">
                             {selectedTemplate.canvas_width}×{selectedTemplate.canvas_height}px
                           </p>
                         )}
@@ -998,18 +998,18 @@ const AdminDashboard: React.FC = () => {
 
               {/* Scrollable Details Section */}
               <div className="flex-1 flex flex-col overflow-hidden">
-              <div className="hidden sm:flex items-center justify-between p-6 border-b border-black/5 dark:border-white/10 bg-white/50 dark:bg-[#1c1c1e]/50 backdrop-blur flex-shrink-0">
+              <div className="hidden sm:flex items-center justify-between p-6 border-b border-black/5 dark:border-white/10 bg-white/50 dark:bg-card/50 backdrop-blur flex-shrink-0">
                   <div>
                     <h2 className="text-xl font-bold">{selectedTemplate.name}</h2>
                     {selectedTemplate.creator_name && (
-                      <p className="text-[13px] text-[#86868b] mt-1">Creator: {selectedTemplate.creator_name}</p>
+                      <p className="text-[13px] text-muted-foreground mt-1">Creator: {selectedTemplate.creator_name}</p>
                     )}
                   </div>
                   <div className="flex items-center gap-2">
                     {previousModal && (
                       <button
                         onClick={handleModalBack}
-                        className="p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 flex-shrink-0 text-[#86868b]"
+                        className="p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 flex-shrink-0 text-muted-foreground"
                         title="Go back"
                       >
                         <ChevronLeft size={20} />
@@ -1028,21 +1028,21 @@ const AdminDashboard: React.FC = () => {
                 {/* Template Metadata */}
                 <div className="grid grid-cols-2 gap-4">
                   <div className="p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.02]">
-                    <p className="text-[12px] text-[#86868b] font-medium mb-1">Template ID</p>
+                    <p className="text-[12px] text-muted-foreground font-medium mb-1">Template ID</p>
                     <p className="text-[13px] font-mono truncate">{selectedTemplate.slug}</p>
                   </div>
                   <div className="p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.02]">
-                    <p className="text-[12px] text-[#86868b] font-medium mb-1">Status</p>
+                    <p className="text-[12px] text-muted-foreground font-medium mb-1">Status</p>
                     <p className={cn('text-[13px] font-medium', selectedTemplate.is_private ? 'text-yellow-600' : 'text-green-600')}>
                       {selectedTemplate.is_private ? 'Private' : 'Public'}
                     </p>
                   </div>
                   <div className="p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.02]">
-                    <p className="text-[12px] text-[#86868b] font-medium mb-1">Created</p>
+                    <p className="text-[12px] text-muted-foreground font-medium mb-1">Created</p>
                     <p className="text-[13px]">{new Date(selectedTemplate.created_at).toLocaleDateString()}</p>
                   </div>
                   <div className="p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.02]">
-                    <p className="text-[12px] text-[#86868b] font-medium mb-1">Last Updated</p>
+                    <p className="text-[12px] text-muted-foreground font-medium mb-1">Last Updated</p>
                     <p className="text-[13px]">{new Date(selectedTemplate.updated_at).toLocaleDateString()}</p>
                   </div>
                 </div>
@@ -1052,7 +1052,7 @@ const AdminDashboard: React.FC = () => {
                   <h3 className="text-[14px] font-bold mb-3">Template Links</h3>
                   <div className="space-y-3">
                     <div className="p-4 rounded-xl bg-blue-500/5 border border-blue-500/20">
-                      <p className="text-[12px] text-[#86868b] font-medium mb-2">Standard Link</p>
+                      <p className="text-[12px] text-muted-foreground font-medium mb-2">Standard Link</p>
                       <div className="flex items-center gap-2">
                         <code className="flex-1 text-[12px] font-mono bg-black/[0.02] dark:bg-white/[0.02] p-2 rounded truncate">
                           {`${window.location.origin}/dp/${selectedTemplate.slug}`}
@@ -1071,7 +1071,7 @@ const AdminDashboard: React.FC = () => {
                     </div>
                     {selectedTemplate.custom_slug && (
                       <div className="p-4 rounded-xl bg-green-500/5 border border-green-500/20">
-                        <p className="text-[12px] text-[#86868b] font-medium mb-2">Custom Link</p>
+                        <p className="text-[12px] text-muted-foreground font-medium mb-2">Custom Link</p>
                         <div className="flex items-center gap-2">
                           <code className="flex-1 text-[12px] font-mono bg-black/[0.02] dark:bg-white/[0.02] p-2 rounded truncate">
                             {`${window.location.origin}/dp/${selectedTemplate.custom_slug}`}
@@ -1094,7 +1094,7 @@ const AdminDashboard: React.FC = () => {
 
                 {selectedTemplate.event_name && (
                   <div className="p-4 rounded-xl bg-blue-500/5 border border-blue-500/20">
-                    <p className="text-[12px] text-[#86868b] font-medium mb-1">Event Name</p>
+                    <p className="text-[12px] text-muted-foreground font-medium mb-1">Event Name</p>
                     <p className="text-[14px] font-medium">{selectedTemplate.event_name}</p>
                   </div>
                 )}
@@ -1106,21 +1106,21 @@ const AdminDashboard: React.FC = () => {
                     <div className="p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-black/5 dark:border-white/10">
                       <div className="flex items-center gap-2 mb-2">
                         <Eye size={16} className="text-blue-500" />
-                        <p className="text-[12px] text-[#86868b] font-medium">Views</p>
+                        <p className="text-[12px] text-muted-foreground font-medium">Views</p>
                       </div>
                       <p className="text-2xl font-bold">{selectedTemplate.views.toLocaleString()}</p>
                     </div>
                     <div className="p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-black/5 dark:border-white/10">
                       <div className="flex items-center gap-2 mb-2">
                         <Download size={16} className="text-green-500" />
-                        <p className="text-[12px] text-[#86868b] font-medium">Downloads</p>
+                        <p className="text-[12px] text-muted-foreground font-medium">Downloads</p>
                       </div>
                       <p className="text-2xl font-bold">{selectedTemplate.downloads.toLocaleString()}</p>
                     </div>
                     <div className="p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-black/5 dark:border-white/10">
                       <div className="flex items-center gap-2 mb-2">
                         <Share2 size={16} className="text-purple-500" />
-                        <p className="text-[12px] text-[#86868b] font-medium">Shares</p>
+                        <p className="text-[12px] text-muted-foreground font-medium">Shares</p>
                       </div>
                       <p className="text-2xl font-bold">{selectedTemplate.shares.toLocaleString()}</p>
                     </div>
@@ -1134,7 +1134,7 @@ const AdminDashboard: React.FC = () => {
                     {selectedTemplate.views > 0 && (
                       <div className="p-3 rounded-lg bg-black/[0.02] dark:bg-white/[0.02]">
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-[12px] text-[#86868b]">Download Rate</span>
+                          <span className="text-[12px] text-muted-foreground">Download Rate</span>
                           <span className="text-[13px] font-semibold">
                             {((selectedTemplate.downloads / selectedTemplate.views) * 100).toFixed(1)}%
                           </span>
@@ -1150,7 +1150,7 @@ const AdminDashboard: React.FC = () => {
                     {selectedTemplate.downloads > 0 && (
                       <div className="p-3 rounded-lg bg-black/[0.02] dark:bg-white/[0.02]">
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-[12px] text-[#86868b]">Share Rate (of Downloads)</span>
+                          <span className="text-[12px] text-muted-foreground">Share Rate (of Downloads)</span>
                           <span className="text-[13px] font-semibold">
                             {((selectedTemplate.shares / selectedTemplate.downloads) * 100).toFixed(1)}%
                           </span>
@@ -1243,15 +1243,15 @@ const AdminDashboard: React.FC = () => {
               initial={{ y: 40, opacity: 0, scale: 0.97 }}
               animate={{ y: 0, opacity: 1, scale: 1 }}
               exit={{ y: 40, opacity: 0, scale: 0.97 }}
-              className="bg-white dark:bg-[#1c1c1e] w-full sm:max-w-2xl sm:rounded-2xl rounded-t-2xl shadow-2xl overflow-hidden border border-black/5 dark:border-white/10 max-h-[90vh] overflow-y-auto"
+              className="bg-white dark:bg-card w-full sm:max-w-2xl sm:rounded-2xl rounded-t-2xl shadow-2xl overflow-hidden border border-black/5 dark:border-white/10 max-h-[90vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="sticky top-0 z-10 flex items-center justify-between p-6 border-b border-black/5 dark:border-white/10 bg-white/50 dark:bg-[#1c1c1e]/50 backdrop-blur">
+              <div className="sticky top-0 z-10 flex items-center justify-between p-6 border-b border-black/5 dark:border-white/10 bg-white/50 dark:bg-card/50 backdrop-blur">
                 <div className="flex items-center gap-3">
                   {previousModal && (
                     <button
                       onClick={handleModalBack}
-                      className="p-2 -ml-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-[#86868b]"
+                      className="p-2 -ml-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-muted-foreground"
                       title="Go back"
                     >
                       <ChevronLeft size={20} />
@@ -1272,11 +1272,11 @@ const AdminDashboard: React.FC = () => {
               <div className="p-6 space-y-6">
                 {/* User Info */}
                 <div className="p-4 rounded-xl bg-blue-500/5 border border-blue-500/20">
-                  <p className="text-[12px] text-[#86868b] font-medium mb-2">Email</p>
+                  <p className="text-[12px] text-muted-foreground font-medium mb-2">Email</p>
                   <p className="text-[14px] font-medium mb-3">{selectedUser.email}</p>
-                  <p className="text-[12px] text-[#86868b] font-medium mb-2">Username</p>
+                  <p className="text-[12px] text-muted-foreground font-medium mb-2">Username</p>
                   <p className="text-[14px] font-medium">{selectedUser.username}</p>
-                  <p className="text-[11px] text-[#86868b] mt-2 font-mono break-all">ID: {selectedUser.id}</p>
+                  <p className="text-[11px] text-muted-foreground mt-2 font-mono break-all">ID: {selectedUser.id}</p>
                 </div>
 
                 {/* Overall Stats */}
@@ -1284,19 +1284,19 @@ const AdminDashboard: React.FC = () => {
                   <h3 className="text-[14px] font-bold mb-4">Overall Statistics</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-black/5 dark:border-white/10">
-                      <p className="text-[12px] text-[#86868b] font-medium mb-2">Templates Created</p>
+                      <p className="text-[12px] text-muted-foreground font-medium mb-2">Templates Created</p>
                       <p className="text-3xl font-bold">{selectedUser.template_count}</p>
                     </div>
                     <div className="p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-black/5 dark:border-white/10">
-                      <p className="text-[12px] text-[#86868b] font-medium mb-2">Total Views</p>
+                      <p className="text-[12px] text-muted-foreground font-medium mb-2">Total Views</p>
                       <p className="text-3xl font-bold">{selectedUser.total_views?.toLocaleString() || 0}</p>
                     </div>
                     <div className="p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-black/5 dark:border-white/10">
-                      <p className="text-[12px] text-[#86868b] font-medium mb-2">Total Downloads</p>
+                      <p className="text-[12px] text-muted-foreground font-medium mb-2">Total Downloads</p>
                       <p className="text-3xl font-bold">{selectedUser.total_downloads?.toLocaleString() || 0}</p>
                     </div>
                     <div className="p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-black/5 dark:border-white/10">
-                      <p className="text-[12px] text-[#86868b] font-medium mb-2">Total Shares</p>
+                      <p className="text-[12px] text-muted-foreground font-medium mb-2">Total Shares</p>
                       <p className="text-3xl font-bold">{selectedUser.total_shares?.toLocaleString() || 0}</p>
                     </div>
                   </div>
@@ -1307,7 +1307,7 @@ const AdminDashboard: React.FC = () => {
                   <h3 className="text-[14px] font-bold mb-4">Templates ({userTemplates.length})</h3>
                   <div className="space-y-3">
                     {userTemplates.length === 0 ? (
-                      <p className="text-center py-6 text-[#86868b]">No templates found</p>
+                      <p className="text-center py-6 text-muted-foreground">No templates found</p>
                     ) : (
                       userTemplates.map(template => (
                         <div
@@ -1318,13 +1318,13 @@ const AdminDashboard: React.FC = () => {
                           <div className="flex items-start justify-between mb-2">
                             <div>
                               <p className="font-medium text-[13px]">{template.name}</p>
-                              <p className="text-[12px] text-[#86868b]">{template.slug}</p>
+                              <p className="text-[12px] text-muted-foreground">{template.slug}</p>
                             </div>
                             <span className={cn('px-2 py-1 text-[11px] rounded font-medium', template.is_private ? 'bg-yellow-500/20 text-yellow-600' : 'bg-green-500/20 text-green-600')}>
                               {template.is_private ? 'Private' : 'Public'}
                             </span>
                           </div>
-                          <div className="flex gap-4 text-[12px] text-[#86868b]">
+                          <div className="flex gap-4 text-[12px] text-muted-foreground">
                             <span className="flex items-center gap-1">
                               <Eye size={12} /> {template.views}
                             </span>
@@ -1342,7 +1342,7 @@ const AdminDashboard: React.FC = () => {
                 </div>
 
                 <div className="flex items-center justify-between pt-4 border-t border-black/5 dark:border-white/10">
-                  <div className="text-[12px] text-[#86868b]">
+                  <div className="text-[12px] text-muted-foreground">
                     Member since {new Date(selectedUser.created_at).toLocaleDateString()}
                   </div>
                   <div className="flex items-center gap-2">
@@ -1370,7 +1370,7 @@ const AdminDashboard: React.FC = () => {
                     {previousModal === null && (
                       <button
                         onClick={() => setSelectedUser(null)}
-                        className="p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-[#86868b]"
+                        className="p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-muted-foreground"
                         title="Close"
                       >
                         <X size={16} />
