@@ -520,7 +520,7 @@ export const PropertiesPanel = ({ element, onUpdate, onClose, activeSection = 's
               )} />
             </div>
           </button>
-        </section>          </section>
+        </section>
         )}
 
         {activeSection === 'text' && element.type !== 'text' && (
