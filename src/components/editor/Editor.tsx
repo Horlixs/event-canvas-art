@@ -502,28 +502,6 @@ export const Editor: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-1.5 md:gap-2">
-          {/* Undo / Redo */}
-          <div className="flex items-center gap-0.5">
-            <button
-              onClick={undo}
-              disabled={!canUndo}
-              className="h-8 w-8 rounded-lg flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/5 transition-all active:scale-95 disabled:opacity-20 disabled:pointer-events-none"
-              title="Undo (Ctrl+Z)"
-            >
-              <Undo2 size={15} className="text-[#86868b]" />
-            </button>
-            <button
-              onClick={redo}
-              disabled={!canRedo}
-              className="h-8 w-8 rounded-lg flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/5 transition-all active:scale-95 disabled:opacity-20 disabled:pointer-events-none"
-              title="Redo (Ctrl+Shift+Z)"
-            >
-              <Redo2 size={15} className="text-[#86868b]" />
-            </button>
-          </div>
-
-          <div className="w-px h-4 bg-black/[0.08] dark:bg-white/[0.08]" />
-
           {/* Design / Preview toggle */}
           <div className="flex items-center bg-black/[0.03] dark:bg-white/[0.03] rounded-full p-0.5">
             <button 
