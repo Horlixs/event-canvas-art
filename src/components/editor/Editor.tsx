@@ -567,7 +567,7 @@ export const Editor: React.FC = () => {
       </header>
 
       <div className="flex-1 flex overflow-hidden relative">
-        <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        <div className="m-3 flex min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[#e7dfd6] bg-[#fffcf9] shadow-sm dark:border-[#493a32] dark:bg-[#251e1b] md:my-4 md:ml-4 md:mr-3">
           {!isPreview && (
             <div className="relative z-20 flex min-h-[68px] shrink-0 items-center justify-between gap-3 border-b border-[#e7dfd6] dark:border-[#493a32] bg-[#fffcf9] dark:bg-[#251e1b] px-3 md:px-5">
               <div className="hidden min-w-[112px] flex-col sm:flex">
@@ -701,7 +701,7 @@ export const Editor: React.FC = () => {
                   "bg-[#fffcf9] dark:bg-[#251e1b] border-l border-[#e7dfd6] dark:border-[#493a32] flex flex-col z-[60] shadow-[-12px_0_32px_rgba(40,33,30,0.04)] dark:shadow-[-12px_0_32px_rgba(0,0,0,0.18)]",
                   isMobile 
                     ? "absolute right-0 top-0 bottom-0 w-[85vw] max-w-[360px] shadow-2xl" 
-                    : "w-[320px]"
+                    : "my-4 mr-4 w-[320px] overflow-hidden rounded-2xl border border-[#e7dfd6] shadow-sm dark:border-[#493a32]"
                 )}
               >
                 <div className="px-4 pt-5 pb-2 shrink-0">
