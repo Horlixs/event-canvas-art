@@ -471,7 +471,7 @@ export const Editor: React.FC = () => {
     <div className="h-[100dvh] flex flex-col bg-[#faf8f5] dark:bg-[#1c1715] text-[#28211e] dark:text-[#faf0e5] selection:bg-[#aa4128]/30 font-sans tracking-tight overflow-hidden transition-colors duration-300">
       
       {/* TOP NAVIGATION BAR */}
-      <header className="h-12 px-3 md:px-4 bg-[#fffcf9]/95 dark:bg-[#251e1b]/95 backdrop-blur-2xl border-b border-[#e7dfd6] dark:border-[#493a32] flex items-center justify-between z-[100] safe-top shrink-0">
+      <header className="h-14 px-3 md:px-5 bg-[#fffcf9]/95 dark:bg-[#251e1b]/95 backdrop-blur-2xl border-b border-[#e7dfd6] dark:border-[#493a32] flex items-center justify-between z-[100] safe-top shrink-0">
         <div className="flex items-center gap-2 md:gap-4 min-w-0">
           <Link to="/" className="shrink-0 p-1.5 -ml-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors active:scale-95">
             <ChevronLeft size={18} className="text-[#86868b]" />
@@ -484,13 +484,13 @@ export const Editor: React.FC = () => {
                 onChange={(e) => setTemplateName(e.target.value)}
                 onBlur={() => setIsEditingName(false)}
                 onKeyDown={(e) => { if (e.key === 'Enter') setIsEditingName(false); }}
-                className="text-[12px] font-semibold leading-tight bg-transparent border-b border-[#aa4128] outline-none px-0.5 py-0 max-w-[160px]"
+                className="text-[13px] font-semibold leading-tight bg-transparent border-b border-[#aa4128] outline-none px-0.5 py-0 max-w-[160px]"
                 maxLength={60}
               />
             ) : (
               <button
                 onClick={() => setIsEditingName(true)}
-                className="text-[12px] font-semibold leading-tight truncate block max-w-[160px] hover:text-[#aa4128] transition-colors text-left"
+                className="text-[13px] font-semibold leading-tight truncate block max-w-[200px] hover:text-[#aa4128] transition-colors text-left"
               >
                 {templateName}
               </button>
@@ -712,8 +712,20 @@ export const Editor: React.FC = () => {
                     : "w-[320px]"
                 )}
               >
+                <div className="px-4 pt-5 pb-2 shrink-0">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#aa4128] dark:text-[#ffad91]">Inspector</p>
+                  <div className="mt-1 flex items-center justify-between gap-3">
+                    <h2 className="text-[16px] font-semibold tracking-tight">{activeTab === 'layers' ? 'Layers' : selectedElement ? 'Element properties' : 'Canvas settings'}</h2>
+                    {activeTab === 'properties' && selectedElement && (
+                      <span className="max-w-[120px] truncate rounded-full bg-[#fae8dc] dark:bg-[#422920] px-2 py-1 text-[9px] font-semibold uppercase tracking-wider text-[#963820] dark:text-[#ffad91]">{selectedElement.type}</span>
+                    )}
+                  </div>
+                  <p className="mt-1 text-[11px] leading-relaxed text-[#635a54] dark:text-[#d0bdb0]">
+                    {activeTab === 'layers' ? 'Select, reorder and organise elements.' : selectedElement ? 'Fine-tune the selected element.' : 'Set your artboard and background.'}
+                  </p>
+                </div>
                 {/* Tab switcher */}
-                <div className="flex p-1 bg-[#f3eee8] dark:bg-[#1c1715] m-3 rounded-xl border border-[#e7dfd6] dark:border-[#493a32] shrink-0">
+                <div className="flex p-1 bg-[#f3eee8] dark:bg-[#1c1715] mx-4 mt-2 mb-3 rounded-xl border border-[#e7dfd6] dark:border-[#493a32] shrink-0">
                   <button 
                     onClick={() => setActiveTab('properties')} 
                     className={cn("flex-1 py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-md transition-all", 
