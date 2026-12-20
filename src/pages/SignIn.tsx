@@ -49,9 +49,9 @@ const SignIn: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fafafa] dark:bg-[#000] text-[#1d1d1f] dark:text-[#f5f5f7] transition-colors duration-500">
+    <div className="min-h-screen flex flex-col bg-paper dark:bg-background text-ink dark:text-ink transition-colors duration-500">
       {/* Minimal Header */}
-      <header className="w-full border-b border-black/[0.05] dark:border-white/[0.05] bg-white/70 dark:bg-black/70 backdrop-blur-2xl">
+      <header className="w-full border-b border-line dark:border-line bg-white/70 dark:bg-black/70 backdrop-blur-2xl">
         <div className="max-w-[1440px] mx-auto h-14 flex items-center justify-between px-6">
           <Link to="/" className="text-xl font-semibold tracking-tighter hover:opacity-70 transition-opacity">
             Dummmy<span className="text-blue-500">.</span>
@@ -65,14 +65,14 @@ const SignIn: React.FC = () => {
           initial={{ y: 30, opacity: 0, scale: 0.97 }}
           animate={{ y: 0, opacity: 1, scale: 1 }}
           transition={{ type: 'spring', damping: 28, stiffness: 300 }}
-          className="w-full max-w-[420px] bg-white dark:bg-[#1c1c1e] rounded-2xl shadow-2xl border border-black/5 dark:border-white/10 overflow-hidden"
+          className="w-full max-w-[420px] bg-white dark:bg-card rounded-2xl shadow-2xl border border-black/5 dark:border-white/10 overflow-hidden"
         >
           {/* Header */}
           <div className="p-6 pb-0">
-            <h2 className="text-[22px] font-bold text-[#1d1d1f] dark:text-[#f5f5f7]">
+            <h2 className="text-[22px] font-bold text-ink dark:text-ink">
               Welcome back
             </h2>
-            <p className="text-[13px] text-[#86868b] mt-1">
+            <p className="text-[13px] text-muted-foreground mt-1">
               Sign in to your Dummmy account
             </p>
           </div>
@@ -87,20 +87,20 @@ const SignIn: React.FC = () => {
 
             {/* Email */}
             <div className="relative">
-              <Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#86868b]" />
+              <Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <input
                 type="email"
                 placeholder="Email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full pl-10 pr-4 py-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.03] text-[14px] outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500/30 transition-all placeholder:text-[#86868b]/50"
+                className="w-full pl-10 pr-4 py-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.03] text-[14px] outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500/30 transition-all placeholder:text-muted-foreground/50"
               />
             </div>
 
             {/* Password */}
             <div className="relative">
-              <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#86868b]" />
+              <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <input
                 type={showPassword ? 'text' : 'password'}
                 placeholder="Password"
@@ -108,12 +108,12 @@ const SignIn: React.FC = () => {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 minLength={6}
-                className="w-full pl-10 pr-12 py-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.03] text-[14px] outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500/30 transition-all placeholder:text-[#86868b]/50"
+                className="w-full pl-10 pr-12 py-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.03] text-[14px] outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500/30 transition-all placeholder:text-muted-foreground/50"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#86868b] hover:text-[#1d1d1f] dark:hover:text-[#f5f5f7] transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-ink dark:hover:text-[#f5f5f7] transition-colors"
               >
                 {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
@@ -123,7 +123,7 @@ const SignIn: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-xl bg-[#0842C7] hover:bg-[#0953D7] text-white text-[14px] font-semibold transition-all disabled:opacity-50 flex items-center justify-center gap-2 active:scale-[0.98]"
+              className="w-full py-3 rounded-xl bg-[#aa4128] hover:bg-[#923720] text-white text-[14px] font-semibold transition-all disabled:opacity-50 flex items-center justify-center gap-2 active:scale-[0.98]"
             >
               {loading && <Loader2 size={16} className="animate-spin" />}
               Sign In
@@ -132,7 +132,7 @@ const SignIn: React.FC = () => {
             {/* Divider */}
             <div className="flex items-center gap-3 py-1">
               <div className="flex-1 h-px bg-black/[0.06] dark:bg-white/[0.06]" />
-              <span className="text-[11px] text-[#86868b] font-medium">or</span>
+              <span className="text-[11px] text-muted-foreground font-medium">or</span>
               <div className="flex-1 h-px bg-black/[0.06] dark:bg-white/[0.06]" />
             </div>
 
@@ -141,7 +141,7 @@ const SignIn: React.FC = () => {
               type="button"
               onClick={handleGoogleSignIn}
               disabled={loading}
-              className="w-full py-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-white/[0.03] text-[14px] font-medium text-[#1d1d1f] dark:text-[#f5f5f7] transition-all hover:bg-black/[0.02] dark:hover:bg-white/[0.05] flex items-center justify-center gap-2.5 active:scale-[0.98] disabled:opacity-50"
+              className="w-full py-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-white/[0.03] text-[14px] font-medium text-ink dark:text-ink transition-all hover:bg-black/[0.02] dark:hover:bg-white/[0.05] flex items-center justify-center gap-2.5 active:scale-[0.98] disabled:opacity-50"
             >
               <svg viewBox="0 0 24 24" width="18" height="18">
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
@@ -155,14 +155,14 @@ const SignIn: React.FC = () => {
 
           {/* Footer */}
           <div className="px-6 pb-6 space-y-2 text-center">
-            <p className="text-[13px] text-[#86868b]">
-              <Link to="/forgot-password" className="text-[#0842C7] hover:underline font-medium">
+            <p className="text-[13px] text-muted-foreground">
+              <Link to="/forgot-password" className="text-[#aa4128] hover:underline font-medium">
                 Forgot your password?
               </Link>
             </p>
-            <p className="text-[13px] text-[#86868b]">
+            <p className="text-[13px] text-muted-foreground">
               Don't have an account?{' '}
-              <Link to="/signup" className="text-[#0842C7] hover:underline font-medium">
+              <Link to="/signup" className="text-[#aa4128] hover:underline font-medium">
                 Sign Up
               </Link>
             </p>
