@@ -22,7 +22,7 @@ const ToolButton = ({ icon, label, onClick, disabled = false, className = "" }: 
   <motion.button
     whileTap={{ scale: 0.9 }}
     className={cn(
-      "p-2 md:p-2.5 rounded-xl text-[#635a54] hover:text-[#28211e] dark:text-[#d0bdb0] dark:hover:text-[#faf0e5] hover:bg-[#f3eee8] dark:hover:bg-[#322823] transition-all disabled:opacity-20 disabled:cursor-not-allowed active:bg-[#fae8dc] dark:active:bg-[#422920]",
+      "grid size-9 place-items-center rounded-lg text-[#635a54] hover:text-[#aa4128] dark:text-[#c9b9ae] dark:hover:text-[#ffad91] hover:bg-[#f3eee8] dark:hover:bg-[#302620] transition-colors disabled:opacity-25 disabled:cursor-not-allowed active:bg-[#fae8dc] dark:active:bg-[#422920]",
       className
     )}
     onClick={onClick}
@@ -33,20 +33,20 @@ const ToolButton = ({ icon, label, onClick, disabled = false, className = "" }: 
   </motion.button>
 );
 
-const Divider = () => <div className="w-px h-5 bg-black/[0.06] dark:bg-white/[0.06] mx-0.5" />;
+const Divider = () => <div className="w-px h-5 bg-[#dfd5cb] dark:bg-[#40332d] mx-1" />;
 
 export const FloatingToolbar: React.FC<FloatingToolbarProps> = (props) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
-      className="flex items-center gap-0.5 md:gap-1 p-1 md:p-1.5 bg-[#fffcf9]/95 dark:bg-[#251e1b]/95 backdrop-blur-2xl rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)] border border-[#e7dfd6] dark:border-[#493a32]"
+      className="flex items-center gap-0.5 p-1 bg-[#f3eee8] dark:bg-[#171412] rounded-xl border border-[#e7dfd6] dark:border-[#40332d]"
     >
       <div className="flex items-center">
-        <ToolButton icon={<Square size={17} strokeWidth={2}/>} label="Square" onClick={() => props.onAddElement('rect')} />
-        <ToolButton icon={<Circle size={17} strokeWidth={2}/>} label="Circle" onClick={() => props.onAddElement('circle')} />
-        <ToolButton icon={<Hexagon size={17} strokeWidth={2}/>} label="Polygon" onClick={() => props.onAddElement('polygon')} />
-        <ToolButton icon={<Type size={17} strokeWidth={2}/>} label="Text" onClick={() => props.onAddElement('text')} />
+        <ToolButton icon={<Square size={16} strokeWidth={1.9}/>} label="Square" onClick={() => props.onAddElement('rect')} />
+        <ToolButton icon={<Circle size={16} strokeWidth={1.9}/>} label="Circle" onClick={() => props.onAddElement('circle')} />
+        <ToolButton icon={<Hexagon size={16} strokeWidth={1.9}/>} label="Polygon" onClick={() => props.onAddElement('polygon')} />
+        <ToolButton icon={<Type size={16} strokeWidth={1.9}/>} label="Text" onClick={() => props.onAddElement('text')} />
       </div>
 
       {props.hasSelection && (
