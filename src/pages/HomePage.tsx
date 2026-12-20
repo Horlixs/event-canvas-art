@@ -6,9 +6,9 @@ import { useAuth } from "@/hooks/useAuth";
 import { getRecentTemplates, PublicTemplate } from "@/lib/templates";
 import {
   ArrowRight, ArrowUpRight, CalendarDays, Check, CheckCircle2,
-  ChevronRight, Clock3, Compass, Download, Eye, Image as ImageIcon,
+  Clock3, Compass, Download, Eye, Image as ImageIcon,
   LayoutDashboard, LogOut, MapPin, Menu, Palette, QrCode, Sparkles,
-  Ticket, UsersRound, X, ChartNoAxesCombined
+  Ticket, UsersRound, X, BarChart3
 } from "lucide-react";
 
 const SectionWrapper = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
@@ -257,7 +257,7 @@ const Homepage = () => {
                   <div className="flex items-end justify-between text-[9px] font-semibold uppercase tracking-[.13em]"><span>Dummmy Creative Studio</span><span>YOUR DESIGN</span></div>
                 </div>
               </div>
-              <div className="absolute -bottom-4 -right-2 flex items-center gap-2 rounded-xl border border-white/15 bg-[#45332b] px-4 py-3 text-xs text-white shadow-xl"><Palette size={15} className="text-[#f7c3a4}"/> Design independently. Connect when you want.</div>
+              <div className="absolute -bottom-4 -right-2 flex items-center gap-2 rounded-xl border border-white/15 bg-[#45332b] px-4 py-3 text-xs text-white shadow-xl"><Palette size={15} className="text-[#f7c3a4]"/> Design independently. Connect when you want.</div>
             </div>
           </div>
         </div>
