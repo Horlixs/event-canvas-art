@@ -566,10 +566,10 @@ export const Editor: React.FC = () => {
         </div>
       </header>
 
-      <div className="flex-1 flex overflow-hidden relative">
-        <div className="m-3 flex min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[#e7dfd6] bg-[#fffcf9] shadow-sm dark:border-[#40332d] dark:bg-[#211b18] md:m-4">
+      <div className="m-3 md:m-4 flex-1 flex overflow-hidden relative rounded-2xl border border-[#e7dfd6] dark:border-[#40332d] bg-[#fffcf9] dark:bg-[#211b18] shadow-sm">
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-[#f1ece6] dark:bg-[#171412]">
           {!isPreview && (
-            <div className="relative z-20 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-[#e7dfd6] dark:border-[#40332d] bg-[#fffcf9] dark:bg-[#211b18] px-3 md:px-4">
+            <div className="relative z-20 flex min-h-14 shrink-0 items-center justify-between gap-3 border-b border-[#e7dfd6] dark:border-[#40332d] bg-[#fffcf9] dark:bg-[#211b18] px-3 md:px-5">
               <div className="hidden min-w-[112px] flex-col sm:flex">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#aa4128] dark:text-[#ffad91]">Workspace</span>
                 <span className="mt-0.5 text-[12px] font-semibold">Design canvas</span>
@@ -585,7 +585,7 @@ export const Editor: React.FC = () => {
                 />
               </div>
               <div className="flex shrink-0 items-center gap-1">
-                <span className="hidden xl:inline mr-2 text-[10px] font-mono text-[#635a54] dark:text-[#d0bdb0]">{canvasSize.width} × {canvasSize.height}</span>
+                
                 <button onClick={undo} disabled={!canUndo} title="Undo" className="grid size-9 place-items-center rounded-lg text-[#635a54] transition hover:bg-[#f3eee8] hover:text-[#aa4128] disabled:opacity-25 dark:text-[#d0bdb0] dark:hover:bg-[#322823]"><Undo2 size={16}/></button>
                 <button onClick={redo} disabled={!canRedo} title="Redo" className="grid size-9 place-items-center rounded-lg text-[#635a54] transition hover:bg-[#f3eee8] hover:text-[#aa4128] disabled:opacity-25 dark:text-[#d0bdb0] dark:hover:bg-[#322823]"><Redo2 size={16}/></button>
               </div>
@@ -698,13 +698,13 @@ export const Editor: React.FC = () => {
                 exit={isMobile ? { x: 300 } : undefined}
                 transition={{ type: 'spring', damping: 30, stiffness: 300 }}
                 className={cn(
-                  "bg-[#fffcf9] dark:bg-[#251e1b] border-l border-[#e7dfd6] dark:border-[#493a32] flex flex-col z-[60] shadow-[-12px_0_32px_rgba(40,33,30,0.04)] dark:shadow-[-12px_0_32px_rgba(0,0,0,0.18)]",
+                  "bg-[#fffcf9] dark:bg-[#211b18] border-l border-[#e7dfd6] dark:border-[#40332d] flex flex-col z-[60]",
                   isMobile 
                     ? "absolute right-0 top-0 bottom-0 w-[85vw] max-w-[360px] shadow-2xl" 
-                    : "my-4 mr-4 w-[320px] overflow-hidden rounded-2xl border border-[#e7dfd6] shadow-sm dark:border-[#40332d]"
+                    : "h-full w-[320px] shrink-0 overflow-hidden"
                 )}
               >
-                <div className="px-4 pt-4 pb-3 shrink-0">
+                <div className="px-5 pt-5 pb-4 shrink-0">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#aa4128] dark:text-[#ffad91]">Inspector</p>
                   <div className="mt-1 flex items-center justify-between gap-3">
                     <h2 className="text-[16px] font-semibold tracking-tight">{activeTab === 'layers' ? 'Layers' : activeTab === 'text' ? 'Text' : selectedElement ? 'Style & layout' : 'Canvas settings'}</h2>
@@ -714,17 +714,17 @@ export const Editor: React.FC = () => {
                     {activeTab === 'layers' ? 'Select, rename and organise every element.' : activeTab === 'text' ? 'Edit copy, typography and text formatting.' : selectedElement ? 'Adjust dimensions, placement and appearance.' : 'Configure the artboard and its background.'}
                   </p>
                 </div>
-                <div className="mx-4 mb-3 grid grid-cols-3 gap-1 rounded-xl border border-[#e7dfd6] dark:border-[#40332d] bg-[#f3eee8] dark:bg-[#171412] p-1 shrink-0">
+                <div className="mx-5 mb-2 flex items-center gap-5 border-b border-[#e7dfd6] dark:border-[#40332d] shrink-0">
                   {(['text', 'style', 'layers'] as const).map((tab) => (
                     <button key={tab} onClick={() => setActiveTab(tab)}
-                      className={cn("h-8 rounded-lg text-[11px] font-semibold capitalize tracking-wide transition-all",
-                        activeTab === tab ? "bg-white dark:bg-[#302620] text-[#aa4128] shadow-sm" : "text-[#635a54] dark:text-[#c9b9ae] hover:bg-black/[0.03] dark:hover:bg-white/[0.04]")}>
+                      className={cn("relative h-10 px-0.5 text-[11px] font-semibold capitalize tracking-wide transition-colors border-b-2 -mb-px",
+                        activeTab === tab ? "border-[#aa4128] text-[#aa4128] dark:text-[#ffad91]" : "border-transparent text-[#635a54] dark:text-[#c9b9ae] hover:text-[#28211e] dark:hover:text-[#faf0e5]")}>
                       {tab}
                     </button>
                   ))}
                 </div>
 
-                <div className="flex-1 overflow-y-auto px-4 pb-4 pt-1 overscroll-contain">
+                <div className="flex-1 overflow-y-auto px-5 pb-5 pt-3 overscroll-contain">
                   {activeTab !== 'layers' ? (
                     !selectedId ? (
                       activeTab === 'style' ? <div className="space-y-6 px-1 py-2">
