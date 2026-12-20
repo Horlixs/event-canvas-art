@@ -30,7 +30,7 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Oswald', 'sans-serif'],
+        display: ['Newsreader', 'Georgia', 'serif'],
         script: ['Lobster', 'cursive'],
         body: ['Roboto', 'sans-serif'],
       },
