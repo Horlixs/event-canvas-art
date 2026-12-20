@@ -257,10 +257,10 @@ export const Editor: React.FC = () => {
     if (e.ctrlKey || e.metaKey) {
       e.preventDefault();
       const delta = -e.deltaY * 0.001;
-      const newZoom = Math.min(Math.max(camera.z + delta, 0.05), 5);
+      const newZoom = Math.min(Math.max(camera.z + delta, 0.25), 2.5);
       setCamera(prev => ({ ...prev, z: newZoom }));
     } else {
-      setCamera(prev => ({ ...prev, x: prev.x - e.deltaX, y: prev.y - e.deltaY }));
+      // Ordinary wheel scrolling must not send the canvas drifting around the workspace.
     }
   };
 
@@ -292,7 +292,7 @@ export const Editor: React.FC = () => {
       };
       
       setCamera(prev => {
-        const newZ = Math.min(Math.max(prev.z * scaleDelta, 0.05), 5);
+        const newZ = Math.min(Math.max(prev.z * scaleDelta, 0.25), 2.5);
         const panX = lastTouchCenter.current ? center.x - lastTouchCenter.current.x : 0;
         const panY = lastTouchCenter.current ? center.y - lastTouchCenter.current.y : 0;
         return { x: prev.x + panX, y: prev.y + panY, z: newZ };
@@ -468,10 +468,10 @@ export const Editor: React.FC = () => {
   const showSidebar = isPreview ? false : (isMobile ? sidebarOpen : true);
 
   return (
-    <div className="h-[100dvh] flex flex-col bg-[#fafafa] dark:bg-[#000] text-[#1d1d1f] dark:text-[#f5f5f7] selection:bg-blue-500/30 font-sans tracking-tight overflow-hidden transition-colors duration-300">
+    <div className="h-[100dvh] flex flex-col bg-[#faf8f5] dark:bg-[#1c1715] text-[#28211e] dark:text-[#faf0e5] selection:bg-blue-500/30 font-sans tracking-tight overflow-hidden transition-colors duration-300">
       
       {/* TOP NAVIGATION BAR */}
-      <header className="h-12 px-3 md:px-4 bg-white/80 dark:bg-[#111]/80 backdrop-blur-2xl border-b border-black/[0.05] dark:border-white/[0.05] flex items-center justify-between z-[100] safe-top shrink-0">
+      <header className="h-12 px-3 md:px-4 bg-[#fffcf9]/95 dark:bg-[#251e1b]/95 backdrop-blur-2xl border-b border-[#e7dfd6] dark:border-[#493a32] flex items-center justify-between z-[100] safe-top shrink-0">
         <div className="flex items-center gap-2 md:gap-4 min-w-0">
           <Link to="/" className="shrink-0 p-1.5 -ml-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors active:scale-95">
             <ChevronLeft size={18} className="text-[#86868b]" />
@@ -590,10 +590,10 @@ export const Editor: React.FC = () => {
 
       <div className="flex-1 flex overflow-hidden relative">
         
-        {/* INFINITE WORKSPACE */}
+        {/* BOUNDED CANVAS WORKSPACE */}
         <div 
           ref={viewportRef}
-          className="flex-1 relative bg-[#efeff4] dark:bg-[#080808] overflow-hidden"
+          className="flex-1 relative bg-[#f3eee8] dark:bg-[#1c1715] overflow-hidden"
           style={{ cursor: isSpacePressed ? 'grabbing' : 'default', touchAction: 'none' }}
           onWheel={handleWheel}
           onMouseDown={(e) => {
@@ -662,10 +662,10 @@ export const Editor: React.FC = () => {
           )}
 
           {/* ZOOM HUD - Bottom left, visible on all devices */}
-          <div className="absolute bottom-[76px] md:bottom-6 left-3 md:left-6 flex items-center gap-1 bg-white/90 dark:bg-[#1c1c1e]/90 backdrop-blur-xl border border-black/[0.05] dark:border-white/[0.05] p-1 rounded-full shadow-2xl z-50">
-            <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full" onClick={() => setCamera({...camera, z: Math.max(camera.z - 0.1, 0.05)})}><ZoomOut size={13} /></Button>
+          <div className="absolute bottom-[76px] md:bottom-6 left-3 md:left-6 flex items-center gap-1 bg-white/90 dark:bg-[#1c1c1e]/90 backdrop-blur-xl border border-[#e7dfd6] dark:border-[#493a32] p-1 rounded-full shadow-2xl z-50">
+            <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full" onClick={() => setCamera({...camera, z: Math.max(camera.z - 0.1, 0.25)})}><ZoomOut size={13} /></Button>
             <span className="text-[10px] font-bold w-10 text-center opacity-60 tabular-nums">{Math.round(camera.z * 100)}%</span>
-            <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full" onClick={() => setCamera({...camera, z: Math.min(camera.z + 0.1, 5)})}><ZoomIn size={13} /></Button>
+            <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full" onClick={() => setCamera({...camera, z: Math.min(camera.z + 0.1, 2.5)})}><ZoomIn size={13} /></Button>
             <div className="w-px h-3.5 bg-black/[0.08] dark:bg-white/[0.08] mx-0.5" />
             <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full" onClick={fitToScreen}><Maximize size={13} /></Button>
             <div className="w-px h-3.5 bg-black/[0.08] dark:bg-white/[0.08] mx-0.5 hidden md:block" />
@@ -706,7 +706,7 @@ export const Editor: React.FC = () => {
                 exit={isMobile ? { x: 300 } : undefined}
                 transition={{ type: 'spring', damping: 30, stiffness: 300 }}
                 className={cn(
-                  "bg-white dark:bg-[#111] border-l border-black/[0.05] dark:border-white/[0.05] flex flex-col z-[60]",
+                  "bg-[#fffcf9] dark:bg-[#251e1b] border-l border-[#e7dfd6] dark:border-[#493a32] flex flex-col z-[60]",
                   isMobile 
                     ? "absolute right-0 top-0 bottom-0 w-[85vw] max-w-[340px] shadow-2xl" 
                     : "w-[300px]"
