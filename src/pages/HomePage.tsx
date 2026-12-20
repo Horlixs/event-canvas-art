@@ -143,7 +143,7 @@ const Homepage = () => {
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link to="/signup"><Button className="h-12 rounded-full px-6 text-sm">Start planning an event <ArrowRight size={16}/></Button></Link>
-              <Link to="/explore" className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line bg-surface px-6 text-sm font-medium transition-colors hover:bg-soft">Explore events <Compass size={16}/></Link>
+              <Link to="/explore" className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line bg-surface px-6 text-sm font-medium transition-colors hover:bg-soft">Explore designs <Compass size={16}/></Link>
             </div>
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-2"><CheckCircle2 size={15} className="text-primary"/> Event creation & publishing</span>
@@ -301,7 +301,7 @@ const Homepage = () => {
               <p className="mt-4 max-w-xs text-sm leading-7 text-muted-foreground">A thoughtful home for planning events, bringing people together and creating the visuals that make them memorable.</p>
             </div>
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
-              <div className="flex flex-col gap-3"><p className="text-[10px] font-semibold uppercase tracking-[.16em] text-muted-foreground">Platform</p><a href="#event-tools" className="text-sm hover:text-primary">Event management</a><Link to="/explore" className="text-sm hover:text-primary">Explore events</Link><Link to="/signup" className="text-sm hover:text-primary">Get started</Link></div>
+              <div className="flex flex-col gap-3"><p className="text-[10px] font-semibold uppercase tracking-[.16em] text-muted-foreground">Platform</p><a href="#event-tools" className="text-sm hover:text-primary">Event management</a><Link to="/explore" className="text-sm hover:text-primary">Explore designs</Link><Link to="/signup" className="text-sm hover:text-primary">Get started</Link></div>
               <div className="flex flex-col gap-3"><p className="text-[10px] font-semibold uppercase tracking-[.16em] text-muted-foreground">Creative</p><a href="#creative-studio" className="text-sm hover:text-primary">Creative Studio</a><a href="/create" onClick={handleCreateNew} className="text-sm hover:text-primary">Create a design</a><Link to="/explore" className="text-sm hover:text-primary">Explore designs</Link></div>
               <div className="flex flex-col gap-3"><p className="text-[10px] font-semibold uppercase tracking-[.16em] text-muted-foreground">Your account</p><Link to="/signin" className="text-sm hover:text-primary">Sign in</Link><Link to="/signup" className="text-sm hover:text-primary">Create account</Link><Link to="/dashboard" className="text-sm hover:text-primary">Dashboard</Link></div>
             </div>
