@@ -63,7 +63,7 @@ const Homepage = () => {
 
   return (
     <main className="min-h-screen overflow-hidden bg-paper text-ink selection:bg-brand-tint selection:text-ink">
-      <header className="sticky top-0 z-[100] border-b border-line/80 bg-paper/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-[100] border-b border-line bg-paper backdrop-blur-xl">
         <div className={container}>
           <div className="flex h-[76px] items-center justify-between gap-5">
             <Link to="/" className="inline-flex shrink-0 items-center gap-2.5" aria-label="Dummmy home">
@@ -129,7 +129,7 @@ const Homepage = () => {
       </header>
 
       <section className="relative">
-        <div className="pointer-events-none absolute -right-48 top-0 h-[620px] w-[620px] rounded-full bg-brand-tint/65 blur-3xl dark:opacity-20"/>
+        <div className="pointer-events-none absolute -right-48 top-0 h-[620px] w-[620px] rounded-full bg-brand-tint opacity-60 blur-3xl dark:opacity-20"/>
         <div className={container + " relative grid min-h-[660px] items-center gap-14 py-20 lg:grid-cols-[1.02fr_.98fr] lg:gap-10 lg:py-24"}>
           <div className="relative z-10 max-w-[650px]">
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[.13em] text-muted-foreground">
@@ -154,7 +154,7 @@ const Homepage = () => {
 
           <div className="relative mx-auto w-full max-w-[590px] lg:ml-auto">
             <div className="absolute -left-5 top-12 h-28 w-28 rounded-full border border-primary/20"/>
-            <div className="absolute -right-6 bottom-8 h-36 w-36 rounded-full bg-brand-tint/70 blur-2xl"/>
+            <div className="absolute -right-6 bottom-8 h-36 w-36 rounded-full bg-brand-tint opacity-70 blur-2xl"/>
             <div className="relative rounded-[30px] border border-line bg-surface p-3 shadow-panel sm:p-4">
               <div className="flex items-center justify-between border-b border-line px-3 pb-4 pt-2">
                 <div><p className="text-[10px] font-semibold uppercase tracking-[.16em] text-muted-foreground">Dummmy / Workspace</p><p className="mt-1 font-display text-xl font-medium">Your event, in view.</p></div>
@@ -215,7 +215,7 @@ const Homepage = () => {
               {number:"02",icon:Ticket,title:"Manage registration",copy:"Choose whether your event is open, registration-based or ticketed."},
               {number:"03",icon:UsersRound,title:"Organise attendees",copy:"Keep registrations and attendee information together in one workspace."},
               {number:"04",icon:QrCode,title:"Run event day",copy:"Make check-in smoother and keep track of attendance as people arrive."},
-            ].map(({number,icon:Icon,title,copy})=><article key={number} className="rounded-2xl border border-line bg-surface p-6 transition-colors hover:bg-soft/70 sm:p-7"><div className="flex items-center justify-between"><span className="font-display text-2xl text-primary">{number}</span><Icon size={20} className="text-primary"/></div><h3 className="mt-8 font-display text-2xl font-medium">{title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{copy}</p></article>)}
+            ].map(({number,icon:Icon,title,copy})=><article key={number} className="rounded-2xl border border-line bg-surface p-6 transition-colors hover:bg-soft sm:p-7"><div className="flex items-center justify-between"><span className="font-display text-2xl text-primary">{number}</span><Icon size={20} className="text-primary"/></div><h3 className="mt-8 font-display text-2xl font-medium">{title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{copy}</p></article>)}
           </div>
         </div>
       </SectionWrapper>
@@ -274,8 +274,8 @@ const Homepage = () => {
               <motion.div key={t.id} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .07, duration: .45 }}>
                 <Link to={`/dp/${t.custom_slug || t.slug}`} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-2xl border border-line bg-surface transition-all hover:-translate-y-1 hover:shadow-panel">
                   <div className="relative aspect-[4/3] overflow-hidden" style={{ backgroundColor: t.background_color }}>
-                    {t.background_image ? <img src={t.background_image} alt={t.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"/> : <div className="flex h-full items-center justify-center"><ImageIcon size={34} className="text-ink/20"/></div>}
-                    <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-surface/95 px-3 py-2 text-[10px] font-semibold text-ink opacity-0 shadow transition-opacity group-hover:opacity-100">View design <ArrowUpRight size={12}/></span>
+                    {t.background_image ? <img src={t.background_image} alt={t.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"/> : <div className="flex h-full items-center justify-center"><ImageIcon size={34} className="text-ink opacity-20"/></div>}
+                    <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-2 text-[10px] font-semibold text-ink opacity-0 shadow transition-opacity group-hover:opacity-100">View design <ArrowUpRight size={12}/></span>
                   </div>
                   <div className="p-4"><h3 className="truncate text-sm font-semibold transition-colors group-hover:text-primary">{t.name}</h3>{t.creator_name && <p className="mt-1.5 truncate text-xs text-muted-foreground">By {t.creator_name}</p>}<div className="mt-3 flex items-center gap-4 text-[10px] text-muted-foreground"><span className="inline-flex items-center gap-1"><Eye size={12}/> {(t.views || 0).toLocaleString()}</span><span className="inline-flex items-center gap-1"><Download size={12}/> {(t.downloads || 0).toLocaleString()}</span><span className="inline-flex items-center gap-1"><Clock3 size={12}/> {new Date(t.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span></div></div>
                 </Link>
@@ -307,7 +307,7 @@ const Homepage = () => {
             </div>
           </div>
           <div className="flex flex-col gap-3 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between"><p>© {new Date().getFullYear()} Dummmy. All rights reserved.</p><p>Made for bringing people together.</p></div>
-          <div className="overflow-hidden pt-10"><p aria-hidden="true" className="select-none whitespace-nowrap font-display text-[clamp(5rem,18vw,15rem)] font-medium leading-[.72] tracking-[-.085em] text-ink/[.055]">Dummmy</p></div>
+          <div className="overflow-hidden pt-10"><p aria-hidden="true" className="select-none whitespace-nowrap font-display text-[clamp(5rem,18vw,15rem)] font-medium leading-[.72] tracking-[-.085em] text-ink opacity-[0.055]">Dummmy</p></div>
         </div>
       </footer>
     </main>
