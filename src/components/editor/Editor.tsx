@@ -589,7 +589,30 @@ export const Editor: React.FC = () => {
       </header>
 
       <div className="flex-1 flex overflow-hidden relative">
-        
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+          {!isPreview && (
+            <div className="relative z-20 flex min-h-[68px] shrink-0 items-center justify-between gap-3 border-b border-[#e7dfd6] dark:border-[#493a32] bg-[#fffcf9] dark:bg-[#251e1b] px-3 md:px-5">
+              <div className="hidden min-w-[112px] flex-col sm:flex">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#aa4128] dark:text-[#ffad91]">Workspace</span>
+                <span className="mt-0.5 text-[12px] font-semibold">Design canvas</span>
+              </div>
+              <div className="flex min-w-0 flex-1 items-center justify-center">
+                <FloatingToolbar
+                  onAddElement={addElement} hasSelection={!!selectedId}
+                  onPublish={handlePublish}
+                  onDelete={() => selectedId && deleteElement(selectedId)}
+                  onDuplicate={() => selectedId && duplicateElement(selectedId)}
+                  onMoveUp={() => selectedId && moveElement(selectedId, 'up')}
+                  onMoveDown={() => selectedId && moveElement(selectedId, 'down')}
+                />
+              </div>
+              <div className="flex shrink-0 items-center gap-1">
+                <span className="hidden xl:inline mr-2 text-[10px] font-mono text-[#635a54] dark:text-[#d0bdb0]">{canvasSize.width} × {canvasSize.height}</span>
+                <button onClick={undo} disabled={!canUndo} title="Undo" className="grid size-9 place-items-center rounded-lg text-[#635a54] transition hover:bg-[#f3eee8] hover:text-[#aa4128] disabled:opacity-25 dark:text-[#d0bdb0] dark:hover:bg-[#322823]"><Undo2 size={16}/></button>
+                <button onClick={redo} disabled={!canRedo} title="Redo" className="grid size-9 place-items-center rounded-lg text-[#635a54] transition hover:bg-[#f3eee8] hover:text-[#aa4128] disabled:opacity-25 dark:text-[#d0bdb0] dark:hover:bg-[#322823]"><Redo2 size={16}/></button>
+              </div>
+            </div>
+          )}
         {/* BOUNDED CANVAS WORKSPACE */}
         <div 
           ref={viewportRef}
@@ -672,17 +695,8 @@ export const Editor: React.FC = () => {
             <Button variant="ghost" size="icon" className={cn("h-7 w-7 rounded-full hidden md:flex", showGrid && "text-[#aa4128]")} onClick={() => setShowGrid(!showGrid)}><Grid size={13} /></Button>
           </div>
 
-          {/* FLOATING TOOLBAR - Center bottom (hidden in preview) */}
-          {!isPreview && <div className="absolute bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 z-50 safe-bottom">
-            <FloatingToolbar
-              onAddElement={addElement} hasSelection={!!selectedId}
-              onPublish={handlePublish}
-              onDelete={() => selectedId && deleteElement(selectedId)}
-              onDuplicate={() => selectedId && duplicateElement(selectedId)}
-              onMoveUp={() => selectedId && moveElement(selectedId, 'up')}
-              onMoveDown={() => selectedId && moveElement(selectedId, 'down')}
-            />
-          </div>}
+        </div>
+
         </div>
 
         {/* SIDEBAR - Slide in on mobile, fixed on desktop */}
