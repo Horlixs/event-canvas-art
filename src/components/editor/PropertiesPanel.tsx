@@ -493,8 +493,10 @@ export const PropertiesPanel = ({ element, onUpdate, onClose, activeSection = 's
           </section>
         )}
 
+        {activeSection === 'style' && (
+          <section className="pt-4 border-t border-black/[0.05] dark:border-white/[0.05]">
         {/* Placeholder toggle */}
-        <section className="pt-4 border-t border-black/[0.05] dark:border-white/[0.05]">
+
           <button
             onClick={() => onUpdate({ isPlaceholder: !element.isPlaceholder })}
             className={cn(
@@ -518,7 +520,9 @@ export const PropertiesPanel = ({ element, onUpdate, onClose, activeSection = 's
               )} />
             </div>
           </button>
-        </section>
+        </section>          </section>
+        )}
+
         {activeSection === 'text' && element.type !== 'text' && (
           <div className="rounded-xl border border-[#e7dfd6] dark:border-[#493a32] bg-[#f3eee8] dark:bg-[#1c1715] p-4">
             <p className="text-[12px] font-semibold">No text layer selected</p>
