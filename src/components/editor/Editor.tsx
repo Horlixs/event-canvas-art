@@ -22,7 +22,7 @@ import { cn } from '@/lib/utils';
 import { ColorPicker } from './ColorPicker';
 import { CanvasElement, TemplateData } from '@/types/editor';
 
-type SidebarTab = 'properties' | 'layers';
+type SidebarTab = 'text' | 'style' | 'layers';
 
 // --- Layer Item (extracted so useState is valid) ---
 const LayerItem: React.FC<{
@@ -120,7 +120,7 @@ export const Editor: React.FC = () => {
   const [isEditingSlug, setIsEditingSlug] = useState(false);
   const [slugSaving, setSlugSaving] = useState(false);
   const [isEditingName, setIsEditingName] = useState(false);
-  const [activeTab, setActiveTab] = useState<SidebarTab>('properties');
+  const [activeTab, setActiveTab] = useState<SidebarTab>('style');
   const [showGrid, setShowGrid] = useState(true);
   const [isPreview, setIsPreview] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -715,37 +715,27 @@ export const Editor: React.FC = () => {
                 <div className="px-4 pt-5 pb-2 shrink-0">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#aa4128] dark:text-[#ffad91]">Inspector</p>
                   <div className="mt-1 flex items-center justify-between gap-3">
-                    <h2 className="text-[16px] font-semibold tracking-tight">{activeTab === 'layers' ? 'Layers' : selectedElement ? 'Element properties' : 'Canvas settings'}</h2>
-                    {activeTab === 'properties' && selectedElement && (
-                      <span className="max-w-[120px] truncate rounded-full bg-[#fae8dc] dark:bg-[#422920] px-2 py-1 text-[9px] font-semibold uppercase tracking-wider text-[#963820] dark:text-[#ffad91]">{selectedElement.type}</span>
-                    )}
+                    <h2 className="text-[16px] font-semibold tracking-tight">{activeTab === 'layers' ? 'Layers' : activeTab === 'text' ? 'Text' : selectedElement ? 'Style & layout' : 'Canvas settings'}</h2>
+                    {selectedElement && <span className="max-w-[120px] truncate rounded-full bg-[#fae8dc] dark:bg-[#422920] px-2 py-1 text-[9px] font-semibold uppercase tracking-wider text-[#963820] dark:text-[#ffad91]">{selectedElement.type}</span>}
                   </div>
                   <p className="mt-1 text-[11px] leading-relaxed text-[#635a54] dark:text-[#d0bdb0]">
-                    {activeTab === 'layers' ? 'Select, reorder and organise elements.' : selectedElement ? 'Fine-tune the selected element.' : 'Set your artboard and background.'}
+                    {activeTab === 'layers' ? 'Select, rename and organise every element.' : activeTab === 'text' ? 'Edit copy, typography and text formatting.' : selectedElement ? 'Adjust dimensions, placement and appearance.' : 'Configure the artboard and its background.'}
                   </p>
                 </div>
-                {/* Tab switcher */}
-                <div className="flex p-1 bg-[#f3eee8] dark:bg-[#1c1715] mx-4 mt-2 mb-3 rounded-xl border border-[#e7dfd6] dark:border-[#493a32] shrink-0">
-                  <button 
-                    onClick={() => setActiveTab('properties')} 
-                    className={cn("flex-1 py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-md transition-all", 
-                    activeTab === 'properties' ? "bg-[#fffcf9] dark:bg-[#322823] shadow-sm text-[#aa4128]" : "opacity-40 hover:opacity-100")}
-                  >
-                    Properties
-                  </button>
-                  <button 
-                    onClick={() => setActiveTab('layers')} 
-                    className={cn("flex-1 py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-md transition-all", 
-                    activeTab === 'layers' ? "bg-[#fffcf9] dark:bg-[#322823] shadow-sm text-[#aa4128]" : "opacity-40 hover:opacity-100")}
-                  >
-                    Layers
-                  </button>
+                <div className="mx-4 mt-2 mb-3 grid grid-cols-3 gap-1 rounded-xl border border-[#e7dfd6] dark:border-[#493a32] bg-[#f3eee8] dark:bg-[#1c1715] p-1 shrink-0">
+                  {(['text', 'style', 'layers'] as const).map((tab) => (
+                    <button key={tab} onClick={() => setActiveTab(tab)}
+                      className={cn("rounded-lg py-2 text-[10px] font-semibold capitalize tracking-wide transition-all",
+                        activeTab === tab ? "bg-[#fffcf9] dark:bg-[#322823] text-[#aa4128] shadow-sm" : "text-[#635a54] dark:text-[#d0bdb0] hover:bg-black/[0.03] dark:hover:bg-white/[0.04]")}>
+                      {tab}
+                    </button>
+                  ))}
                 </div>
 
                 <div className="flex-1 overflow-y-auto p-4 overscroll-contain">
-                  {activeTab === 'properties' ? (
+                  {activeTab !== 'layers' ? (
                     !selectedId ? (
-                      <div className="space-y-8 px-1 py-2">
+                      {activeTab === 'style' ? <div className="space-y-8 px-1 py-2">
                         {/* Canvas info */}
                         <div className="space-y-4">
                           <h3 className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#86868b]">Artboard</h3>
@@ -851,9 +841,14 @@ export const Editor: React.FC = () => {
                         </div>
 
 
-                      </div>
+                      </div> : (
+                        <div className="rounded-xl border border-[#e7dfd6] dark:border-[#493a32] bg-[#f3eee8] dark:bg-[#1c1715] p-4">
+                          <p className="text-[12px] font-semibold">Select a text layer</p>
+                          <p className="mt-1 text-[11px] leading-relaxed text-[#635a54] dark:text-[#d0bdb0]">Choose a text element from the canvas or Layers to edit its content and typography.</p>
+                        </div>
+                      )}
                     ) : (
-                      <PropertiesPanel element={selectedElement!} onUpdate={(updates) => updateElement(selectedId, updates)} onClose={clearSelection} />
+                      <PropertiesPanel element={selectedElement!} activeSection={activeTab} onUpdate={(updates) => updateElement(selectedId, updates)} onClose={clearSelection} />
                     )
                   ) : (
                     <div className="space-y-1 px-1">
