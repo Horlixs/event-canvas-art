@@ -184,7 +184,7 @@ const Homepage = () => {
               </div>
             </div>
             <div className="absolute -bottom-7 -left-5 hidden items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-panel sm:flex">
-              <div className="grid h-10 w-10 place-items-center rounded-xl bg-brand-tint text-primary"><ChartNoAxesCombined size={18}/></div>
+              <div className="grid h-10 w-10 place-items-center rounded-xl bg-brand-tint text-primary"><BarChart3 size={18}/></div>
               <div><p className="text-xs font-semibold">A clearer view</p><p className="text-[10px] text-muted-foreground">Keep every detail in reach</p></div>
             </div>
           </div>
@@ -232,7 +232,7 @@ const Homepage = () => {
               {icon:Compass,title:"Event discovery",copy:"Give people a place to find events that interest them and explore what's happening."},
               {icon:Ticket,title:"Flexible ticketing",copy:"Support free registration and paid admission, with options that suit your event."},
               {icon:UsersRound,title:"Attendee management",copy:"Keep guest lists, registrations and attendee details organised."},
-              {icon:ChartNoAxesCombined,title:"Event oversight",copy:"Get a clearer view of registrations, attendance and how your event is progressing."},
+              {icon:BarChart3,title:"Event oversight",copy:"Get a clearer view of registrations, attendance and how your event is progressing."},
             ].map(({icon:Icon,title,copy})=><article key={title} className="min-h-[220px] rounded-2xl border border-line bg-surface p-6"><div className="mb-8 grid h-11 w-11 place-items-center rounded-xl bg-brand-tint text-primary"><Icon size={19}/></div><h3 className="font-display text-[22px] font-medium">{title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{copy}</p></article>)}
           </div>
         </div>
