@@ -35,7 +35,8 @@ The `/dp/:slug` published-design generator is a separate experience. It is not b
 
 ## Current canvas and frame-upload refinements
 - Move the entire WorkspaceDesign canvas section downward as a single unit, preserving its internal layout and editor interactions.
-- Remove the decorative/background rectangle behind the “Upload your frame…” empty-state prompt; keep the prompt and its upload affordance clear and legible.
+- When the canvas has no uploaded frame and no elements, do not render the empty artboard surface at all. The “Upload your frame…” prompt must sit directly on one continuous workspace background, with no separate rectangle, shadow, panel, or split surface behind it.
+- Use the same theme surface tokens for the canvas workspace and upload empty state so light and dark themes each read as one seamless area. Keep the optional grid subtle and independent of the empty-state surface.
 - Retain the existing frame-upload dialog and its upload workflow. Restyle the dialog controls, surfaces, borders, and text using shared theme tokens so it is coherent in both light and dark themes.
 
 ## Implementation approach
