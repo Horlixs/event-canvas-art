@@ -42,3 +42,30 @@ Dummmy is primarily an event management platform. Event creation, publishing, re
 - Every CTA is accurately labelled, consistently styled, and points to its intended existing destination.
 - Desktop/mobile and signed-in/signed-out navigation remain functional.
 - Existing product functionality and route contracts remain intact.
+
+## Event platform Stage 0 — read-only architecture and schema reconciliation
+
+### Objective
+Correct and complete the event-platform architecture baseline using the current repository and connected Dummy Supabase project. This is a documentation and audit task only; it prepares the ground for a separately scoped implementation phase.
+
+### In scope
+- Inspect the current application routes, existing design/template responsibilities, auth ownership model, Supabase migrations, generated database types, and relevant frontend data-access call sites.
+- Read-only inventory of live application tables, columns, constraints, indexes, grants, RLS policies, triggers, functions, views, Storage buckets, and Storage policies.
+- Compare live objects with every repository migration and the generated TypeScript database types.
+- Record verified event/organiser groundwork separately from event-management functionality that does not yet exist.
+- Identify unresolved object provenance, migration-history drift, access-control gaps, and migration prerequisites.
+- Update Section 18 of `DESIGN_SYSTEM.md` so its product direction and audit snapshot match verified current facts.
+- Record a safe reconciliation plan and explicit gates for the first event-feature migration.
+
+### Explicit exclusions
+- No SQL DDL/DML, migration application, schema mutation, grants, policy changes, Storage changes, or generated-type changes.
+- No event frontend implementation, route changes, navigation changes, payment integration, registration flow, or production deployment.
+- Do not assume the origin of live event objects where repository history does not establish it.
+- Do not replay historical migrations or create a migration baseline by guessing.
+
+### Completion criteria
+- Documentation no longer claims that live event/organiser tables or the event-covers bucket are absent.
+- The distinction between database groundwork and implemented user-facing event functionality is explicit.
+- Every material audit finding is grounded in the live project or a named repository file.
+- Unresolved provenance and security questions are clearly marked as blockers for implementation.
+- The work remains on `feat/design-mode-ui-refresh` and is not merged to production.
