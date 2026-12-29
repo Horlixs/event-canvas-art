@@ -119,6 +119,10 @@ export const Editor: React.FC = () => {
   const [isEditingName, setIsEditingName] = useState(false);
   const [activeTab, setActiveTab] = useState<SidebarTab>('style');
   const [showGrid, setShowGrid] = useState(false);
+  const [guides, setGuides] = useState<Array<{ id: string; orientation: 'horizontal' | 'vertical'; position: number }>>([]);
+  const [showGuides, setShowGuides] = useState(true);
+  const [snapToGuides, setSnapToGuides] = useState(true);
+  const [draggingGuide, setDraggingGuide] = useState<{ id: string; orientation: 'horizontal' | 'vertical' } | null>(null);
   const [isPreview, setIsPreview] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -243,6 +247,62 @@ export const Editor: React.FC = () => {
       observer.disconnect();
     };
   }, [fitToScreen]);
+
+  const addGuide = useCallback((orientation: 'horizontal' | 'vertical') => {
+    const position = orientation === 'vertical' ? canvasSize.width / 2 : canvasSize.height / 2;
+    setGuides((current) => [...current, { id: `guide-${Date.now()}-${current.length}`, orientation, position }]);
+    setShowGuides(true);
+  }, [canvasSize]);
+
+  const updateGuidePosition = useCallback((id: string, value: number) => {
+    setGuides((current) => current.map((guide) => guide.id === id
+      ? { ...guide, position: Math.max(0, Math.min(guide.orientation === 'vertical' ? canvasSize.width : canvasSize.height, Number.isFinite(value) ? value : 0)) }
+      : guide));
+  }, [canvasSize]);
+
+  useEffect(() => {
+    if (!draggingGuide) return;
+    const handleMove = (event: PointerEvent) => {
+      const viewport = viewportRef.current;
+      if (!viewport) return;
+      const bounds = viewport.getBoundingClientRect();
+      const raw = draggingGuide.orientation === 'vertical'
+        ? (event.clientX - bounds.left - camera.x) / camera.z
+        : (event.clientY - bounds.top - camera.y) / camera.z;
+      updateGuidePosition(draggingGuide.id, raw);
+    };
+    const handleUp = () => setDraggingGuide(null);
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerup', handleUp);
+    window.addEventListener('pointercancel', handleUp);
+    return () => {
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerup', handleUp);
+      window.removeEventListener('pointercancel', handleUp);
+    };
+  }, [draggingGuide, camera, updateGuidePosition]);
+
+  const snapElementToGuides = useCallback((element: CanvasElement, node: Konva.Node) => {
+    if (!snapToGuides || !showGuides || !guides.length) return;
+    const tolerance = 8 / camera.z;
+    const width = 'width' in element ? element.width : 'radius' in element ? element.radius * 2 : 0;
+    const height = 'height' in element ? element.height : 'radius' in element ? element.radius * 2 : (element.type === 'text' ? element.fontSize * 1.2 : 0);
+    let x = node.x();
+    let y = node.y();
+    let bestX = tolerance + 1;
+    let bestY = tolerance + 1;
+    guides.filter((guide) => guide.orientation === 'vertical').forEach((guide) => [-width / 2, 0, width / 2].forEach((offset) => {
+      const delta = guide.position - (x + offset);
+      if (Math.abs(delta) < Math.abs(bestX)) bestX = delta;
+    }));
+    guides.filter((guide) => guide.orientation === 'horizontal').forEach((guide) => [-height / 2, 0, height / 2].forEach((offset) => {
+      const delta = guide.position - (y + offset);
+      if (Math.abs(delta) < Math.abs(bestY)) bestY = delta;
+    }));
+    if (Math.abs(bestX) <= tolerance) x += bestX;
+    if (Math.abs(bestY) <= tolerance) y += bestY;
+    node.position({ x, y });
+  }, [snapToGuides, showGuides, guides, camera.z]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -464,12 +524,7 @@ export const Editor: React.FC = () => {
           className="studio-viewport flex-1 relative bg-[#f1ece6] dark:bg-[#171412] overflow-hidden"
           style={{ touchAction: 'none', overscrollBehavior: 'none' }}
         >
-          {showGrid && (
-            <div className="absolute inset-0 pointer-events-none opacity-[0.03] dark:opacity-[0.06]" 
-                 style={{ backgroundImage: `radial-gradient(#000 0.5px, transparent 0.5px)`, backgroundSize: '24px 24px' }} />
-          )}
-
-          {(backgroundImage || elements.length > 0) && (
+grid viewport removal          {(backgroundImage || elements.length > 0) && (
             <div
               id="void"
               style={{
@@ -491,7 +546,16 @@ export const Editor: React.FC = () => {
                   onUpdate={updateElement} canvasSize={canvasSize} backgroundColor={backgroundColor}
                   backgroundImage={backgroundImage} stageRef={stageRef} userImage={null} zoom={camera.z}
                   isPreview={isPreview}
+                  snapToGuides={snapToGuides && showGuides ? (element, node) => snapElementToGuides(element, node) : undefined}
                 />
+                {showGrid && <div className="absolute inset-0 pointer-events-none opacity-[0.12]" style={{ backgroundImage: 'linear-gradient(to right, var(--studio-muted) 1px, transparent 1px), linear-gradient(to bottom, var(--studio-muted) 1px, transparent 1px)', backgroundSize: '24px 24px' }} />}
+                {showGuides && guides.map((guide) => (
+                  <div key={guide.id} role="separator" aria-label={`${guide.orientation} guide at ${Math.round(guide.position)} pixels`}
+                    onPointerDown={(event) => { event.preventDefault(); event.stopPropagation(); setDraggingGuide({ id: guide.id, orientation: guide.orientation }); }}
+                    className={cn('absolute z-30 touch-none', guide.orientation === 'vertical' ? 'top-0 bottom-0 w-px cursor-col-resize' : 'left-0 right-0 h-px cursor-row-resize')}
+                    style={guide.orientation === 'vertical' ? { left: guide.position, background: 'var(--studio-accent)', boxShadow: '0 0 0 1px color-mix(in srgb, var(--studio-accent) 18%, transparent)' } : { top: guide.position, background: 'var(--studio-accent)', boxShadow: '0 0 0 1px color-mix(in srgb, var(--studio-accent) 18%, transparent)' }}
+                  />
+                ))}
               </div>
             </div>
           )}
@@ -587,6 +651,16 @@ export const Editor: React.FC = () => {
                 </div>
 
                 <div className="flex-1 overflow-y-auto px-5 pb-5 pt-3 overscroll-contain">
+                  {activeTab !== 'layers' && (
+                    <section className="mb-5 space-y-3 rounded-xl border border-[var(--studio-border)] p-3">
+                      <div className="flex items-center justify-between"><h3 className="text-[10px] font-bold uppercase tracking-[0.15em]">Canvas guides</h3><button type="button" onClick={() => setGuides([])} disabled={!guides.length} className="text-[10px] font-semibold text-[var(--studio-muted)] disabled:opacity-40">Clear all</button></div>
+                      <div className="flex gap-2"><button type="button" onClick={() => addGuide('vertical')} className="flex-1 rounded-lg border border-[var(--studio-border)] px-2 py-2 text-[10px] font-semibold hover:border-[var(--studio-accent)]">+ Vertical</button><button type="button" onClick={() => addGuide('horizontal')} className="flex-1 rounded-lg border border-[var(--studio-border)] px-2 py-2 text-[10px] font-semibold hover:border-[var(--studio-accent)]">+ Horizontal</button></div>
+                      <label className="flex items-center justify-between text-[11px]"><span>Show guides</span><input type="checkbox" checked={showGuides} onChange={(event) => setShowGuides(event.target.checked)} /></label>
+                      <label className="flex items-center justify-between text-[11px]"><span>Snap elements to guides</span><input type="checkbox" checked={snapToGuides} onChange={(event) => setSnapToGuides(event.target.checked)} disabled={!showGuides} /></label>
+                      <label className="flex items-center justify-between text-[11px]"><span>Show grid</span><input type="checkbox" checked={showGrid} onChange={(event) => setShowGrid(event.target.checked)} /></label>
+                      {guides.length > 0 ? <div className="space-y-2">{guides.map((guide, index) => <div key={guide.id} className="flex items-center gap-2"><span className="w-16 shrink-0 text-[10px] capitalize text-[var(--studio-muted)]">{guide.orientation} {index + 1}</span><input aria-label={`${guide.orientation} guide position`} type="number" min="0" max={guide.orientation === 'vertical' ? canvasSize.width : canvasSize.height} value={Math.round(guide.position)} onChange={(event) => updateGuidePosition(guide.id, Number(event.target.value))} className="min-w-0 flex-1 rounded-md border border-[var(--studio-border)] bg-[var(--studio-subtle)] px-2 py-1.5 text-[11px]" /><button type="button" onClick={() => setGuides((current) => current.filter((item) => item.id !== guide.id))} aria-label="Remove guide" className="px-1 text-[var(--studio-muted)] hover:text-red-500">×</button></div>)}</div> : <p className="text-[10px] text-[var(--studio-muted)]">Add guides to align elements on your canvas. Drag a guide line to reposition it.</p>}
+                    </section>
+                  )}
                   {activeTab !== 'layers' ? (
                     !selectedId ? (
                       activeTab === 'style' ? <div className="space-y-6 px-1 py-2">
