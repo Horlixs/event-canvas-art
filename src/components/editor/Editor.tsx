@@ -498,13 +498,13 @@ export const Editor: React.FC = () => {
 
           {/* EMPTY STATE — Upload prompt when canvas is blank */}
           {!backgroundImage && elements.length === 0 && (
-            <div className="absolute inset-0 z-40 flex items-center justify-center pointer-events-none translate-y-4 md:translate-y-7">
+            <div className="studio-empty-state absolute inset-0 z-40 flex items-center justify-center pointer-events-none translate-y-4 md:translate-y-7">
               <motion.button
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 onClick={() => bgImageInputRef.current?.click()}
-                className="pointer-events-auto group flex flex-col items-center gap-5 p-8 md:p-10 rounded-2xl bg-transparent border-0 shadow-none cursor-pointer active:scale-[0.98] max-w-[90vw] transition-transform duration-300"
+                className="studio-empty-state-action pointer-events-auto group flex flex-col items-center gap-5 p-8 md:p-10 rounded-2xl cursor-pointer active:scale-[0.98] max-w-[90vw] transition-transform duration-300"
               >
                 <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-[var(--studio-accent-soft)] flex items-center justify-center transition-colors">
                   <Upload size={28} className="text-[var(--studio-accent)]" />
