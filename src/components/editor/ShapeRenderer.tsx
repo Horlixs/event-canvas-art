@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Group, Rect, Circle, Line, Text, Image as KonvaImage } from 'react-konva';
 import Konva from 'konva';
 import useImage from 'use-image';
@@ -59,9 +59,38 @@ export const ShapeRenderer: React.FC<any> = ({
   const sw = element.strokeWidth || 0;
   const strokeColor = element.stroke || '';
 
+  const dragOrigin = useRef<{ x: number; y: number } | null>(null);
+  const shiftAxis = useRef<'x' | 'y' | null>(null);
+
+  const handleDragStart = (e: Konva.KonvaEventObject<DragEvent>) => {
+    dragOrigin.current = { x: e.target.x(), y: e.target.y() };
+    shiftAxis.current = null;
+  };
+
+  const handleDragMove = (e: Konva.KonvaEventObject<DragEvent>) => {
+    if (isGeneratorMode || !dragOrigin.current) return;
+    const nativeEvent = e.evt as MouseEvent;
+    const node = e.target;
+    if (!nativeEvent.shiftKey) {
+      shiftAxis.current = null;
+      return;
+    }
+
+    const dx = node.x() - dragOrigin.current.x;
+    const dy = node.y() - dragOrigin.current.y;
+    // Lock to the dominant axis once the drag has a clear direction.
+    if (!shiftAxis.current && Math.max(Math.abs(dx), Math.abs(dy)) >= 3) {
+      shiftAxis.current = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    }
+    if (shiftAxis.current === 'x') node.y(dragOrigin.current.y);
+    if (shiftAxis.current === 'y') node.x(dragOrigin.current.x);
+  };
+
   const handleDragEnd = (e: Konva.KonvaEventObject<DragEvent>) => {
     if (isGeneratorMode) return;
     onChange({ x: e.target.x(), y: e.target.y() });
+    dragOrigin.current = null;
+    shiftAxis.current = null;
   };
 
   const handleTransformEnd = (e: Konva.KonvaEventObject<Event>) => {
@@ -349,6 +378,8 @@ export const ShapeRenderer: React.FC<any> = ({
       onClick={(event) => onSelect(event.evt.shiftKey)}
       onTap={(event) => onSelect(event.evt.shiftKey)}
       opacity={element.opacity ?? 1}
+      onDragStart={handleDragStart}
+      onDragMove={handleDragMove}
       onDragEnd={handleDragEnd}
       onTransformEnd={handleTransformEnd}
     >
