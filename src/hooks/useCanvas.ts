@@ -39,7 +39,10 @@ export const useCanvas = () => {
   const initial = saved.current;
 
   const [elements, setElements] = useState<CanvasElement[]>(initial?.elements ?? []);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedIdState] = useState<string | null>(null);
+  const [selectedIds, setSelectedIdsState] = useState<string[]>([]);
+  const setSelectedId = useCallback((id: string | null) => { setSelectedIdState(id); setSelectedIdsState(id ? [id] : []); }, []);
+  const setSelectedIds = useCallback((ids: string[]) => { setSelectedIdsState(ids); setSelectedIdState(ids[ids.length - 1] ?? null); }, []);
   const [canvasSize, setCanvasSize] = useState(initial?.canvasSize ?? { width: 1080, height: 1080 });
   const [backgroundColor, setBackgroundColor] = useState(initial?.backgroundColor ?? '#ffffff');
   const [backgroundImage, setBackgroundImage] = useState<string | null>(initial?.backgroundImage ?? null);
@@ -263,7 +266,9 @@ export const useCanvas = () => {
   return {
     elements,
     selectedId,
+    selectedIds,
     setSelectedId,
+    setSelectedIds,
     canvasSize,
     setCanvasSize,
     backgroundColor,
