@@ -611,6 +611,16 @@ No ticket-type, inventory, registration, attendee, order, payment, refund, issue
 
 This was a read-only catalogue and policy/grant inspection, not a complete security certification. Before Stage 0 can be closed, inspect all relevant function definitions and execute privileges, schema-level grants and Data API exposure, complete constraint/index definitions, auth-trigger provenance, Storage bucket/object behaviour, and the exact application call sites for any affected RPCs. Establish whether live event objects originated from a Supabase dashboard/manual SQL, another branch, or another deployment source using available project/repository history. If provenance cannot be recovered, record that uncertainty and prepare a baseline from the verified live state without pretending it is historical migration truth.
 
+### Reconciliation plan and implementation gate
+
+1. **Freeze the live schema while auditing.** Do not apply DDL, replay migrations, alter grants/policies, or change Storage configuration during this documentation phase.
+2. **Capture an authoritative schema-only snapshot.** Export the relevant live application schema and metadata, including table definitions, constraints, indexes, functions, triggers, grants, RLS policies, Storage bucket configuration, and Storage object policies. Keep secrets and user data out of the snapshot.
+3. **Classify every object.** Compare the snapshot with the four repository migrations and generated types. Label each object as repository-managed, live-only with known provenance, live-only with unknown provenance, or Supabase/platform-managed. Do not classify an object as repository-managed merely because its name resembles an existing migration.
+4. **Resolve or document provenance.** Check available branch history, deployment records, Supabase project history, and prior change records for the event/organiser schema and Storage setup. If the source cannot be established, preserve that uncertainty and treat the verified live schema as the observed baseline—not as proof of its original migration.
+5. **Prepare, review, and test a baseline strategy before applying anything.** Produce a schema reconciliation artifact and proposed migration-history recovery plan. Test the proposed baseline against a disposable Supabase branch/project or equivalent isolated database. Verify that it produces no unintended object drops/recreations and that the resulting schema matches the live snapshot. Only then propose the exact production migration-history operation for explicit approval.
+
+Stage 0 is **not closed** until the full schema snapshot, object provenance classification, migration-history recovery strategy, function/grant review, and security access matrix have been reviewed. The work recorded here is the verified initial audit and documentation correction; it does not authorise a production schema or migration-history change.
+
 ### Access-control findings requiring remediation design
 
 - Keep profile email data restricted to the owner and explicitly authorised platform administration. The admin dashboard's profile listing must be accounted for in any access redesign.
