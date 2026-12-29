@@ -57,3 +57,12 @@ The `/dp/:slug` published-design generator is a separate experience. It is not b
 - Existing editing, save/restore, publish, update, and URL flows remain functional.
 - No duplicate or competing controls are introduced.
 - TypeScript/build checks pass and the changed-file diff remains within this scope.
+
+## Grid and sticky-guide editing tools
+- Repair the existing Grid control so its grid is rendered in artboard coordinates, clipped to the artboard, and visible over the canvas content without intercepting pointer or touch input. It must not be drawn as a viewport-wide background hidden behind the opaque artboard.
+- Add persistent, canvas-relative horizontal and vertical guides. Guides are visual editing aids only and must not become design elements, appear in exported/published artwork, or alter the template data contract.
+- Provide guide controls in the contextual Properties/Artboard panel: add horizontal/vertical guides, edit exact positions, toggle guide visibility and snapping, and remove individual guides or clear all guides. Keep controls consistent with the existing theme and design system.
+- Guides must remain fixed at their canvas coordinates as the responsive artboard scales. They must render above canvas content and selection affordances without blocking selection, dragging, resizing, or other canvas interactions.
+- While moving or resizing selected elements, snap their relevant edges and center points to enabled guides within a small screen-consistent tolerance. Apply snapping to every selected element where the current editor supports multi-selection; do not silently imply multi-selection exists if the current selection model is single-select. Preserve normal free movement when snapping is disabled.
+- Keep guide state local to the editor session unless a deliberate existing persistence contract supports it; do not add database/schema changes. Guide state must not enter exported template data.
+- Preserve existing element selection, transform, undo/redo, save/restore, preview, and publish behaviour. Verify grid and guide interactions at different responsive canvas scales and in both themes.
