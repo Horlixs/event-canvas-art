@@ -21,6 +21,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { ColorPicker } from './ColorPicker';
 import { CanvasElement, TemplateData } from '@/types/editor';
+import './editor-workspace.css';
 
 type SidebarTab = 'text' | 'style' | 'layers';
 
@@ -468,10 +469,10 @@ export const Editor: React.FC = () => {
   const showSidebar = isPreview ? false : (isMobile ? sidebarOpen : true);
 
   return (
-    <div className="h-[100dvh] flex flex-col bg-[#f6f2ed] dark:bg-[#171412] text-[#28211e] dark:text-[#faf0e5] selection:bg-[#aa4128]/30 font-sans tracking-tight overflow-hidden transition-colors duration-300">
+    <div className="studio-workspace h-[100dvh] flex flex-col bg-[#f6f2ed] dark:bg-[#171412] text-[#28211e] dark:text-[#faf0e5] selection:bg-[#aa4128]/30 font-sans tracking-tight overflow-hidden transition-colors duration-300">
       
       {/* TOP NAVIGATION BAR */}
-      <header className="h-14 px-3 md:px-5 bg-[#fffcf9] dark:bg-[#211b18] border-b border-[#e7dfd6] dark:border-[#40332d] flex items-center justify-between z-[100] safe-top shrink-0">
+      <header className="studio-topbar h-14 px-3 md:px-5 bg-[#fffcf9] dark:bg-[#211b18] border-b border-[#e7dfd6] dark:border-[#40332d] flex items-center justify-between z-[100] safe-top shrink-0">
         <div className="flex items-center gap-2 md:gap-4 min-w-0">
           <Link to="/" className="shrink-0 p-1.5 -ml-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors active:scale-95">
             <ChevronLeft size={18} className="text-[#86868b]" />
@@ -566,10 +567,10 @@ export const Editor: React.FC = () => {
         </div>
       </header>
 
-      <div className="m-3 md:m-4 flex-1 flex overflow-hidden relative rounded-2xl border border-[#e7dfd6] dark:border-[#40332d] bg-[#fffcf9] dark:bg-[#211b18] shadow-sm">
-        <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-[#f1ece6] dark:bg-[#171412]">
+      <div className="studio-frame flex-1 flex overflow-hidden relative rounded-2xl border border-[#e7dfd6] dark:border-[#40332d] bg-[#fffcf9] dark:bg-[#211b18] shadow-sm">
+        <div className="studio-canvas-column flex min-w-0 flex-1 flex-col overflow-hidden bg-[#f1ece6] dark:bg-[#171412]">
           {!isPreview && (
-            <div className="relative z-20 flex min-h-14 shrink-0 items-center justify-between gap-3 border-b border-[#e7dfd6] dark:border-[#40332d] bg-[#fffcf9] dark:bg-[#211b18] px-3 md:px-5">
+            <div className="studio-toolbar-row relative z-20 flex min-h-14 shrink-0 items-center justify-between gap-3 border-b border-[#e7dfd6] dark:border-[#40332d] bg-[#fffcf9] dark:bg-[#211b18] px-3 md:px-5">
               <div className="hidden min-w-[112px] flex-col sm:flex">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#aa4128] dark:text-[#ffad91]">Workspace</span>
                 <span className="mt-0.5 text-[12px] font-semibold">Design canvas</span>
@@ -594,7 +595,7 @@ export const Editor: React.FC = () => {
         {/* BOUNDED CANVAS WORKSPACE */}
         <div 
           ref={viewportRef}
-          className="flex-1 relative bg-[#f1ece6] dark:bg-[#171412] overflow-hidden"
+          className="studio-viewport flex-1 relative bg-[#f1ece6] dark:bg-[#171412] overflow-hidden"
           style={{ cursor: isSpacePressed ? 'grabbing' : 'default', touchAction: 'none' }}
           onWheel={handleWheel}
           onMouseDown={(e) => {
@@ -698,7 +699,7 @@ export const Editor: React.FC = () => {
                 exit={isMobile ? { x: 300 } : undefined}
                 transition={{ type: 'spring', damping: 30, stiffness: 300 }}
                 className={cn(
-                  "bg-[#fffcf9] dark:bg-[#211b18] border-l border-[#e7dfd6] dark:border-[#40332d] flex flex-col z-[60]",
+                  "studio-inspector bg-[#fffcf9] dark:bg-[#211b18] border-l border-[#e7dfd6] dark:border-[#40332d] flex flex-col z-[60]",
                   isMobile 
                     ? "absolute right-0 top-0 bottom-0 w-[85vw] max-w-[360px] shadow-2xl" 
                     : "h-full w-[320px] shrink-0 overflow-hidden"
