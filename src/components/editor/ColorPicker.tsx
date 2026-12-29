@@ -340,7 +340,7 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({ value, onChange, class
       <PopoverTrigger asChild>
         <button
           className={cn(
-            "flex items-center gap-2 bg-black/[0.03] dark:bg-white/[0.04] px-2 py-1 rounded-lg border border-black/[0.04] dark:border-white/[0.04] hover:bg-black/[0.05] dark:hover:bg-white/[0.06] transition-colors cursor-pointer",
+            "studio-color-trigger flex items-center gap-2 bg-black/[0.03] dark:bg-white/[0.04] px-2 py-1 rounded-lg border border-black/[0.04] dark:border-white/[0.04] hover:bg-black/[0.05] dark:hover:bg-white/[0.06] transition-colors cursor-pointer",
             className,
           )}
         >
@@ -355,7 +355,7 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({ value, onChange, class
         align="start"
         side="left"
         sideOffset={8}
-        className="w-auto p-0 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#251e1b] shadow-2xl z-[100]"
+        className="studio-color-popover w-auto p-0 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#251e1b] shadow-2xl z-[100]"
         onOpenAutoFocus={(e) => e.preventDefault()}
       >
         <div className="p-3 space-y-3" style={{ width: 280 }}>
