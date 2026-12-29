@@ -60,8 +60,22 @@
 }
 
 .studio-workspace .studio-viewport {
+  min-width: 0;
   min-height: 0;
+  overflow: hidden !important;
+  overscroll-behavior: none;
   background: var(--studio-bg) !important;
+  scrollbar-width: none;
+}
+
+.studio-workspace .studio-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.studio-workspace #void {
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .studio-workspace .studio-inspector {
