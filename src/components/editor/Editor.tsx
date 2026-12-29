@@ -10,8 +10,8 @@ import { EditorToolbarRow } from './EditorToolbarRow';
 import { AuthModal } from '@/components/AuthModal';
 import { toast } from 'sonner';
 import { 
-  ImagePlus, Layers, ZoomIn, ZoomOut, 
-  Grid, Eye, Check, Maximize, 
+  ImagePlus, Layers, 
+  Grid, Eye, Check, 
   Trash2, ChevronUp, ChevronDown,
   Upload, Sparkles, Loader2, Pencil, Link2, GripVertical, CopyPlus
 } from 'lucide-react';
