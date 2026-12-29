@@ -140,10 +140,10 @@ const TemplateDetail: React.FC = () => {
 
   if (loading || authLoading) {
     return (
-      <div className="h-[100dvh] flex items-center justify-center bg-[#fafafa] dark:bg-[#000]">
+      <div className="h-[100dvh] flex items-center justify-center bg-paper dark:bg-background">
         <div className="text-center space-y-3">
-          <Loader2 className="w-6 h-6 animate-spin text-[#86868b] mx-auto" />
-          <p className="text-[13px] text-[#86868b]">Loading template...</p>
+          <Loader2 className="w-6 h-6 animate-spin text-muted-foreground mx-auto" />
+          <p className="text-[13px] text-muted-foreground">Loading template...</p>
         </div>
       </div>
     );
@@ -151,14 +151,14 @@ const TemplateDetail: React.FC = () => {
 
   if (!template || (isTrashed && !canManage)) {
     return (
-      <div className="h-[100dvh] flex flex-col items-center justify-center bg-[#fafafa] dark:bg-[#000] text-center px-6">
+      <div className="h-[100dvh] flex flex-col items-center justify-center bg-paper dark:bg-background text-center px-6">
         <div className="w-16 h-16 rounded-2xl bg-red-500/10 flex items-center justify-center mb-4">
           <ImageIcon size={28} className="text-red-500" />
         </div>
-        <h1 className="text-[20px] font-bold mb-2 text-[#1d1d1f] dark:text-[#f5f5f7]">Template Not Found</h1>
-        <p className="text-[14px] text-[#86868b] mb-6">This template may have been deleted or moved to trash.</p>
+        <h1 className="text-[20px] font-bold mb-2 text-ink dark:text-ink">Template Not Found</h1>
+        <p className="text-[14px] text-muted-foreground mb-6">This template may have been deleted or moved to trash.</p>
         <Link to="/dashboard">
-          <Button className="bg-[#0842C7] hover:bg-[#0953D7] text-white rounded-full h-10 px-5 text-[13px] font-semibold">
+          <Button className="bg-[#aa4128] hover:bg-[#923720] text-white rounded-full h-10 px-5 text-[13px] font-semibold">
             Back to Dashboard
           </Button>
         </Link>
@@ -182,13 +182,13 @@ const TemplateDetail: React.FC = () => {
   });
 
   return (
-    <div className="min-h-[100dvh] bg-[#fafafa] dark:bg-[#000] text-[#1d1d1f] dark:text-[#f5f5f7] font-sans tracking-tight transition-colors duration-300">
+    <div className="min-h-[100dvh] bg-paper dark:bg-background text-ink dark:text-ink font-sans tracking-tight transition-colors duration-300">
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-white/80 dark:bg-[#111]/80 backdrop-blur-2xl border-b border-black/[0.05] dark:border-white/[0.05] safe-top">
+      <header className="sticky top-0 z-50 bg-white/80 dark:bg-card/80 backdrop-blur-2xl border-b border-line dark:border-line safe-top">
         <div className="max-w-5xl mx-auto px-4 md:px-6 h-14 flex items-center justify-between">
           <div className="flex items-center gap-3 min-w-0">
             <Link to="/dashboard" className="p-1.5 -ml-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors active:scale-95 shrink-0">
-              <ChevronLeft size={18} className="text-[#86868b]" />
+              <ChevronLeft size={18} className="text-muted-foreground" />
             </Link>
             <h1 className="text-[15px] font-semibold truncate">{template.name}</h1>
           </div>
@@ -213,7 +213,7 @@ const TemplateDetail: React.FC = () => {
               to={`/dp/${template.custom_slug || template.slug}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="h-8 px-3 rounded-full bg-[#0842C7] hover:bg-[#0953D7] text-white text-[12px] font-semibold flex items-center gap-1.5 transition-all active:scale-95 shadow-lg shadow-blue-500/20"
+              className="h-8 px-3 rounded-full bg-[#aa4128] hover:bg-[#923720] text-white text-[12px] font-semibold flex items-center gap-1.5 transition-all active:scale-95 shadow-lg shadow-blue-500/20"
             >
               <ExternalLink size={13} />
               <span className="hidden sm:inline">Open Generator</span>
@@ -253,7 +253,7 @@ const TemplateDetail: React.FC = () => {
         >
           {/* Thumbnail */}
           <div
-            className="w-full md:w-[280px] rounded-2xl overflow-hidden border border-black/[0.05] dark:border-white/[0.05] shrink-0 relative shadow-xl"
+            className="w-full md:w-[280px] rounded-2xl overflow-hidden border border-line dark:border-line shrink-0 relative shadow-xl"
             style={{ 
               backgroundColor: template.background_color,
               aspectRatio: `${template.canvas_width} / ${template.canvas_height}`,
@@ -272,7 +272,7 @@ const TemplateDetail: React.FC = () => {
           <div className="flex-1 min-w-0">
             <h1 className="text-[26px] md:text-[32px] font-bold tracking-tight mb-2">{template.name}</h1>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-[#86868b] mb-5">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-muted-foreground mb-5">
               <span className="flex items-center gap-1.5">
                 <Calendar size={13} />
                 Created {createdDate}
@@ -289,20 +289,20 @@ const TemplateDetail: React.FC = () => {
 
             {/* Generator link box */}
             <div className="space-y-2 mb-5">
-              <label className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#86868b] flex items-center gap-1.5">
+              <label className="text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground flex items-center gap-1.5">
                 <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 Generator Link
               </label>
-              <div className="flex bg-[#f5f5f7] dark:bg-white/[0.04] rounded-xl items-center border border-black/[0.04] dark:border-white/[0.06] overflow-hidden transition-all focus-within:border-[#0842C7]/30 focus-within:ring-2 focus-within:ring-[#0842C7]/10">
+              <div className="flex bg-[#f5f5f7] dark:bg-white/[0.04] rounded-xl items-center border border-black/[0.04] dark:border-line overflow-hidden transition-all focus-within:border-[#aa4128]/30 focus-within:ring-2 focus-within:ring-[#aa4128]/10">
                 <input
                   value={generatorUrl}
                   readOnly
-                  className="bg-transparent flex-1 pl-4 pr-2 py-2.5 text-[13px] font-medium outline-none truncate text-[#1d1d1f] dark:text-[#f5f5f7]"
+                  className="bg-transparent flex-1 pl-4 pr-2 py-2.5 text-[13px] font-medium outline-none truncate text-ink dark:text-ink"
                   onFocus={(e) => e.target.select()}
                 />
                 <Button
                   onClick={handleCopyLink}
-                  className="bg-[#0842C7] hover:bg-[#0953D7] rounded-lg h-8 px-3.5 text-[11px] font-bold text-white shrink-0 mr-1.5 shadow-sm active:scale-95 transition-all"
+                  className="bg-[#aa4128] hover:bg-[#923720] rounded-lg h-8 px-3.5 text-[11px] font-bold text-white shrink-0 mr-1.5 shadow-sm active:scale-95 transition-all"
                 >
                   <Copy size={12} className="mr-1" />
                   Copy
@@ -314,7 +314,7 @@ const TemplateDetail: React.FC = () => {
             {template.registration_link && (
               <div className="flex items-center gap-2 text-[12px]">
                 <Link2 size={13} className="text-blue-500 shrink-0" />
-                <span className="text-[#86868b]">Registration:</span>
+                <span className="text-muted-foreground">Registration:</span>
                 <a
                   href={template.registration_link}
                   target="_blank"
@@ -335,14 +335,14 @@ const TemplateDetail: React.FC = () => {
           transition={{ delay: 0.1, duration: 0.5 }}
           className="mb-8 md:mb-10"
         >
-          <h2 className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#86868b] mb-4 flex items-center gap-2">
+          <h2 className="text-[13px] font-bold uppercase tracking-[0.12em] text-muted-foreground mb-4 flex items-center gap-2">
             <BarChart3 size={14} />
             Real-time Analytics
           </h2>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
             {/* Views */}
-            <div className="bg-white dark:bg-[#1c1c1e] border border-black/[0.05] dark:border-white/[0.05] rounded-2xl p-4 md:p-5 space-y-2 group hover:border-emerald-500/20 transition-colors">
+            <div className="bg-white dark:bg-card border border-line dark:border-line rounded-2xl p-4 md:p-5 space-y-2 group hover:border-emerald-500/20 transition-colors">
               <div className="flex items-center justify-between">
                 <div className="w-9 h-9 rounded-xl bg-emerald-500/10 flex items-center justify-center">
                   <Eye size={17} className="text-emerald-500" />
@@ -351,12 +351,12 @@ const TemplateDetail: React.FC = () => {
               </div>
               <div>
                 <p className="text-[28px] md:text-[32px] font-bold tracking-tight tabular-nums">{stats.views.toLocaleString()}</p>
-                <p className="text-[11px] font-semibold text-[#86868b] uppercase tracking-wide">Page Views</p>
+                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">Page Views</p>
               </div>
             </div>
 
             {/* Downloads */}
-            <div className="bg-white dark:bg-[#1c1c1e] border border-black/[0.05] dark:border-white/[0.05] rounded-2xl p-4 md:p-5 space-y-2 group hover:border-purple-500/20 transition-colors">
+            <div className="bg-white dark:bg-card border border-line dark:border-line rounded-2xl p-4 md:p-5 space-y-2 group hover:border-purple-500/20 transition-colors">
               <div className="flex items-center justify-between">
                 <div className="w-9 h-9 rounded-xl bg-purple-500/10 flex items-center justify-center">
                   <Download size={17} className="text-purple-500" />
@@ -365,12 +365,12 @@ const TemplateDetail: React.FC = () => {
               </div>
               <div>
                 <p className="text-[28px] md:text-[32px] font-bold tracking-tight tabular-nums">{stats.downloads.toLocaleString()}</p>
-                <p className="text-[11px] font-semibold text-[#86868b] uppercase tracking-wide">Downloads</p>
+                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">Downloads</p>
               </div>
             </div>
 
             {/* Shares */}
-            <div className="bg-white dark:bg-[#1c1c1e] border border-black/[0.05] dark:border-white/[0.05] rounded-2xl p-4 md:p-5 space-y-2 group hover:border-blue-500/20 transition-colors">
+            <div className="bg-white dark:bg-card border border-line dark:border-line rounded-2xl p-4 md:p-5 space-y-2 group hover:border-blue-500/20 transition-colors">
               <div className="flex items-center justify-between">
                 <div className="w-9 h-9 rounded-xl bg-blue-500/10 flex items-center justify-center">
                   <Share2 size={17} className="text-blue-500" />
@@ -379,12 +379,12 @@ const TemplateDetail: React.FC = () => {
               </div>
               <div>
                 <p className="text-[28px] md:text-[32px] font-bold tracking-tight tabular-nums">{stats.shares.toLocaleString()}</p>
-                <p className="text-[11px] font-semibold text-[#86868b] uppercase tracking-wide">Shares</p>
+                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">Shares</p>
               </div>
             </div>
 
             {/* Conversion */}
-            <div className="bg-white dark:bg-[#1c1c1e] border border-black/[0.05] dark:border-white/[0.05] rounded-2xl p-4 md:p-5 space-y-2 group hover:border-amber-500/20 transition-colors">
+            <div className="bg-white dark:bg-card border border-line dark:border-line rounded-2xl p-4 md:p-5 space-y-2 group hover:border-amber-500/20 transition-colors">
               <div className="flex items-center justify-between">
                 <div className="w-9 h-9 rounded-xl bg-amber-500/10 flex items-center justify-center">
                   <MousePointerClick size={17} className="text-amber-500" />
@@ -393,7 +393,7 @@ const TemplateDetail: React.FC = () => {
               </div>
               <div>
                 <p className="text-[28px] md:text-[32px] font-bold tracking-tight tabular-nums">{conversionRate}%</p>
-                <p className="text-[11px] font-semibold text-[#86868b] uppercase tracking-wide">Conversion</p>
+                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">Conversion</p>
               </div>
             </div>
           </div>
@@ -407,8 +407,8 @@ const TemplateDetail: React.FC = () => {
           className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8 md:mb-10"
         >
           {/* Traffic breakdown */}
-          <div className="bg-white dark:bg-[#1c1c1e] border border-black/[0.05] dark:border-white/[0.05] rounded-2xl p-5 md:p-6">
-            <h3 className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#86868b] mb-4 flex items-center gap-2">
+          <div className="bg-white dark:bg-card border border-line dark:border-line rounded-2xl p-5 md:p-6">
+            <h3 className="text-[12px] font-bold uppercase tracking-[0.12em] text-muted-foreground mb-4 flex items-center gap-2">
               <Globe2 size={14} />
               Traffic Breakdown
             </h3>
@@ -462,8 +462,8 @@ const TemplateDetail: React.FC = () => {
           </div>
 
           {/* Quick Actions */}
-          <div className="bg-white dark:bg-[#1c1c1e] border border-black/[0.05] dark:border-white/[0.05] rounded-2xl p-5 md:p-6">
-            <h3 className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#86868b] mb-4 flex items-center gap-2">
+          <div className="bg-white dark:bg-card border border-line dark:border-line rounded-2xl p-5 md:p-6">
+            <h3 className="text-[12px] font-bold uppercase tracking-[0.12em] text-muted-foreground mb-4 flex items-center gap-2">
               <Layers size={14} />
               Quick Actions
             </h3>
@@ -471,16 +471,16 @@ const TemplateDetail: React.FC = () => {
               {isOwner && (
                 <Link
                   to={`/edit/${template.slug}`}
-                  className="w-full flex items-center gap-3 p-3 rounded-xl border border-black/[0.04] dark:border-white/[0.06] hover:border-amber-500/20 hover:bg-amber-500/[0.02] transition-all active:scale-[0.98] group"
+                  className="w-full flex items-center gap-3 p-3 rounded-xl border border-black/[0.04] dark:border-line hover:border-amber-500/20 hover:bg-amber-500/[0.02] transition-all active:scale-[0.98] group"
                 >
                   <div className="w-9 h-9 rounded-lg bg-amber-500/10 flex items-center justify-center shrink-0">
                     <Pencil size={16} className="text-amber-500" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-[13px] font-semibold">Edit Template</p>
-                    <p className="text-[11px] text-[#86868b] truncate">Modify design, elements & settings</p>
+                    <p className="text-[11px] text-muted-foreground truncate">Modify design, elements & settings</p>
                   </div>
-                  <ArrowUpRight size={14} className="text-[#86868b] group-hover:text-amber-500 transition-colors shrink-0" />
+                  <ArrowUpRight size={14} className="text-muted-foreground group-hover:text-amber-500 transition-colors shrink-0" />
                 </Link>
               )}
 
@@ -488,44 +488,44 @@ const TemplateDetail: React.FC = () => {
                 to={`/dp/${template.custom_slug || template.slug}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center gap-3 p-3 rounded-xl border border-black/[0.04] dark:border-white/[0.06] hover:border-blue-500/20 hover:bg-blue-500/[0.02] transition-all active:scale-[0.98] group"
+                className="w-full flex items-center gap-3 p-3 rounded-xl border border-black/[0.04] dark:border-line hover:border-blue-500/20 hover:bg-blue-500/[0.02] transition-all active:scale-[0.98] group"
               >
                 <div className="w-9 h-9 rounded-lg bg-blue-500/10 flex items-center justify-center shrink-0">
                   <ExternalLink size={16} className="text-blue-500" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-[13px] font-semibold">Open Generator Page</p>
-                  <p className="text-[11px] text-[#86868b] truncate">Where users customize & download</p>
+                  <p className="text-[11px] text-muted-foreground truncate">Where users customize & download</p>
                 </div>
-                <ArrowUpRight size={14} className="text-[#86868b] group-hover:text-blue-500 transition-colors shrink-0" />
+                <ArrowUpRight size={14} className="text-muted-foreground group-hover:text-blue-500 transition-colors shrink-0" />
               </Link>
 
               <button
                 onClick={handleCopyLink}
-                className="w-full flex items-center gap-3 p-3 rounded-xl border border-black/[0.04] dark:border-white/[0.06] hover:border-emerald-500/20 hover:bg-emerald-500/[0.02] transition-all active:scale-[0.98] group text-left"
+                className="w-full flex items-center gap-3 p-3 rounded-xl border border-black/[0.04] dark:border-line hover:border-emerald-500/20 hover:bg-emerald-500/[0.02] transition-all active:scale-[0.98] group text-left"
               >
                 <div className="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center shrink-0">
                   <Copy size={16} className="text-emerald-500" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-[13px] font-semibold">Copy Shareable Link</p>
-                  <p className="text-[11px] text-[#86868b] truncate">{generatorUrl}</p>
+                  <p className="text-[11px] text-muted-foreground truncate">{generatorUrl}</p>
                 </div>
-                <ArrowUpRight size={14} className="text-[#86868b] group-hover:text-emerald-500 transition-colors shrink-0" />
+                <ArrowUpRight size={14} className="text-muted-foreground group-hover:text-emerald-500 transition-colors shrink-0" />
               </button>
 
               <button
                 onClick={handleShare}
-                className="w-full flex items-center gap-3 p-3 rounded-xl border border-black/[0.04] dark:border-white/[0.06] hover:border-purple-500/20 hover:bg-purple-500/[0.02] transition-all active:scale-[0.98] group text-left"
+                className="w-full flex items-center gap-3 p-3 rounded-xl border border-black/[0.04] dark:border-line hover:border-purple-500/20 hover:bg-purple-500/[0.02] transition-all active:scale-[0.98] group text-left"
               >
                 <div className="w-9 h-9 rounded-lg bg-purple-500/10 flex items-center justify-center shrink-0">
                   <Share2 size={16} className="text-purple-500" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-[13px] font-semibold">Share Template</p>
-                  <p className="text-[11px] text-[#86868b]">Share via social media or messaging</p>
+                  <p className="text-[11px] text-muted-foreground">Share via social media or messaging</p>
                 </div>
-                <ArrowUpRight size={14} className="text-[#86868b] group-hover:text-purple-500 transition-colors shrink-0" />
+                <ArrowUpRight size={14} className="text-muted-foreground group-hover:text-purple-500 transition-colors shrink-0" />
               </button>
 
               {canManage && (
@@ -542,7 +542,7 @@ const TemplateDetail: React.FC = () => {
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-[13px] font-semibold text-blue-600 dark:text-blue-400">Restore Template</p>
-                          <p className="text-[11px] text-[#86868b]">Make active across the platform</p>
+                          <p className="text-[11px] text-muted-foreground">Make active across the platform</p>
                         </div>
                       </button>
 
@@ -556,7 +556,7 @@ const TemplateDetail: React.FC = () => {
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-[13px] font-semibold text-red-500">Delete Permanently</p>
-                          <p className="text-[11px] text-[#86868b]">Immediately delete forever</p>
+                          <p className="text-[11px] text-muted-foreground">Immediately delete forever</p>
                         </div>
                       </button>
                     </div>
@@ -564,14 +564,14 @@ const TemplateDetail: React.FC = () => {
                     <button
                       onClick={handleDelete}
                       disabled={deleting}
-                      className="w-full flex items-center gap-3 p-3 rounded-xl border border-black/[0.04] dark:border-white/[0.06] hover:border-red-500/20 hover:bg-red-500/[0.02] transition-all active:scale-[0.98] group text-left"
+                      className="w-full flex items-center gap-3 p-3 rounded-xl border border-black/[0.04] dark:border-line hover:border-red-500/20 hover:bg-red-500/[0.02] transition-all active:scale-[0.98] group text-left"
                     >
                       <div className="w-9 h-9 rounded-lg bg-red-500/10 flex items-center justify-center shrink-0">
                         {deleting ? <Loader2 size={16} className="text-red-500 animate-spin" /> : <Trash2 size={16} className="text-red-500" />}
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-[13px] font-semibold text-red-500">Move to Trash</p>
-                        <p className="text-[11px] text-[#86868b]">Kept for 30 days before permanent deletion</p>
+                        <p className="text-[11px] text-muted-foreground">Kept for 30 days before permanent deletion</p>
                       </div>
                     </button>
                   )}
@@ -586,29 +586,29 @@ const TemplateDetail: React.FC = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.5 }}
-          className="bg-white dark:bg-[#1c1c1e] border border-black/[0.05] dark:border-white/[0.05] rounded-2xl p-5 md:p-6"
+          className="bg-white dark:bg-card border border-line dark:border-line rounded-2xl p-5 md:p-6"
         >
-          <h3 className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#86868b] mb-4 flex items-center gap-2">
+          <h3 className="text-[12px] font-bold uppercase tracking-[0.12em] text-muted-foreground mb-4 flex items-center gap-2">
             <BarChart3 size={14} />
             Template Details
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="space-y-1">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-[#86868b]">Canvas Size</p>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Canvas Size</p>
               <p className="text-[14px] font-semibold">{template.canvas_width}×{template.canvas_height}</p>
             </div>
             <div className="space-y-1">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-[#86868b]">Slug</p>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Slug</p>
               <p className="text-[14px] font-semibold font-mono">{template.slug}</p>
             </div>
             {template.custom_slug && (
               <div className="space-y-1">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[#86868b]">Custom URL</p>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Custom URL</p>
                 <p className="text-[14px] font-semibold font-mono text-blue-500">{template.custom_slug}</p>
               </div>
             )}
             <div className="space-y-1">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-[#86868b]">Total Engagement</p>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Total Engagement</p>
               <p className="text-[14px] font-semibold">{totalEngagement.toLocaleString()}</p>
             </div>
           </div>

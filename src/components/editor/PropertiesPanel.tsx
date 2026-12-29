@@ -74,9 +74,9 @@ const ControlRow = ({ label, children }: { label: string; children: React.ReactN
 );
 
 const CompactInput = ({ value, onChange, unit, className }: { value: any; onChange: (v: string) => void; unit?: string; className?: string }) => (
-  <div className={`relative flex items-center bg-black/[0.03] dark:bg-white/[0.04] rounded-lg border border-black/[0.04] dark:border-white/[0.04] px-3 py-1.5 focus-within:ring-2 ring-blue-500/30 transition-all ${className || ''}`}>
+  <div className={`relative flex items-center bg-black/[0.03] dark:bg-white/[0.04] rounded-lg border border-[#e7dfd6] dark:border-[#40332d] px-3 py-1.5 focus-within:ring-2 ring-[#aa4128]/25 transition-all ${className || ''}`}>
     <input
-      className="bg-transparent border-none text-[12px] font-mono w-14 text-right outline-none text-[#1d1d1f] dark:text-[#f5f5f7]"
+      className="bg-transparent border-none text-[12px] font-mono w-14 text-right outline-none text-[#28211e] dark:text-[#faf0e5]"
       value={value}
       onChange={e => onChange(e.target.value)}
     />
@@ -89,9 +89,9 @@ const CompactInput = ({ value, onChange, unit, className }: { value: any; onChan
 const CornerInput = ({ label, value, onChange }: { label: string; value: number; onChange: (v: string) => void }) => (
   <div className="flex flex-col items-center gap-1">
     <span className="text-[8px] font-bold uppercase tracking-wider text-[#86868b]/70">{label}</span>
-    <div className="relative flex items-center bg-black/[0.03] dark:bg-white/[0.04] rounded-lg border border-black/[0.04] dark:border-white/[0.04] px-2 py-1.5 focus-within:ring-2 ring-blue-500/30 transition-all w-full">
+    <div className="relative flex items-center bg-black/[0.03] dark:bg-white/[0.04] rounded-lg border border-black/[0.04] dark:border-white/[0.04] px-2 py-1.5 focus-within:ring-2 ring-[#aa4128]/25 transition-all w-full">
       <input
-        className="bg-transparent border-none text-[11px] font-mono w-full text-center outline-none text-[#1d1d1f] dark:text-[#f5f5f7]"
+        className="bg-transparent border-none text-[11px] font-mono w-full text-center outline-none text-[#28211e] dark:text-[#faf0e5]"
         value={value}
         onChange={e => onChange(e.target.value)}
       />
@@ -128,7 +128,7 @@ const CornerRadiusControl = ({ element, onUpdate }: { element: any; onUpdate: (u
           title={isIndividual ? 'Link corners (uniform)' : 'Unlink corners (individual)'}
           className={`p-1.5 rounded-md border transition-all ${
             isIndividual
-              ? 'border-blue-500/30 bg-blue-500/10 text-blue-500'
+              ? 'border-[#aa4128]/30 bg-[#aa4128]/10 text-[#aa4128]'
               : 'border-black/[0.06] dark:border-white/[0.06] text-[#86868b] hover:bg-black/[0.04] dark:hover:bg-white/[0.04]'
           }`}
         >
@@ -180,15 +180,15 @@ const FontFamilyDropdown = ({ value, onChange }: { value: string; onChange: (fon
         onClick={() => setOpen(!open)}
         className={cn(
           "w-full px-3 py-2.5 rounded-lg border bg-black/[0.02] dark:bg-white/[0.03] text-[13px] text-left flex items-center justify-between gap-2 transition-all",
-          open ? "border-blue-500/40 ring-2 ring-blue-500/20" : "border-black/[0.06] dark:border-white/[0.06] hover:border-black/[0.12] dark:hover:border-white/[0.12]",
+          open ? "border-[#aa4128]/40 ring-2 ring-[#aa4128]/20" : "border-black/[0.06] dark:border-white/[0.06] hover:border-black/[0.12] dark:hover:border-white/[0.12]",
         )}
       >
-        <span className="truncate text-[#1d1d1f] dark:text-[#f5f5f7]" style={{ fontFamily: value }}>{value}</span>
+        <span className="truncate text-[#28211e] dark:text-[#faf0e5]" style={{ fontFamily: value }}>{value}</span>
         <ChevronDown size={12} className={cn("text-[#86868b] transition-transform shrink-0", open && "rotate-180")} />
       </button>
 
       {open && (
-        <div className="absolute top-full left-0 right-0 mt-1.5 bg-white dark:bg-[#1c1c1e] border border-black/[0.08] dark:border-white/[0.08] rounded-xl shadow-2xl z-[100] max-h-[220px] overflow-y-auto py-1 scrollbar-thin">
+        <div className="absolute top-full left-0 right-0 mt-1.5 bg-white dark:bg-[#251e1b] border border-black/[0.08] dark:border-white/[0.08] rounded-xl shadow-2xl z-[100] max-h-[220px] overflow-y-auto py-1 scrollbar-thin">
           {FONT_FAMILIES.map(font => (
             <button
               key={font}
@@ -196,12 +196,12 @@ const FontFamilyDropdown = ({ value, onChange }: { value: string; onChange: (fon
               className={cn(
                 "w-full px-3 py-2 text-left text-[13px] flex items-center justify-between gap-2 transition-colors",
                 value === font
-                  ? "bg-blue-500/[0.08] text-blue-600 dark:text-blue-400"
-                  : "text-[#1d1d1f] dark:text-[#f5f5f7] hover:bg-black/[0.04] dark:hover:bg-white/[0.04]"
+                  ? "bg-[#aa4128]/[0.08] text-[#aa4128] dark:text-[#ffad91]"
+                  : "text-[#28211e] dark:text-[#faf0e5] hover:bg-black/[0.04] dark:hover:bg-white/[0.04]"
               )}
             >
               <span style={{ fontFamily: font, fontWeight: 400 }} className="truncate">{font}</span>
-              {value === font && <Check size={14} className="text-blue-500 shrink-0" />}
+              {value === font && <Check size={14} className="text-[#aa4128] shrink-0" />}
             </button>
           ))}
         </div>
@@ -211,7 +211,7 @@ const FontFamilyDropdown = ({ value, onChange }: { value: string; onChange: (fon
 };
 
 // ── Main Panel ───────────────────────────────────────────────────────────
-export const PropertiesPanel = ({ element, onUpdate, onClose }: any) => {
+export const PropertiesPanel = ({ element, onUpdate, onClose, activeSection = 'style' }: any) => {
   const fontData = element.type === 'text' ? FONT_DATA[element.fontFamily] || FONT_DATA['Inter'] : null;
   const currentWeight = Number(element.fontWeight) || 400;
 
@@ -228,27 +228,29 @@ export const PropertiesPanel = ({ element, onUpdate, onClose }: any) => {
   };
 
   return (
-    <div className="h-full flex flex-col">
+    <div className="studio-properties-panel h-full flex flex-col text-[#28211e] dark:text-[#faf0e5]">
       {/* Header */}
-      <div className="flex items-center justify-between pb-4 mb-4 border-b border-black/[0.05] dark:border-white/[0.05]">
+      <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#e7dfd6] dark:border-[#40332d]">
         <div className="flex items-center gap-2 min-w-0 flex-1">
-          <div className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
+          <div className="w-1.5 h-1.5 rounded-full bg-[#aa4128] shrink-0" />
           <input
             value={element.name || ''}
             onChange={(e) => onUpdate({ name: e.target.value || undefined } as any)}
             placeholder={element.type === 'text' ? (element as any).text || element.type : element.type}
-            className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#1d1d1f] dark:text-[#f5f5f7] bg-transparent outline-none min-w-0 flex-1 placeholder:text-[#86868b]/50 border-b border-transparent focus:border-blue-500/40 transition-colors py-0.5"
+            className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#28211e] dark:text-[#faf0e5] bg-transparent outline-none min-w-0 flex-1 placeholder:text-[#86868b]/50 border-b border-transparent focus:border-[#aa4128]/40 transition-colors py-0.5"
             maxLength={40}
           />
         </div>
-        <button onClick={onClose} className="p-1 rounded-md text-[#86868b] hover:text-[#1d1d1f] dark:hover:text-[#f5f5f7] hover:bg-black/5 dark:hover:bg-white/5 transition-all active:scale-95 shrink-0 ml-2">
+        <button onClick={onClose} className="p-1 rounded-md text-[#86868b] hover:text-[#28211e] dark:hover:text-[#faf0e5] hover:bg-black/5 dark:hover:bg-white/5 transition-all active:scale-95 shrink-0 ml-2">
           <X size={14} />
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto space-y-6 overscroll-contain scrollbar-thin">
+      <div className="flex-1 overflow-y-auto space-y-5 overscroll-contain scrollbar-thin">
+        {activeSection === 'style' && (
+          <>
         {/* Position */}
-        <section className="space-y-2">
+        <section className="space-y-3">
           <h4 className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#86868b]">Position</h4>
           <div className="space-y-0.5">
             <ControlRow label="X"><CompactInput value={Math.round(element.x)} onChange={(x) => onUpdate({ x: Number(x) })} unit="px" /></ControlRow>
@@ -275,7 +277,7 @@ export const PropertiesPanel = ({ element, onUpdate, onClose }: any) => {
         )}
 
         {/* Appearance */}
-        <section className="space-y-3 pt-4 border-t border-black/[0.05] dark:border-white/[0.05]">
+        <section className="space-y-3 pt-4 border-t border-[#e7dfd6] dark:border-[#40332d]">
           <h4 className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#86868b]">Appearance</h4>
 
           {/* Opacity */}
@@ -286,7 +288,7 @@ export const PropertiesPanel = ({ element, onUpdate, onClose }: any) => {
             </div>
             <input
               type="range"
-              className="w-full accent-blue-500 h-1 bg-black/[0.05] dark:bg-white/[0.05] appearance-none rounded-full cursor-pointer"
+              className="w-full accent-[#aa4128] h-1 bg-black/[0.05] dark:bg-white/[0.05] appearance-none rounded-full cursor-pointer"
               min="0" max="1" step="0.01" value={element.opacity ?? 1}
               onChange={e => onUpdate({ opacity: Number(e.target.value) })}
             />
@@ -327,7 +329,7 @@ export const PropertiesPanel = ({ element, onUpdate, onClose }: any) => {
                         "flex-1 py-1.5 text-[10px] font-semibold capitalize transition-all",
                         i !== 0 && "border-l border-black/[0.06] dark:border-white/[0.06]",
                         (element.strokePosition || 'center') === pos
-                          ? "bg-blue-500/10 text-blue-600 dark:text-blue-400"
+                          ? "bg-[#aa4128]/10 text-[#aa4128] dark:text-[#ffad91]"
                           : "text-[#86868b] hover:bg-black/[0.04] dark:hover:bg-white/[0.04]"
                       )}
                     >
@@ -349,9 +351,12 @@ export const PropertiesPanel = ({ element, onUpdate, onClose }: any) => {
           </div>
         </section>
 
+          </>
+        )}
+
         {/* Typography */}
-        {element.type === 'text' && (
-          <section className="space-y-3 pt-4 border-t border-black/[0.05] dark:border-white/[0.05]">
+        {activeSection === 'text' && element.type === 'text' && (
+          <section className="space-y-3 pt-4 border-t border-[#e7dfd6] dark:border-[#40332d]">
             <h4 className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#86868b]">Typography</h4>
             <div className="space-y-3">
               {/* Content */}
@@ -360,7 +365,7 @@ export const PropertiesPanel = ({ element, onUpdate, onClose }: any) => {
                 <input
                   value={element.text}
                   onChange={e => onUpdate({ text: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-black/[0.06] dark:border-white/[0.06] bg-black/[0.02] dark:bg-white/[0.03] text-[13px] outline-none focus:ring-2 focus:ring-blue-500/30 transition-all"
+                  className="w-full px-3 py-2 rounded-lg border border-[#e7dfd6] dark:border-[#40332d] bg-black/[0.02] dark:bg-white/[0.03] text-[13px] outline-none focus:ring-2 focus:ring-[#aa4128]/25 transition-all"
                 />
               </div>
 
@@ -385,7 +390,7 @@ export const PropertiesPanel = ({ element, onUpdate, onClose }: any) => {
                         className={cn(
                           "px-2.5 py-1.5 rounded-md text-[10px] font-medium transition-all border",
                           currentWeight === w
-                            ? "bg-blue-500/10 border-blue-500/20 text-blue-600 dark:text-blue-400"
+                            ? "bg-[#aa4128]/10 border-[#aa4128]/20 text-[#aa4128] dark:text-[#ffad91]"
                             : "border-black/[0.04] dark:border-white/[0.04] text-[#86868b] hover:bg-black/[0.03] dark:hover:bg-white/[0.03]"
                         )}
                         style={{ fontFamily: element.fontFamily, fontWeight: w }}
@@ -408,7 +413,7 @@ export const PropertiesPanel = ({ element, onUpdate, onClose }: any) => {
                     className={cn(
                       "flex items-center justify-center w-8 h-8 rounded-md border text-[12px] font-semibold transition-all",
                       element.fontStyle === 'italic'
-                        ? "bg-blue-500/10 border-blue-500/20 text-blue-600 dark:text-blue-400"
+                        ? "bg-[#aa4128]/10 border-[#aa4128]/20 text-[#aa4128] dark:text-[#ffad91]"
                         : "border-black/[0.06] dark:border-white/[0.06] text-[#86868b] hover:bg-black/[0.04] dark:hover:bg-white/[0.04]"
                     )}
                   >
@@ -429,7 +434,7 @@ export const PropertiesPanel = ({ element, onUpdate, onClose }: any) => {
                     className={cn(
                       "flex items-center justify-center w-8 h-8 rounded-md border text-[12px] font-semibold transition-all",
                       (element.textDecoration || '').includes('underline')
-                        ? "bg-blue-500/10 border-blue-500/20 text-blue-600 dark:text-blue-400"
+                        ? "bg-[#aa4128]/10 border-[#aa4128]/20 text-[#aa4128] dark:text-[#ffad91]"
                         : "border-black/[0.06] dark:border-white/[0.06] text-[#86868b] hover:bg-black/[0.04] dark:hover:bg-white/[0.04]"
                     )}
                   >
@@ -450,7 +455,7 @@ export const PropertiesPanel = ({ element, onUpdate, onClose }: any) => {
                     className={cn(
                       "flex items-center justify-center w-8 h-8 rounded-md border text-[12px] font-semibold transition-all",
                       (element.textDecoration || '').includes('line-through')
-                        ? "bg-blue-500/10 border-blue-500/20 text-blue-600 dark:text-blue-400"
+                        ? "bg-[#aa4128]/10 border-[#aa4128]/20 text-[#aa4128] dark:text-[#ffad91]"
                         : "border-black/[0.06] dark:border-white/[0.06] text-[#86868b] hover:bg-black/[0.04] dark:hover:bg-white/[0.04]"
                     )}
                   >
@@ -475,7 +480,7 @@ export const PropertiesPanel = ({ element, onUpdate, onClose }: any) => {
                       className={cn(
                         "flex-1 flex items-center justify-center py-1.5 rounded-md border text-[10px] font-bold uppercase tracking-wider transition-all",
                         (element.textAlign || 'center') === val
-                          ? "bg-blue-500/10 border-blue-500/20 text-blue-600 dark:text-blue-400"
+                          ? "bg-[#aa4128]/10 border-[#aa4128]/20 text-[#aa4128] dark:text-[#ffad91]"
                           : "border-black/[0.06] dark:border-white/[0.06] text-[#86868b] hover:bg-black/[0.03] dark:hover:bg-white/[0.03]"
                       )}
                     >
@@ -488,14 +493,16 @@ export const PropertiesPanel = ({ element, onUpdate, onClose }: any) => {
           </section>
         )}
 
+        {activeSection === 'style' && (
+          <section className="pt-4 border-t border-black/[0.05] dark:border-white/[0.05]">
         {/* Placeholder toggle */}
-        <section className="pt-4 border-t border-black/[0.05] dark:border-white/[0.05]">
+
           <button
             onClick={() => onUpdate({ isPlaceholder: !element.isPlaceholder })}
             className={cn(
               "w-full flex items-center justify-between p-4 rounded-xl border transition-all active:scale-[0.98]",
               element.isPlaceholder
-                ? "bg-blue-500/[0.06] border-blue-500/20"
+                ? "bg-[#aa4128]/[0.06] border-[#aa4128]/20"
                 : "bg-black/[0.02] dark:bg-white/[0.02] border-black/[0.04] dark:border-white/[0.04]"
             )}
           >
@@ -505,7 +512,7 @@ export const PropertiesPanel = ({ element, onUpdate, onClose }: any) => {
             </div>
             <div className={cn(
               "w-10 h-6 rounded-full transition-all flex items-center px-0.5",
-              element.isPlaceholder ? "bg-blue-500" : "bg-black/10 dark:bg-white/10"
+              element.isPlaceholder ? "bg-[#aa4128]" : "bg-black/10 dark:bg-white/10"
             )}>
               <div className={cn(
                 "w-5 h-5 rounded-full bg-white shadow-sm transition-transform",
@@ -514,6 +521,15 @@ export const PropertiesPanel = ({ element, onUpdate, onClose }: any) => {
             </div>
           </button>
         </section>
+        )}
+
+        {activeSection === 'text' && element.type !== 'text' && (
+          <div className="rounded-xl border border-[#e7dfd6] dark:border-[#493a32] bg-[#f3eee8] dark:bg-[#1c1715] p-4">
+            <p className="text-[12px] font-semibold">No text layer selected</p>
+            <p className="mt-1 text-[11px] leading-relaxed text-[#635a54] dark:text-[#d0bdb0]">Select a text layer to edit its content, font, weight, alignment and decoration.</p>
+          </div>
+        )}
+
       </div>
     </div>
   );

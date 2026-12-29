@@ -260,20 +260,20 @@ const Dashboard: React.FC = () => {
 
   if (authLoading) {
     return (
-      <div className="h-[100dvh] flex items-center justify-center bg-[#fafafa] dark:bg-[#000]">
-        <Loader2 className="w-6 h-6 animate-spin text-[#86868b]" />
+      <div className="h-[100dvh] flex items-center justify-center bg-paper dark:bg-background">
+        <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-[100dvh] bg-[#fafafa] dark:bg-[#000] text-[#1d1d1f] dark:text-[#f5f5f7] font-sans tracking-tight transition-colors duration-300">
+    <div className="min-h-[100dvh] bg-paper dark:bg-background text-ink dark:text-ink font-sans tracking-tight transition-colors duration-300">
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-white/80 dark:bg-[#111]/80 backdrop-blur-2xl border-b border-black/[0.05] dark:border-white/[0.05] safe-top">
+      <header className="sticky top-0 z-50 bg-white/80 dark:bg-card/80 backdrop-blur-2xl border-b border-line dark:border-line safe-top">
         <div className="max-w-6xl mx-auto px-4 md:px-6 h-14 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link to="/" className="p-1.5 -ml-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors active:scale-95">
-              <ChevronLeft size={18} className="text-[#86868b]" />
+              <ChevronLeft size={18} className="text-muted-foreground" />
             </Link>
             <Link to="/" className="text-[17px] font-semibold tracking-tighter hover:opacity-70 transition-opacity">
               Dummmy<span className="text-blue-500">.</span>
@@ -281,7 +281,7 @@ const Dashboard: React.FC = () => {
           </div>
           <div className="flex items-center gap-2">
             <a href="/create" onClick={handleCreateNew}>
-              <Button className="h-9 bg-[#0842C7] hover:bg-[#0953D7] text-white rounded-full text-[12px] font-semibold px-4 shadow-lg shadow-blue-500/20 active:scale-95 transition-all">
+              <Button className="h-9 bg-[#aa4128] hover:bg-[#923720] text-white rounded-full text-[12px] font-semibold px-4 shadow-lg shadow-blue-500/20 active:scale-95 transition-all">
                 <Plus size={14} className="mr-1.5" />
                 <span className="hidden sm:inline">New Template</span>
                 <span className="sm:hidden">New</span>
@@ -292,7 +292,7 @@ const Dashboard: React.FC = () => {
               className="h-9 w-9 rounded-full flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/5 transition-colors active:scale-95"
               title="Sign out"
             >
-              <LogOut size={16} className="text-[#86868b]" />
+              <LogOut size={16} className="text-muted-foreground" />
             </button>
           </div>
         </div>
@@ -307,20 +307,20 @@ const Dashboard: React.FC = () => {
           className="mb-8"
         >
           <div className="flex items-center gap-4 mb-2">
-            <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-[#0842C7] flex items-center justify-center text-white text-[20px] md:text-[22px] font-bold shadow-xl shadow-blue-500/20">
+            <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-[#aa4128] flex items-center justify-center text-white text-[20px] md:text-[22px] font-bold shadow-xl shadow-blue-500/20">
               {userInitials}
             </div>
             <div>
               <h1 className="text-[22px] md:text-[28px] font-bold tracking-tight">{userName}</h1>
-              <p className="text-[13px] text-[#86868b]">{user?.email}</p>
+              <p className="text-[13px] text-muted-foreground">{user?.email}</p>
             </div>
           </div>
         </motion.div>
 
         {loading ? (
           <div className="flex flex-col items-center justify-center py-20 gap-3">
-            <Loader2 className="w-6 h-6 animate-spin text-[#86868b]" />
-            <p className="text-[13px] text-[#86868b]">Loading your workspace...</p>
+            <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+            <p className="text-[13px] text-muted-foreground">Loading your workspace...</p>
           </div>
         ) : (
           <>
@@ -334,28 +334,28 @@ const Dashboard: React.FC = () => {
               {/* Total Designs */}
               <button
                 onClick={() => { setActiveTab('active'); scrollToTemplates(); }}
-                className="text-left bg-white dark:bg-[#1c1c1e] border border-black/[0.05] dark:border-white/[0.05] rounded-2xl p-4 md:p-5 space-y-2 hover:border-blue-500/20 hover:shadow-lg hover:shadow-blue-500/5 transition-all duration-300 active:scale-[0.97] cursor-pointer group"
+                className="text-left bg-white dark:bg-card border border-line dark:border-line rounded-2xl p-4 md:p-5 space-y-2 hover:border-blue-500/20 hover:shadow-lg hover:shadow-blue-500/5 transition-all duration-300 active:scale-[0.97] cursor-pointer group"
               >
                 <div className="w-9 h-9 rounded-xl bg-blue-500/10 flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Layers size={17} className="text-blue-500" />
                 </div>
                 <div>
                   <p className="text-[24px] md:text-[28px] font-bold tracking-tight">{totalTemplates}</p>
-                  <p className="text-[11px] font-semibold text-[#86868b] uppercase tracking-wide">Active Templates</p>
+                  <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">Active Templates</p>
                 </div>
               </button>
 
               {/* Total Views */}
               <button
                 onClick={() => { setActiveTab('active'); scrollToTemplates(); }}
-                className="text-left bg-white dark:bg-[#1c1c1e] border border-black/[0.05] dark:border-white/[0.05] rounded-2xl p-4 md:p-5 space-y-2 hover:border-emerald-500/20 hover:shadow-lg hover:shadow-emerald-500/5 transition-all duration-300 active:scale-[0.97] cursor-pointer group"
+                className="text-left bg-white dark:bg-card border border-line dark:border-line rounded-2xl p-4 md:p-5 space-y-2 hover:border-emerald-500/20 hover:shadow-lg hover:shadow-emerald-500/5 transition-all duration-300 active:scale-[0.97] cursor-pointer group"
               >
                 <div className="w-9 h-9 rounded-xl bg-emerald-500/10 flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Eye size={17} className="text-emerald-500" />
                 </div>
                 <div>
                   <p className="text-[24px] md:text-[28px] font-bold tracking-tight">{totalViews.toLocaleString()}</p>
-                  <p className="text-[11px] font-semibold text-[#86868b] uppercase tracking-wide flex items-center gap-1">
+                  <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide flex items-center gap-1">
                     Page Views
                     <TrendingUp size={10} className="text-emerald-500" />
                   </p>
@@ -365,14 +365,14 @@ const Dashboard: React.FC = () => {
               {/* Downloads */}
               <button
                 onClick={() => { setActiveTab('active'); scrollToTemplates(); }}
-                className="text-left bg-white dark:bg-[#1c1c1e] border border-black/[0.05] dark:border-white/[0.05] rounded-2xl p-4 md:p-5 space-y-2 hover:border-purple-500/20 hover:shadow-lg hover:shadow-purple-500/5 transition-all duration-300 active:scale-[0.97] cursor-pointer group"
+                className="text-left bg-white dark:bg-card border border-line dark:border-line rounded-2xl p-4 md:p-5 space-y-2 hover:border-purple-500/20 hover:shadow-lg hover:shadow-purple-500/5 transition-all duration-300 active:scale-[0.97] cursor-pointer group"
               >
                 <div className="w-9 h-9 rounded-xl bg-purple-500/10 flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Download size={17} className="text-purple-500" />
                 </div>
                 <div>
                   <p className="text-[24px] md:text-[28px] font-bold tracking-tight">{totalDownloads.toLocaleString()}</p>
-                  <p className="text-[11px] font-semibold text-[#86868b] uppercase tracking-wide flex items-center gap-1">
+                  <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide flex items-center gap-1">
                     Downloads
                     <TrendingUp size={10} className="text-purple-500" />
                   </p>
@@ -382,14 +382,14 @@ const Dashboard: React.FC = () => {
               {/* Shares */}
               <button
                 onClick={() => { setActiveTab('active'); scrollToTemplates(); }}
-                className="text-left bg-white dark:bg-[#1c1c1e] border border-black/[0.05] dark:border-white/[0.05] rounded-2xl p-4 md:p-5 space-y-2 hover:border-amber-500/20 hover:shadow-lg hover:shadow-amber-500/5 transition-all duration-300 active:scale-[0.97] cursor-pointer group"
+                className="text-left bg-white dark:bg-card border border-line dark:border-line rounded-2xl p-4 md:p-5 space-y-2 hover:border-amber-500/20 hover:shadow-lg hover:shadow-amber-500/5 transition-all duration-300 active:scale-[0.97] cursor-pointer group"
               >
                 <div className="w-9 h-9 rounded-xl bg-amber-500/10 flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Share2 size={17} className="text-amber-500" />
                 </div>
                 <div>
                   <p className="text-[24px] md:text-[28px] font-bold tracking-tight">{totalShares.toLocaleString()}</p>
-                  <p className="text-[11px] font-semibold text-[#86868b] uppercase tracking-wide flex items-center gap-1">
+                  <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wide flex items-center gap-1">
                     Shares
                     <TrendingUp size={10} className="text-amber-500" />
                   </p>
@@ -405,22 +405,22 @@ const Dashboard: React.FC = () => {
               ref={templatesRef}
             >
               {/* Tabs Navigation */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-black/[0.06] dark:border-white/[0.06] pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-line dark:border-line pb-3">
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setActiveTab('active')}
                     className={cn(
                       "flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-semibold transition-all",
                       activeTab === 'active'
-                        ? "bg-[#0842C7] text-white shadow-md shadow-blue-500/20"
-                        : "text-[#86868b] hover:bg-black/5 dark:hover:bg-white/5"
+                        ? "bg-[#aa4128] text-white shadow-md shadow-blue-500/20"
+                        : "text-muted-foreground hover:bg-black/5 dark:hover:bg-white/5"
                     )}
                   >
                     <LayoutGrid size={15} />
                     <span>My Templates</span>
                     <span className={cn(
                       "text-[11px] px-2 py-0.5 rounded-full font-bold",
-                      activeTab === 'active' ? "bg-white/20 text-white" : "bg-black/5 dark:bg-white/10 text-[#86868b]"
+                      activeTab === 'active' ? "bg-white/20 text-white" : "bg-black/5 dark:bg-white/10 text-muted-foreground"
                     )}>
                       {templates.length}
                     </span>
@@ -432,7 +432,7 @@ const Dashboard: React.FC = () => {
                       "flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-semibold transition-all",
                       activeTab === 'trash'
                         ? "bg-red-500 text-white shadow-md shadow-red-500/20"
-                        : "text-[#86868b] hover:bg-red-500/10 hover:text-red-500"
+                        : "text-muted-foreground hover:bg-red-500/10 hover:text-red-500"
                     )}
                   >
                     <Trash2 size={15} />
@@ -450,7 +450,7 @@ const Dashboard: React.FC = () => {
 
                 <div className="flex items-center gap-3">
                   {activeTab === 'active' && (
-                    <span className="text-[12px] text-[#86868b] font-medium hidden sm:inline">
+                    <span className="text-[12px] text-muted-foreground font-medium hidden sm:inline">
                       Since {firstDate}
                     </span>
                   )}
@@ -474,14 +474,14 @@ const Dashboard: React.FC = () => {
                   {templates.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-16 text-center">
                       <div className="w-16 h-16 rounded-2xl bg-black/[0.03] dark:bg-white/[0.03] flex items-center justify-center mb-4">
-                        <Layers size={28} className="text-[#86868b]/40" />
+                        <Layers size={28} className="text-muted-foreground/40" />
                       </div>
                       <h2 className="text-[16px] font-bold mb-1">No active templates</h2>
-                      <p className="text-[13px] text-[#86868b] max-w-[280px] mb-5 leading-relaxed">
+                      <p className="text-[13px] text-muted-foreground max-w-[280px] mb-5 leading-relaxed">
                         Create your first DP template and share it with your community.
                       </p>
                       <a href="/create" onClick={handleCreateNew}>
-                        <Button className="h-10 bg-[#0842C7] hover:bg-[#0953D7] text-white rounded-xl text-[13px] font-semibold px-5 shadow-lg shadow-blue-500/20 active:scale-95 transition-all">
+                        <Button className="h-10 bg-[#aa4128] hover:bg-[#923720] text-white rounded-xl text-[13px] font-semibold px-5 shadow-lg shadow-blue-500/20 active:scale-95 transition-all">
                           <Plus size={15} className="mr-2" />
                           Create Template
                         </Button>
@@ -495,7 +495,7 @@ const Dashboard: React.FC = () => {
                           initial={{ opacity: 0, y: 12 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: 0.03 + i * 0.03 }}
-                          className="group bg-white dark:bg-[#1c1c1e] border border-black/[0.05] dark:border-white/[0.05] rounded-2xl overflow-hidden hover:shadow-xl hover:border-blue-500/10 transition-all duration-300"
+                          className="group bg-white dark:bg-card border border-line dark:border-line rounded-2xl overflow-hidden hover:shadow-xl hover:border-blue-500/10 transition-all duration-300"
                         >
                           {/* Thumbnail — clicking goes to detail page */}
                           <Link to={`/template/${t.slug}`}>
@@ -520,7 +520,7 @@ const Dashboard: React.FC = () => {
                               {/* Hover overlay */}
                               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3">
                                 <div className="flex items-center gap-1.5">
-                                  <span className="h-8 px-3.5 rounded-full bg-white/95 text-[11px] font-semibold text-[#1d1d1f] flex items-center gap-1.5 shadow-lg">
+                                  <span className="h-8 px-3.5 rounded-full bg-white/95 text-[11px] font-semibold text-ink flex items-center gap-1.5 shadow-lg">
                                     <TrendingUp size={12} />
                                     View Analytics
                                   </span>
@@ -554,15 +554,15 @@ const Dashboard: React.FC = () => {
                                   </span>
                                 </div>
                                 <div className="flex items-center gap-3 flex-wrap">
-                                  <span className="flex items-center gap-1 text-[11px] text-[#86868b]">
+                                  <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
                                     <Eye size={10} />
                                     {(t.views || 0).toLocaleString()} views
                                   </span>
-                                  <span className="flex items-center gap-1 text-[11px] text-[#86868b]">
+                                  <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
                                     <Download size={10} />
                                     {(t.downloads || 0).toLocaleString()}
                                   </span>
-                                  <span className="flex items-center gap-1 text-[11px] text-[#86868b]">
+                                  <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
                                     <Share2 size={10} />
                                     {(t.shares || 0).toLocaleString()}
                                   </span>
@@ -571,7 +571,7 @@ const Dashboard: React.FC = () => {
                               <div className="flex items-center gap-1 shrink-0">
                                 <button
                                   onClick={() => handleCopyLink(t)}
-                                  className="p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-all active:scale-90 text-[#86868b]"
+                                  className="p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-all active:scale-90 text-muted-foreground"
                                   title="Copy link"
                                 >
                                   <Copy size={14} />
@@ -581,7 +581,7 @@ const Dashboard: React.FC = () => {
                                   disabled={actionLoadingId === t.id}
                                   className={cn(
                                     "p-2 rounded-lg hover:bg-red-500/10 hover:text-red-500 transition-all active:scale-90 shrink-0",
-                                    actionLoadingId === t.id ? "opacity-50" : "text-[#86868b]"
+                                    actionLoadingId === t.id ? "opacity-50" : "text-muted-foreground"
                                   )}
                                   title="Move to Trash"
                                 >
@@ -597,12 +597,12 @@ const Dashboard: React.FC = () => {
                       <a
                         href="/create"
                         onClick={handleCreateNew}
-                        className="group flex flex-col items-center justify-center gap-3 aspect-[4/3] rounded-2xl border-2 border-dashed border-black/[0.06] dark:border-white/[0.06] hover:border-blue-500/30 hover:bg-blue-500/[0.02] transition-all active:scale-[0.98]"
+                        className="group flex flex-col items-center justify-center gap-3 aspect-[4/3] rounded-2xl border-2 border-dashed border-line dark:border-line hover:border-blue-500/30 hover:bg-blue-500/[0.02] transition-all active:scale-[0.98]"
                       >
                         <div className="w-12 h-12 rounded-xl bg-black/[0.04] dark:bg-white/[0.04] group-hover:bg-blue-500/10 flex items-center justify-center transition-colors">
-                          <Plus size={22} className="text-[#86868b] group-hover:text-blue-500 transition-colors" />
+                          <Plus size={22} className="text-muted-foreground group-hover:text-blue-500 transition-colors" />
                         </div>
-                        <span className="text-[13px] font-semibold text-[#86868b] group-hover:text-blue-500 transition-colors">
+                        <span className="text-[13px] font-semibold text-muted-foreground group-hover:text-blue-500 transition-colors">
                           Create New
                         </span>
                       </a>
@@ -627,10 +627,10 @@ const Dashboard: React.FC = () => {
                   {trashedTemplates.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-16 text-center">
                       <div className="w-16 h-16 rounded-2xl bg-black/[0.03] dark:bg-white/[0.03] flex items-center justify-center mb-4">
-                        <Trash2 size={28} className="text-[#86868b]/30" />
+                        <Trash2 size={28} className="text-muted-foreground/30" />
                       </div>
                       <h2 className="text-[16px] font-bold mb-1">Trash is empty</h2>
-                      <p className="text-[13px] text-[#86868b] max-w-[280px]">
+                      <p className="text-[13px] text-muted-foreground max-w-[280px]">
                         No deleted templates in your trash folder.
                       </p>
                     </div>
@@ -644,7 +644,7 @@ const Dashboard: React.FC = () => {
                             initial={{ opacity: 0, y: 12 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.03 + i * 0.03 }}
-                            className="bg-white dark:bg-[#1c1c1e] border border-black/[0.05] dark:border-white/[0.05] rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300"
+                            className="bg-white dark:bg-card border border-line dark:border-line rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300"
                           >
                             {/* Thumbnail */}
                             <div
@@ -680,7 +680,7 @@ const Dashboard: React.FC = () => {
                             {/* Info & Actions */}
                             <div className="p-4">
                               <h3 className="text-[14px] font-semibold truncate mb-1">{t.name}</h3>
-                              <p className="text-[11px] text-[#86868b] mb-4">
+                              <p className="text-[11px] text-muted-foreground mb-4">
                                 Deleted {t.deleted_at ? new Date(t.deleted_at).toLocaleDateString() : 'recently'}
                               </p>
 
@@ -726,10 +726,10 @@ const Dashboard: React.FC = () => {
 
       {/* Move to Trash Confirmation Dialog */}
       <AlertDialog open={!!confirmDeleteId} onOpenChange={(open) => { if (!open) setConfirmDeleteId(null); }}>
-        <AlertDialogContent className="bg-white dark:bg-[#1c1c1e] border-black/10 dark:border-white/10 rounded-2xl">
+        <AlertDialogContent className="bg-white dark:bg-card border-black/10 dark:border-white/10 rounded-2xl">
           <AlertDialogHeader>
             <AlertDialogTitle className="text-[17px]">Move this template to trash?</AlertDialogTitle>
-            <AlertDialogDescription className="text-[13px] text-[#86868b]">
+            <AlertDialogDescription className="text-[13px] text-muted-foreground">
               It will be hidden from the platform. You can restore it from the Trash folder anytime within 30 days before it is permanently deleted.
             </AlertDialogDescription>
           </AlertDialogHeader>
@@ -747,13 +747,13 @@ const Dashboard: React.FC = () => {
 
       {/* Permanent Delete Confirmation Dialog */}
       <AlertDialog open={!!confirmPermanentDeleteId} onOpenChange={(open) => { if (!open) setConfirmPermanentDeleteId(null); }}>
-        <AlertDialogContent className="bg-white dark:bg-[#1c1c1e] border-black/10 dark:border-white/10 rounded-2xl">
+        <AlertDialogContent className="bg-white dark:bg-card border-black/10 dark:border-white/10 rounded-2xl">
           <AlertDialogHeader>
             <AlertDialogTitle className="text-[17px] text-red-500 flex items-center gap-2">
               <AlertTriangle size={18} />
               Permanently delete template?
             </AlertDialogTitle>
-            <AlertDialogDescription className="text-[13px] text-[#86868b]">
+            <AlertDialogDescription className="text-[13px] text-muted-foreground">
               This action cannot be undone. This template and all of its associated data will be removed forever.
             </AlertDialogDescription>
           </AlertDialogHeader>
@@ -771,13 +771,13 @@ const Dashboard: React.FC = () => {
 
       {/* Empty Trash Confirmation Dialog */}
       <AlertDialog open={confirmEmptyTrash} onOpenChange={setConfirmEmptyTrash}>
-        <AlertDialogContent className="bg-white dark:bg-[#1c1c1e] border-black/10 dark:border-white/10 rounded-2xl">
+        <AlertDialogContent className="bg-white dark:bg-card border-black/10 dark:border-white/10 rounded-2xl">
           <AlertDialogHeader>
             <AlertDialogTitle className="text-[17px] text-red-500 flex items-center gap-2">
               <AlertTriangle size={18} />
               Empty all items in Trash?
             </AlertDialogTitle>
-            <AlertDialogDescription className="text-[13px] text-[#86868b]">
+            <AlertDialogDescription className="text-[13px] text-muted-foreground">
               All {trashedTemplates.length} template(s) in your trash folder will be permanently deleted right now. This action cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>

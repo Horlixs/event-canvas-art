@@ -34,13 +34,13 @@ const Explore = () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#fafafa] dark:bg-[#000] text-[#1d1d1f] dark:text-[#f5f5f7] font-sans tracking-tight transition-colors duration-500">
+    <div className="min-h-screen bg-paper dark:bg-background text-ink dark:text-ink font-sans tracking-tight transition-colors duration-500">
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-white/80 dark:bg-[#111]/80 backdrop-blur-2xl border-b border-black/[0.05] dark:border-white/[0.05]">
+      <header className="sticky top-0 z-50 bg-white/80 dark:bg-card/80 backdrop-blur-2xl border-b border-line dark:border-line">
         <div className="max-w-6xl mx-auto px-4 md:px-6 h-14 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link to="/" className="p-1.5 -ml-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors active:scale-95">
-              <ChevronLeft size={18} className="text-[#86868b]" />
+              <ChevronLeft size={18} className="text-muted-foreground" />
             </Link>
             <Link to="/" className="text-[17px] font-semibold tracking-tighter hover:opacity-70 transition-opacity">
               Dummmy<span className="text-blue-500">.</span>
@@ -48,7 +48,7 @@ const Explore = () => {
           </div>
           <div className="flex items-center gap-2">
             <a href="/create" onClick={handleCreateNew}>
-              <Button className="h-9 bg-[#0842C7] hover:bg-[#0953D7] text-white rounded-full text-[12px] font-semibold px-4 shadow-lg shadow-blue-500/20 active:scale-95 transition-all">
+              <Button className="h-9 bg-[#aa4128] hover:bg-[#923720] text-white rounded-full text-[12px] font-semibold px-4 shadow-lg shadow-blue-500/20 active:scale-95 transition-all">
                 Create Yours
               </Button>
             </a>
@@ -65,7 +65,7 @@ const Explore = () => {
           className="mb-10"
         >
           <h1 className="text-3xl md:text-5xl font-bold tracking-tight mb-3">Explore Templates</h1>
-          <p className="text-[15px] text-[#86868b] max-w-lg">
+          <p className="text-[15px] text-muted-foreground max-w-lg">
             Browse community templates and generate your personalized DP in seconds.
           </p>
         </motion.div>
@@ -78,21 +78,21 @@ const Explore = () => {
           className="mb-8"
         >
           <div className="relative max-w-md">
-            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#86868b]" />
+            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <input
               type="text"
               placeholder="Search templates..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-white/[0.03] text-[14px] outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500/30 transition-all placeholder:text-[#86868b]/50"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-white/[0.03] text-[14px] outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500/30 transition-all placeholder:text-muted-foreground/50"
             />
           </div>
         </motion.div>
 
         {loading ? (
           <div className="flex flex-col items-center justify-center py-20 gap-3">
-            <Loader2 className="w-6 h-6 animate-spin text-[#86868b]" />
-            <p className="text-[13px] text-[#86868b]">Loading templates...</p>
+            <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+            <p className="text-[13px] text-muted-foreground">Loading templates...</p>
           </div>
         ) : filtered.length === 0 ? (
           <motion.div
@@ -101,12 +101,12 @@ const Explore = () => {
             className="flex flex-col items-center justify-center py-20 text-center"
           >
             <div className="w-20 h-20 rounded-3xl bg-black/[0.03] dark:bg-white/[0.03] flex items-center justify-center mb-5">
-              <Layers size={32} className="text-[#86868b]/40" />
+              <Layers size={32} className="text-muted-foreground/40" />
             </div>
             <h2 className="text-[17px] font-bold mb-1.5">
               {search ? "No matching templates" : "No templates yet"}
             </h2>
-            <p className="text-[13px] text-[#86868b] max-w-[280px] leading-relaxed">
+            <p className="text-[13px] text-muted-foreground max-w-[280px] leading-relaxed">
               {search
                 ? "Try a different search term."
                 : "Be the first to create and publish a template!"}
@@ -125,7 +125,7 @@ const Explore = () => {
                   to={`/dp/${t.custom_slug || t.slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group bg-white dark:bg-[#1c1c1e] border border-black/[0.05] dark:border-white/[0.05] rounded-2xl overflow-hidden hover:shadow-xl hover:border-blue-500/10 transition-all duration-300 block"
+                  className="group bg-white dark:bg-card border border-line dark:border-line rounded-2xl overflow-hidden hover:shadow-xl hover:border-blue-500/10 transition-all duration-300 block"
                 >
                   {/* Thumbnail */}
                   <div
@@ -146,7 +146,7 @@ const Explore = () => {
                     )}
                     {/* Hover overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3">
-                      <span className="h-8 px-3.5 rounded-full bg-white/95 text-[11px] font-semibold text-[#1d1d1f] flex items-center gap-1.5 shadow-lg">
+                      <span className="h-8 px-3.5 rounded-full bg-white/95 text-[11px] font-semibold text-ink flex items-center gap-1.5 shadow-lg">
                         Generate DP <ArrowRight size={12} />
                       </span>
                     </div>
@@ -157,9 +157,9 @@ const Explore = () => {
                       {t.name}
                     </h3>
                     {t.creator_name && (
-                      <p className="text-[11px] text-[#86868b] mb-1.5 truncate">Created by: {t.creator_name}</p>
+                      <p className="text-[11px] text-muted-foreground mb-1.5 truncate">Created by: {t.creator_name}</p>
                     )}
-                    <div className="flex items-center gap-3 text-[11px] text-[#86868b]">
+                    <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
                       <span className="flex items-center gap-1">
                         <Eye size={10} /> {(t.views || 0).toLocaleString()}
                       </span>

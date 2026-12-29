@@ -1,0 +1,51 @@
+# DP Creation Workspace Unification — Scope
+
+## Objective
+Unify the Dummmy DP creation experience into one coherent, consistently structured workspace. The page should feel like a single product surface rather than separate controls and panels assembled around the canvas.
+
+## Target
+- Creation route: `/create`
+- Existing-design editing route: `/edit/:slug`
+- Primary implementation: `src/components/editor/Editor.tsx`
+- Supporting editor components: `CanvasStage.tsx`, `FloatingToolbar.tsx`, `PropertiesPanel.tsx`, `ColorPicker.tsx`, `ShapeRenderer.tsx`
+- State and persistence: `src/hooks/useCanvas.ts`, `src/types/editor.ts`, and existing template services in `src/lib/templates.ts`
+
+The `/dp/:slug` published-design generator is a separate experience. It is not being merged into the editor or redesigned as part of this scope.
+
+## Product and design direction
+- Establish one clear workspace hierarchy: compact global header, focused editing toolbar, central canvas/artboard, and a contextual inspector.
+- Align section widths, spacing, borders, radii, typography, controls, and surface treatments to the existing Dummmy design system.
+- Reduce visual fragmentation: avoid unrelated card treatments, duplicated headers, inconsistent control styles, and arbitrary spacing.
+- Preserve deliberate whitespace and a restrained scale; do not enlarge the interface to fill space.
+- Keep the canvas visually dominant while making its tools easy to locate.
+- Ensure the layout works as a unified experience on desktop and mobile, with intentional mobile inspector behaviour.
+- Respect the existing light/dark theme system.
+
+## Behaviour that must remain intact
+- Canvas dimensions and uploaded background/frame image behaviour.
+- Adding, selecting, editing, resizing, moving, duplicating, reordering, and deleting canvas elements.
+- Text formatting, image handling, placeholders, layers, and properties controls.
+- Selection transformer, canvas zoom, fit-to-screen, pan, grid, preview, and keyboard shortcuts.
+- Autosaved/local editor state, undo/redo, and loading an existing design by slug.
+- Authentication gating, publish/update/publish-as-new flows, visibility settings, optional event name and registration link.
+- Original and custom DP URLs, URL editing, publish success, and existing Supabase/template persistence.
+- Existing route contracts and published-design rendering.
+
+## Implementation approach
+1. Map the current editor component tree, route dependencies, state ownership, and data contracts before changing code.
+2. Make the smallest safe structural refactor: extract presentational workspace regions into focused components while keeping editor state and business logic in the existing owner unless a clear boundary requires otherwise.
+3. Apply a single visual system across the header, toolbar, canvas shell, inspector, dialogs, and responsive states.
+4. Check TypeScript/build and review the diff for accidental changes to persistence, publishing, route behaviour, and canvas interactions.
+
+## Explicit exclusions
+- Do not rebuild the Konva editor or replace the existing editing engine.
+- Do not change DP generation, published-DP customisation, or `/dp/:slug`.
+- Do not introduce event-management dependencies into DP creation. Events and DP creation remain independently usable; any connection remains optional.
+- Do not add new product features, alter database schemas, or change payment/registration flows.
+- Do not merge this branch into `main` or production as part of this work.
+
+## Completion criteria
+- The editor reads and behaves as one coherent workspace across desktop and mobile.
+- Existing editing, save/restore, publish, update, and URL flows remain functional.
+- No duplicate or competing controls are introduced.
+- TypeScript/build checks pass and the changed-file diff remains within this scope.
