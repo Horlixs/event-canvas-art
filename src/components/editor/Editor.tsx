@@ -216,8 +216,10 @@ export const Editor: React.FC = () => {
     const { clientWidth, clientHeight } = viewportRef.current;
     const newZoom = Math.min((clientWidth - padding) / canvasSize.width, (clientHeight - padding) / canvasSize.height, 490 / canvasSize.width, 1);
     setCamera({ 
-      x: (clientWidth - (canvasSize.width * newZoom)) / 2, 
-      y: (clientHeight - (canvasSize.height * newZoom)) / 2, 
+      x: (clientWidth - (canvasSize.width * newZoom)) / 2,
+      // A little extra breathing room above the artboard keeps the workspace
+      // visually balanced beneath the toolbar without changing its dimensions.
+      y: (clientHeight - (canvasSize.height * newZoom)) / 2 + (isMobile ? 16 : 28),
       z: newZoom 
     });
   }, [canvasSize, isMobile]);
@@ -500,18 +502,18 @@ export const Editor: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 onClick={() => bgImageInputRef.current?.click()}
-                className="pointer-events-auto group flex flex-col items-center gap-5 p-10 md:p-14 rounded-3xl bg-white/70 dark:bg-[#000000] backdrop-blur-2xl border-2 border-dashed border-black/[0.08] dark:border-white/[0.08] hover:border-[#aa4128]/40 dark:hover:border-[#aa4128]/40 transition-all duration-300 shadow-xl cursor-pointer active:scale-[0.98] max-w-[90vw]"
+                className="pointer-events-auto group flex flex-col items-center gap-5 p-8 md:p-10 rounded-2xl bg-transparent border-0 shadow-none cursor-pointer active:scale-[0.98] max-w-[90vw] transition-transform duration-300"
               >
                 <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-[#86868b]/15 flex items-center justify-center group-hover:bg-[#86868b]/25 transition-colors">
                   <Upload size={28} className="text-[#000000] dark:text-[#ffffff]" />
                 </div>
                 <div className="text-center space-y-1.5">
-                  <p className="text-[15px] md:text-[17px] font-bold text-[#1d1d1f] dark:text-[#f5f5f7]">Upload your frame</p>
-                  <p className="text-[12px] md:text-[13px] text-[#86868b] max-w-[240px] leading-relaxed">
+                  <p className="text-[15px] md:text-[17px] font-bold text-[var(--studio-text)]">Upload your frame</p>
+                  <p className="text-[12px] md:text-[13px] text-[var(--studio-muted)] max-w-[240px] leading-relaxed">
                     Start by uploading the base image for your DP template
                   </p>
                 </div>
-                <span className="text-[11px] font-medium text-[#86868b]/60 mt-1">PNG, JPG up to 10MB</span>
+                <span className="text-[11px] font-medium text-[var(--studio-muted)]/70 mt-1">PNG, JPG up to 10MB</span>
               </motion.button>
             </div>
           )}
@@ -766,17 +768,17 @@ export const Editor: React.FC = () => {
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-white dark:bg-[#1c1c1e] rounded-3xl p-8 max-w-xs w-full shadow-2xl border border-black/5 dark:border-white/10 text-center space-y-5"
+              className="bg-[var(--studio-surface)] text-[var(--studio-text)] rounded-3xl p-8 max-w-xs w-full shadow-2xl border border-[var(--studio-border)] text-center space-y-5"
             >
-              <div className="w-14 h-14 rounded-2xl bg-[#aa4128]/10 flex items-center justify-center mx-auto">
+              <div className="w-14 h-14 rounded-2xl bg-[var(--studio-accent-soft)] flex items-center justify-center mx-auto">
                 <Loader2 size={28} className="text-[#aa4128] animate-spin" />
               </div>
               <div>
                 <h3 className="text-base font-bold tracking-tight">Processing Image</h3>
-                <p className="text-[#86868b] text-[12px] mt-1">Optimizing for best quality…</p>
+                <p className="text-[var(--studio-muted)] text-[12px] mt-1">Optimizing for best quality…</p>
               </div>
               <div className="space-y-2">
-                <div className="w-full h-2 bg-black/[0.06] dark:bg-white/[0.06] rounded-full overflow-hidden">
+                <div className="w-full h-2 bg-[var(--studio-subtle)] rounded-full overflow-hidden">
                   <motion.div
                     className="h-full bg-[#aa4128] rounded-full"
                     initial={{ width: 0 }}
@@ -784,7 +786,7 @@ export const Editor: React.FC = () => {
                     transition={{ duration: 0.3, ease: 'easeOut' }}
                   />
                 </div>
-                <p className="text-[11px] font-semibold text-[#86868b]">{Math.round(uploadProgress)}%</p>
+                <p className="text-[11px] font-semibold text-[var(--studio-muted)]">{Math.round(uploadProgress)}%</p>
               </div>
             </motion.div>
           </motion.div>
