@@ -1,0 +1,177 @@
+/* Dummmy Creative Studio — one shared workspace system. */
+.studio-workspace {
+  --studio-bg: var(--paper);
+  --studio-surface: var(--surface);
+  --studio-subtle: var(--soft);
+  --studio-border: var(--line);
+  --studio-text: var(--ink);
+  --studio-muted: var(--muted-ink);
+  --studio-accent: var(--brand-accent);
+  --studio-accent-soft: var(--brand-tint);
+  min-height: 0;
+  width: 100%;
+  background: var(--studio-bg) !important;
+  color: var(--studio-text);
+  font-family: 'Manrope', system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.studio-workspace,
+.studio-workspace * {
+  box-sizing: border-box;
+}
+
+.studio-workspace .studio-topbar {
+  height: 60px;
+  min-height: 60px;
+  padding-inline: clamp(14px, 2vw, 28px);
+  background: var(--studio-surface) !important;
+  border-color: var(--studio-border) !important;
+  box-shadow: none !important;
+}
+
+.studio-workspace .studio-frame {
+  min-height: 0;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--studio-surface) !important;
+  box-shadow: none !important;
+}
+
+.studio-workspace .studio-canvas-column {
+  min-width: 0;
+  min-height: 0;
+  background: var(--studio-bg) !important;
+}
+
+.studio-workspace .studio-toolbar-row {
+  min-height: 54px;
+  padding-inline: clamp(12px, 1.8vw, 24px);
+  background: var(--studio-surface) !important;
+  border-color: var(--studio-border) !important;
+}
+
+.studio-workspace .studio-viewport {
+  min-height: 0;
+  background: var(--studio-bg) !important;
+}
+
+.studio-workspace .studio-inspector {
+  background: var(--studio-surface) !important;
+  border-color: var(--studio-border) !important;
+  color: var(--studio-text);
+}
+
+.studio-workspace .studio-inspector > div:first-child {
+  padding: 18px 20px 14px;
+}
+
+.studio-workspace .studio-inspector button,
+.studio-workspace .studio-inspector input {
+  font-family: inherit;
+}
+
+.studio-workspace .studio-inspector input:not([type="range"]) {
+  border-radius: 8px;
+}
+
+.studio-workspace .studio-inspector input:focus-visible,
+.studio-workspace .studio-inspector button:focus-visible,
+.studio-workspace .studio-toolbar button:focus-visible {
+  outline: 2px solid var(--studio-accent) !important;
+  outline-offset: 2px;
+}
+
+.studio-workspace .studio-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+}
+
+.studio-workspace .studio-toolbar button {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 8px;
+  color: var(--studio-muted) !important;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.studio-workspace .studio-toolbar button:hover:not(:disabled) {
+  background: var(--studio-subtle) !important;
+  color: var(--studio-accent) !important;
+}
+
+.studio-workspace .studio-toolbar button:disabled {
+  opacity: 0.3;
+}
+
+.studio-workspace .studio-canvas-stage {
+  min-width: 0;
+  min-height: 0;
+}
+
+.studio-workspace .studio-properties-panel {
+  color: var(--studio-text);
+}
+
+.studio-workspace .studio-properties-panel section + section {
+  border-color: var(--studio-border);
+}
+
+.studio-workspace .studio-color-trigger {
+  min-height: 34px;
+  border-color: var(--studio-border) !important;
+  border-radius: 8px !important;
+  background: var(--studio-subtle) !important;
+  color: var(--studio-text) !important;
+}
+
+.studio-color-popover {
+  border-color: var(--studio-border) !important;
+  border-radius: 12px !important;
+  background: var(--studio-surface) !important;
+  color: var(--studio-text) !important;
+}
+
+.studio-workspace .studio-inspector .scrollbar-thin,
+.studio-workspace .studio-inspector [class*="overflow-y-auto"] {
+  scrollbar-color: var(--studio-border) transparent;
+}
+
+@media (min-width: 1024px) {
+  .studio-workspace .studio-inspector {
+    width: 304px;
+    min-width: 304px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .studio-workspace .studio-topbar {
+    height: 56px;
+    min-height: 56px;
+    padding-inline: 12px;
+  }
+
+  .studio-workspace .studio-toolbar-row {
+    min-height: 50px;
+    padding-inline: 8px;
+  }
+
+  .studio-workspace .studio-inspector {
+    max-width: min(88vw, 380px);
+  }
+}
+
+@media (max-width: 639px) {
+  .studio-workspace .studio-toolbar button {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+  }
+}
