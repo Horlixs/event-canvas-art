@@ -346,8 +346,8 @@ export const ShapeRenderer: React.FC<any> = ({
       y={element.y}
       rotation={element.rotation}
       draggable={!isGeneratorMode}
-      onClick={onSelect}
-      onTap={onSelect}
+      onClick={(event) => onSelect(event.evt.shiftKey)}
+      onTap={(event) => onSelect(event.evt.shiftKey)}
       onDragMove={(event) => onDragMove?.(event.target)}
       opacity={element.opacity ?? 1}
       onDragEnd={handleDragEnd}
