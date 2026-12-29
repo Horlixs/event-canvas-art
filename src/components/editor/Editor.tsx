@@ -496,7 +496,7 @@ export const Editor: React.FC = () => {
 
           {/* EMPTY STATE — Upload prompt when canvas is blank */}
           {!backgroundImage && elements.length === 0 && (
-            <div className="absolute inset-0 z-40 flex items-center justify-center pointer-events-none">
+            <div className="absolute inset-0 z-40 flex items-center justify-center pointer-events-none translate-y-4 md:translate-y-7">
               <motion.button
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -504,8 +504,8 @@ export const Editor: React.FC = () => {
                 onClick={() => bgImageInputRef.current?.click()}
                 className="pointer-events-auto group flex flex-col items-center gap-5 p-8 md:p-10 rounded-2xl bg-transparent border-0 shadow-none cursor-pointer active:scale-[0.98] max-w-[90vw] transition-transform duration-300"
               >
-                <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-[#86868b]/15 flex items-center justify-center group-hover:bg-[#86868b]/25 transition-colors">
-                  <Upload size={28} className="text-[#000000] dark:text-[#ffffff]" />
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-[var(--studio-accent-soft)] flex items-center justify-center transition-colors">
+                  <Upload size={28} className="text-[var(--studio-accent)]" />
                 </div>
                 <div className="text-center space-y-1.5">
                   <p className="text-[15px] md:text-[17px] font-bold text-[var(--studio-text)]">Upload your frame</p>
@@ -513,7 +513,7 @@ export const Editor: React.FC = () => {
                     Start by uploading the base image for your DP template
                   </p>
                 </div>
-                <span className="text-[11px] font-medium text-[var(--studio-muted)]/70 mt-1">PNG, JPG up to 10MB</span>
+                <span className="text-[11px] font-medium text-[var(--studio-muted)] opacity-70 mt-1">PNG, JPG up to 10MB</span>
               </motion.button>
             </div>
           )}
