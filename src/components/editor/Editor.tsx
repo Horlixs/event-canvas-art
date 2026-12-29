@@ -10,10 +10,12 @@ import { EditorToolbarRow } from './EditorToolbarRow';
 import { AuthModal } from '@/components/AuthModal';
 import { toast } from 'sonner';
 import { 
-  ImagePlus, Layers, 
-  Grid, Eye, Check, 
+  ImagePlus, Layers, Eye, Check,
   Trash2, ChevronUp, ChevronDown,
-  Upload, Sparkles, Loader2, Pencil, Link2, GripVertical, CopyPlus
+  Upload, Sparkles, Loader2, Pencil, Link2, GripVertical, CopyPlus,
+  AlignHorizontalJustifyStart, AlignHorizontalJustifyCenter, AlignHorizontalJustifyEnd,
+  AlignVerticalJustifyStart, AlignVerticalJustifyCenter, AlignVerticalJustifyEnd,
+  AlignHorizontalDistributeCenter, AlignVerticalDistributeCenter
 } from 'lucide-react';
 import { publishTemplate, updateExistingTemplate, updateTemplateSlug, getTemplateBySlug } from '@/lib/templates';
 import { compressImage } from '@/lib/imageUtils';
@@ -29,7 +31,7 @@ type SidebarTab = 'text' | 'style' | 'layers';
 const LayerItem: React.FC<{
   el: CanvasElement;
   isSelected: boolean;
-  onSelect: () => void;
+  onSelect: (additive: boolean) => void;
   onRename: (name: string) => void;
   onMoveUp: () => void;
   onMoveDown: () => void;
@@ -42,7 +44,7 @@ const LayerItem: React.FC<{
 
   return (
     <div
-      onClick={onSelect}
+      onClick={(event) => onSelect(event.shiftKey)}
       className={cn(
         "group flex items-center gap-2 p-2 rounded-xl border transition-all cursor-pointer active:scale-[0.98]",
         isSelected ? "bg-[#aa4128]/[0.06] border-[#aa4128]/20 shadow-sm" : "border-transparent hover:bg-black/[0.02] dark:hover:bg-white/[0.02]"
@@ -118,11 +120,6 @@ export const Editor: React.FC = () => {
   const [slugSaving, setSlugSaving] = useState(false);
   const [isEditingName, setIsEditingName] = useState(false);
   const [activeTab, setActiveTab] = useState<SidebarTab>('style');
-  const [showGrid, setShowGrid] = useState(false);
-  const [guides, setGuides] = useState<Array<{ id: string; orientation: 'horizontal' | 'vertical'; position: number }>>([]);
-  const [showGuides, setShowGuides] = useState(true);
-  const [snapToGuides, setSnapToGuides] = useState(true);
-  const [draggingGuide, setDraggingGuide] = useState<{ id: string; orientation: 'horizontal' | 'vertical' } | null>(null);
   const [isPreview, setIsPreview] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -160,7 +157,7 @@ export const Editor: React.FC = () => {
   }, [isMobile]);
 
   const {
-    elements, selectedId, setSelectedId, canvasSize, setCanvasSize,
+    elements, selectedId, selectedIds, setSelectedId, setSelectedIds, canvasSize, setCanvasSize,
     backgroundColor, setBackgroundColor, backgroundImage, setBackgroundImage,
     addElement, updateElement, deleteElement, duplicateElement,
     moveElement, getSelectedElement, clearSelection, exportTemplate,
@@ -248,61 +245,57 @@ export const Editor: React.FC = () => {
     };
   }, [fitToScreen]);
 
-  const addGuide = useCallback((orientation: 'horizontal' | 'vertical') => {
-    const position = orientation === 'vertical' ? canvasSize.width / 2 : canvasSize.height / 2;
-    setGuides((current) => [...current, { id: `guide-${Date.now()}-${current.length}`, orientation, position }]);
-    setShowGuides(true);
-  }, [canvasSize]);
+  const handleSelectElement = useCallback((id: string | null, additive = false) => {
+    if (!id) { setSelectedId(null); return; }
+    if (!additive) { setSelectedId(id); return; }
+    const next = selectedIds.includes(id) ? selectedIds.filter((selected) => selected !== id) : [...selectedIds, id];
+    setSelectedIds(next);
+  }, [selectedIds, setSelectedId, setSelectedIds]);
 
-  const updateGuidePosition = useCallback((id: string, value: number) => {
-    setGuides((current) => current.map((guide) => guide.id === id
-      ? { ...guide, position: Math.max(0, Math.min(guide.orientation === 'vertical' ? canvasSize.width : canvasSize.height, Number.isFinite(value) ? value : 0)) }
-      : guide));
-  }, [canvasSize]);
+  const alignSelection = useCallback((action: 'left' | 'hcenter' | 'right' | 'top' | 'vcenter' | 'bottom' | 'distributeH' | 'distributeV') => {
+    const stageNode = stageRef.current;
+    if (!stageNode || selectedIds.length < 2) return;
+    const selected = selectedIds.map((id) => {
+      const element = elements.find((item) => item.id === id);
+      const node = stageNode.findOne(`#${id}`);
+      if (!element || !node) return null;
+      return { id, element, bounds: node.getClientRect({ relativeTo: stageNode }) };
+    }).filter(Boolean) as Array<{ id: string; element: CanvasElement; bounds: { x: number; y: number; width: number; height: number } }>;
+    if (selected.length < 2) return;
 
-  useEffect(() => {
-    if (!draggingGuide) return;
-    const handleMove = (event: PointerEvent) => {
-      const viewport = viewportRef.current;
-      if (!viewport) return;
-      const bounds = viewport.getBoundingClientRect();
-      const raw = draggingGuide.orientation === 'vertical'
-        ? (event.clientX - bounds.left - camera.x) / camera.z
-        : (event.clientY - bounds.top - camera.y) / camera.z;
-      updateGuidePosition(draggingGuide.id, raw);
-    };
-    const handleUp = () => setDraggingGuide(null);
-    window.addEventListener('pointermove', handleMove);
-    window.addEventListener('pointerup', handleUp);
-    window.addEventListener('pointercancel', handleUp);
-    return () => {
-      window.removeEventListener('pointermove', handleMove);
-      window.removeEventListener('pointerup', handleUp);
-      window.removeEventListener('pointercancel', handleUp);
-    };
-  }, [draggingGuide, camera, updateGuidePosition]);
+    if (action === 'distributeH' || action === 'distributeV') {
+      if (selected.length < 3) return;
+      const horizontal = action === 'distributeH';
+      const ordered = [...selected].sort((a, b) => horizontal ? a.bounds.x - b.bounds.x : a.bounds.y - b.bounds.y);
+      const first = ordered[0].bounds;
+      const last = ordered[ordered.length - 1].bounds;
+      const start = horizontal ? first.x : first.y;
+      const end = horizontal ? last.x + last.width : last.y + last.height;
+      const occupied = ordered.reduce((sum, item) => sum + (horizontal ? item.bounds.width : item.bounds.height), 0);
+      const gap = (end - start - occupied) / (ordered.length - 1);
+      let cursor = start;
+      ordered.forEach((item, index) => {
+        const size = horizontal ? item.bounds.width : item.bounds.height;
+        if (index > 0 && index < ordered.length - 1) {
+          const target = cursor + gap;
+          const delta = target - (horizontal ? item.bounds.x : item.bounds.y);
+          updateElement(item.id, horizontal ? { x: item.element.x + delta } : { y: item.element.y + delta });
+        }
+        cursor += size + gap;
+      });
+      return;
+    }
 
-  const snapElementToGuides = useCallback((element: CanvasElement, node: Konva.Node) => {
-    if (!snapToGuides || !showGuides || !guides.length) return;
-    const tolerance = 8 / camera.z;
-    const width = 'width' in element ? element.width : 'radius' in element ? element.radius * 2 : 0;
-    const height = 'height' in element ? element.height : 'radius' in element ? element.radius * 2 : (element.type === 'text' ? element.fontSize * 1.2 : 0);
-    let x = node.x();
-    let y = node.y();
-    let bestX = tolerance + 1;
-    let bestY = tolerance + 1;
-    guides.filter((guide) => guide.orientation === 'vertical').forEach((guide) => [-width / 2, 0, width / 2].forEach((offset) => {
-      const delta = guide.position - (x + offset);
-      if (Math.abs(delta) < Math.abs(bestX)) bestX = delta;
-    }));
-    guides.filter((guide) => guide.orientation === 'horizontal').forEach((guide) => [-height / 2, 0, height / 2].forEach((offset) => {
-      const delta = guide.position - (y + offset);
-      if (Math.abs(delta) < Math.abs(bestY)) bestY = delta;
-    }));
-    if (Math.abs(bestX) <= tolerance) x += bestX;
-    if (Math.abs(bestY) <= tolerance) y += bestY;
-    node.position({ x, y });
-  }, [snapToGuides, showGuides, guides, camera.z]);
+    const left = Math.min(...selected.map((item) => item.bounds.x));
+    const top = Math.min(...selected.map((item) => item.bounds.y));
+    const right = Math.max(...selected.map((item) => item.bounds.x + item.bounds.width));
+    const bottom = Math.max(...selected.map((item) => item.bounds.y + item.bounds.height));
+    selected.forEach((item) => {
+      const targetX = action === 'left' ? left : action === 'right' ? right - item.bounds.width : action === 'hcenter' ? (left + right) / 2 - item.bounds.width / 2 : item.bounds.x;
+      const targetY = action === 'top' ? top : action === 'bottom' ? bottom - item.bounds.height : action === 'vcenter' ? (top + bottom) / 2 - item.bounds.height / 2 : item.bounds.y;
+      updateElement(item.id, { x: item.element.x + targetX - item.bounds.x, y: item.element.y + targetY - item.bounds.y });
+    });
+  }, [selectedIds, elements, updateElement]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -310,7 +303,7 @@ export const Editor: React.FC = () => {
       const target = e.target as HTMLElement;
       const inInput = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement || target.isContentEditable;
       if (e.code === 'Delete' || e.code === 'Backspace') {
-        if (selectedId && !inInput) deleteElement(selectedId);
+        if (selectedIds.length && !inInput) selectedIds.forEach((id) => deleteElement(id));
       }
       // Undo: Ctrl/Cmd+Z
       if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ' && !e.shiftKey && !inInput) {
@@ -323,7 +316,7 @@ export const Editor: React.FC = () => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedId, deleteElement, undo, redo]);
+  }, [selectedIds, deleteElement, undo, redo]);
 
   const pendingPublishRef = useRef(false);
 
@@ -507,9 +500,9 @@ export const Editor: React.FC = () => {
           <EditorToolbarRow
             isPreview={isPreview}
             onAddElement={addElement}
-            hasSelection={!!selectedId}
+            hasSelection={selectedIds.length > 0}
             onPublish={handlePublish}
-            onDelete={() => { if (selectedId) deleteElement(selectedId); }}
+            onDelete={() => selectedIds.forEach((id) => deleteElement(id))}
             onDuplicate={() => { if (selectedId) duplicateElement(selectedId); }}
             onMoveUp={() => { if (selectedId) moveElement(selectedId, 'up'); }}
             onMoveDown={() => { if (selectedId) moveElement(selectedId, 'down'); }}
@@ -524,7 +517,7 @@ export const Editor: React.FC = () => {
           className="studio-viewport flex-1 relative bg-[#f1ece6] dark:bg-[#171412] overflow-hidden"
           style={{ touchAction: 'none', overscrollBehavior: 'none' }}
         >
-grid viewport removal          {(backgroundImage || elements.length > 0) && (
+          {(backgroundImage || elements.length > 0) && (
             <div
               id="void"
               style={{
@@ -542,20 +535,12 @@ grid viewport removal          {(backgroundImage || elements.length > 0) && (
               >
                 {backgroundImage && <img src={backgroundImage} className="absolute inset-0 w-full h-full object-cover pointer-events-none" alt="bg" />}
                 <CanvasStage
-                  elements={elements} selectedId={isPreview ? null : selectedId} onSelect={isPreview ? () => {} : setSelectedId}
+                  elements={elements} selectedId={isPreview ? null : selectedId} selectedIds={isPreview ? [] : selectedIds}
+                  onSelect={isPreview ? () => {} : handleSelectElement}
                   onUpdate={updateElement} canvasSize={canvasSize} backgroundColor={backgroundColor}
                   backgroundImage={backgroundImage} stageRef={stageRef} userImage={null} zoom={camera.z}
                   isPreview={isPreview}
-                  snapToGuides={snapToGuides && showGuides ? (element, node) => snapElementToGuides(element, node) : undefined}
                 />
-                {showGrid && <div className="absolute inset-0 pointer-events-none opacity-[0.12]" style={{ backgroundImage: 'linear-gradient(to right, var(--studio-muted) 1px, transparent 1px), linear-gradient(to bottom, var(--studio-muted) 1px, transparent 1px)', backgroundSize: '24px 24px' }} />}
-                {showGuides && guides.map((guide) => (
-                  <div key={guide.id} role="separator" aria-label={`${guide.orientation} guide at ${Math.round(guide.position)} pixels`}
-                    onPointerDown={(event) => { event.preventDefault(); event.stopPropagation(); setDraggingGuide({ id: guide.id, orientation: guide.orientation }); }}
-                    className={cn('absolute z-30 touch-none', guide.orientation === 'vertical' ? 'top-0 bottom-0 w-3 -ml-1.5 cursor-col-resize' : 'left-0 right-0 h-3 -mt-1.5 cursor-row-resize')}
-                    style={guide.orientation === 'vertical' ? { left: guide.position, background: 'linear-gradient(to right, transparent 5px, var(--studio-accent) 5px, var(--studio-accent) 6px, transparent 6px)' } : { top: guide.position, background: 'linear-gradient(to bottom, transparent 5px, var(--studio-accent) 5px, var(--studio-accent) 6px, transparent 6px)' }}
-                  />
-                ))}
               </div>
             </div>
           )}
@@ -584,19 +569,9 @@ grid viewport removal          {(backgroundImage || elements.length > 0) && (
             </div>
           )}
 
-          {/* Fixed artboard status — no canvas navigation controls. */}
-          <div className="absolute bottom-3 left-3 md:bottom-5 md:left-5 z-40 flex items-center gap-2 rounded-full border border-[var(--studio-border)] bg-[var(--studio-surface)]/90 px-3 py-1.5 text-[10px] font-semibold text-[var(--studio-muted)] shadow-sm backdrop-blur">
+          {/* Artboard dimensions */}
+          <div className="absolute bottom-3 left-3 md:bottom-5 md:left-5 z-40 rounded-full border border-[var(--studio-border)] bg-[var(--studio-surface)]/90 px-3 py-1.5 text-[10px] font-semibold text-[var(--studio-muted)] shadow-sm backdrop-blur">
             <span className="tabular-nums">{canvasSize.width} × {canvasSize.height}</span>
-            <span className="h-3 w-px bg-current/20" />
-            <button
-              type="button"
-              onClick={() => setShowGrid(!showGrid)}
-              aria-pressed={showGrid}
-              className={cn("inline-flex items-center gap-1.5 transition-colors", showGrid && "text-[var(--studio-accent)]")}
-            >
-              <Grid size={12} />
-              Grid
-            </button>
           </div>
 
         </div>
@@ -651,14 +626,25 @@ grid viewport removal          {(backgroundImage || elements.length > 0) && (
                 </div>
 
                 <div className="flex-1 overflow-y-auto px-5 pb-5 pt-3 overscroll-contain">
-                  {activeTab !== 'layers' && (
-                    <section className="mb-5 space-y-3 rounded-xl border border-[var(--studio-border)] p-3">
-                      <div className="flex items-center justify-between"><h3 className="text-[10px] font-bold uppercase tracking-[0.15em]">Canvas guides</h3><button type="button" onClick={() => setGuides([])} disabled={!guides.length} className="text-[10px] font-semibold text-[var(--studio-muted)] disabled:opacity-40">Clear all</button></div>
-                      <div className="flex gap-2"><button type="button" onClick={() => addGuide('vertical')} className="flex-1 rounded-lg border border-[var(--studio-border)] px-2 py-2 text-[10px] font-semibold hover:border-[var(--studio-accent)]">+ Vertical</button><button type="button" onClick={() => addGuide('horizontal')} className="flex-1 rounded-lg border border-[var(--studio-border)] px-2 py-2 text-[10px] font-semibold hover:border-[var(--studio-accent)]">+ Horizontal</button></div>
-                      <label className="flex items-center justify-between text-[11px]"><span>Show guides</span><input type="checkbox" checked={showGuides} onChange={(event) => setShowGuides(event.target.checked)} /></label>
-                      <label className="flex items-center justify-between text-[11px]"><span>Snap elements to guides</span><input type="checkbox" checked={snapToGuides} onChange={(event) => setSnapToGuides(event.target.checked)} disabled={!showGuides} /></label>
-                      <label className="flex items-center justify-between text-[11px]"><span>Show grid</span><input type="checkbox" checked={showGrid} onChange={(event) => setShowGrid(event.target.checked)} /></label>
-                      {guides.length > 0 ? <div className="space-y-2">{guides.map((guide, index) => <div key={guide.id} className="flex items-center gap-2"><span className="w-16 shrink-0 text-[10px] capitalize text-[var(--studio-muted)]">{guide.orientation} {index + 1}</span><input aria-label={`${guide.orientation} guide position`} type="number" min="0" max={guide.orientation === 'vertical' ? canvasSize.width : canvasSize.height} value={Math.round(guide.position)} onChange={(event) => updateGuidePosition(guide.id, Number(event.target.value))} className="min-w-0 flex-1 rounded-md border border-[var(--studio-border)] bg-[var(--studio-subtle)] px-2 py-1.5 text-[11px]" /><button type="button" onClick={() => setGuides((current) => current.filter((item) => item.id !== guide.id))} aria-label="Remove guide" className="px-1 text-[var(--studio-muted)] hover:text-red-500">×</button></div>)}</div> : <p className="text-[10px] text-[var(--studio-muted)]">Add guides to align elements on your canvas. Drag a guide line to reposition it.</p>}
+                  {activeTab !== 'layers' && selectedIds.length > 1 && (
+                    <section className="mb-5 space-y-3 border-b border-[var(--studio-border)] pb-4">
+                      <div className="flex items-center justify-between"><h3 className="text-[10px] font-bold uppercase tracking-[0.15em]">Alignment</h3><span className="text-[10px] text-[var(--studio-muted)]">{selectedIds.length} selected</span></div>
+                      <div className="grid grid-cols-6 gap-1.5">
+                        {([
+                          { action: 'left', label: 'Align left', Icon: AlignHorizontalJustifyStart },
+                          { action: 'hcenter', label: 'Align horizontal centre', Icon: AlignHorizontalJustifyCenter },
+                          { action: 'right', label: 'Align right', Icon: AlignHorizontalJustifyEnd },
+                          { action: 'top', label: 'Align top', Icon: AlignVerticalJustifyStart },
+                          { action: 'vcenter', label: 'Align vertical centre', Icon: AlignVerticalJustifyCenter },
+                          { action: 'bottom', label: 'Align bottom', Icon: AlignVerticalJustifyEnd },
+                        ] as const).map(({ action, label, Icon }) => (
+                          <button key={action} type="button" title={label} aria-label={label} onClick={() => alignSelection(action)} className="flex h-9 items-center justify-center rounded-lg border border-[var(--studio-border)] text-[var(--studio-muted)] transition-colors hover:border-[var(--studio-accent)] hover:bg-[var(--studio-accent-soft)] hover:text-[var(--studio-accent)]"><Icon size={15} strokeWidth={1.8} /></button>
+                        ))}
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <button type="button" disabled={selectedIds.length < 3} onClick={() => alignSelection('distributeH')} className="flex items-center justify-center gap-2 rounded-lg border border-[var(--studio-border)] px-2 py-2 text-[10px] font-semibold text-[var(--studio-muted)] hover:border-[var(--studio-accent)] hover:text-[var(--studio-accent)] disabled:opacity-35"><AlignHorizontalDistributeCenter size={14} /> Distribute horizontally</button>
+                        <button type="button" disabled={selectedIds.length < 3} onClick={() => alignSelection('distributeV')} className="flex items-center justify-center gap-2 rounded-lg border border-[var(--studio-border)] px-2 py-2 text-[10px] font-semibold text-[var(--studio-muted)] hover:border-[var(--studio-accent)] hover:text-[var(--studio-accent)] disabled:opacity-35"><AlignVerticalDistributeCenter size={14} /> Distribute vertically</button>
+                      </div>
                     </section>
                   )}
                   {activeTab !== 'layers' ? (
@@ -791,8 +777,8 @@ grid viewport removal          {(backgroundImage || elements.length > 0) && (
                           <LayerItem
                             key={el.id}
                             el={el}
-                            isSelected={selectedId === el.id}
-                            onSelect={() => setSelectedId(el.id)}
+                            isSelected={selectedIds.includes(el.id)}
+                            onSelect={(additive) => handleSelectElement(el.id, additive)}
                             onRename={(name) => updateElement(el.id, { name: name || undefined } as any)}
                             onMoveUp={() => moveElement(el.id, 'up')}
                             onMoveDown={() => moveElement(el.id, 'down')}
