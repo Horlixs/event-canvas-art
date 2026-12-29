@@ -228,7 +228,7 @@ export const PropertiesPanel = ({ element, onUpdate, onClose, activeSection = 's
   };
 
   return (
-    <div className="h-full flex flex-col text-[#28211e] dark:text-[#faf0e5]">
+    <div className="studio-properties-panel h-full flex flex-col text-[#28211e] dark:text-[#faf0e5]">
       {/* Header */}
       <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#e7dfd6] dark:border-[#40332d]">
         <div className="flex items-center gap-2 min-w-0 flex-1">
