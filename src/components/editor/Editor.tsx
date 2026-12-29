@@ -608,11 +608,11 @@ export const Editor: React.FC = () => {
                 <div className="px-5 pt-5 pb-4 shrink-0">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#aa4128] dark:text-[#ffad91]">Inspector</p>
                   <div className="mt-1 flex items-center justify-between gap-3">
-                    <h2 className="text-[16px] font-semibold tracking-tight">{activeTab === 'layers' ? 'Layers' : activeTab === 'text' ? 'Text' : selectedElement ? 'Style & layout' : 'Canvas settings'}</h2>
-                    {selectedElement && <span className="max-w-[120px] truncate rounded-full bg-[#fae8dc] dark:bg-[#422920] px-2 py-1 text-[9px] font-semibold uppercase tracking-wider text-[#963820] dark:text-[#ffad91]">{selectedElement.type}</span>}
+                    <h2 className="text-[16px] font-semibold tracking-tight">{activeTab === 'layers' ? 'Layers' : activeTab === 'text' ? 'Text' : selectedIds.length > 1 ? 'Selection' : selectedElement ? 'Style & layout' : 'Canvas settings'}</h2>
+                    {selectedElement && selectedIds.length === 1 && <span className="max-w-[120px] truncate rounded-full bg-[#fae8dc] dark:bg-[#422920] px-2 py-1 text-[9px] font-semibold uppercase tracking-wider text-[#963820] dark:text-[#ffad91]">{selectedElement.type}</span>}
                   </div>
                   <p className="mt-1 text-[11px] leading-relaxed text-[#635a54] dark:text-[#d0bdb0]">
-                    {activeTab === 'layers' ? 'Select, rename and organise every element.' : activeTab === 'text' ? 'Edit copy, typography and text formatting.' : selectedElement ? 'Adjust dimensions, placement and appearance.' : 'Configure the artboard and its background.'}
+                    {selectedIds.length > 1 ? 'Align and distribute the selected elements.' : activeTab === 'layers' ? 'Select, rename and organise every element.' : activeTab === 'text' ? 'Edit copy, typography and text formatting.' : selectedElement ? 'Adjust dimensions, placement and appearance.' : 'Configure the artboard and its background.'}
                   </p>
                 </div>
                 <div className="mx-5 mb-2 flex items-center gap-5 border-b border-[#e7dfd6] dark:border-[#40332d] shrink-0">
@@ -626,7 +626,7 @@ export const Editor: React.FC = () => {
                 </div>
 
                 <div className="flex-1 overflow-y-auto px-5 pb-5 pt-3 overscroll-contain">
-                  {activeTab !== 'layers' && selectedIds.length > 1 && (
+                  {selectedIds.length > 1 && (
                     <section className="mb-5 space-y-3 border-b border-[var(--studio-border)] pb-4">
                       <div className="flex items-center justify-between"><h3 className="text-[10px] font-bold uppercase tracking-[0.15em]">Alignment</h3><span className="text-[10px] text-[var(--studio-muted)]">{selectedIds.length} selected</span></div>
                       <div className="grid grid-cols-6 gap-1.5">
