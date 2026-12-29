@@ -254,14 +254,14 @@ export const Editor: React.FC = () => {
 
   const alignSelection = useCallback((action: 'left' | 'hcenter' | 'right' | 'top' | 'vcenter' | 'bottom' | 'distributeH' | 'distributeV') => {
     const stageNode = stageRef.current;
-    if (!stageNode || selectedIds.length < 2) return;
+    if (!stageNode || selectedIds.length < 1) return;
     const selected = selectedIds.map((id) => {
       const element = elements.find((item) => item.id === id);
       const node = stageNode.findOne(`#${id}`);
       if (!element || !node) return null;
       return { id, element, bounds: node.getClientRect({ relativeTo: stageNode }) };
     }).filter(Boolean) as Array<{ id: string; element: CanvasElement; bounds: { x: number; y: number; width: number; height: number } }>;
-    if (selected.length < 2) return;
+    if (selected.length < 1) return;
 
     if (action === 'distributeH' || action === 'distributeV') {
       if (selected.length < 3) return;
@@ -286,16 +286,18 @@ export const Editor: React.FC = () => {
       return;
     }
 
-    const left = Math.min(...selected.map((item) => item.bounds.x));
-    const top = Math.min(...selected.map((item) => item.bounds.y));
-    const right = Math.max(...selected.map((item) => item.bounds.x + item.bounds.width));
-    const bottom = Math.max(...selected.map((item) => item.bounds.y + item.bounds.height));
+    // A single selection aligns to the artboard (the uploaded background frame),
+    // while a multi-selection aligns to the combined visual bounds of its members.
+    const left = selected.length === 1 ? 0 : Math.min(...selected.map((item) => item.bounds.x));
+    const top = selected.length === 1 ? 0 : Math.min(...selected.map((item) => item.bounds.y));
+    const right = selected.length === 1 ? canvasSize.width : Math.max(...selected.map((item) => item.bounds.x + item.bounds.width));
+    const bottom = selected.length === 1 ? canvasSize.height : Math.max(...selected.map((item) => item.bounds.y + item.bounds.height));
     selected.forEach((item) => {
       const targetX = action === 'left' ? left : action === 'right' ? right - item.bounds.width : action === 'hcenter' ? (left + right) / 2 - item.bounds.width / 2 : item.bounds.x;
       const targetY = action === 'top' ? top : action === 'bottom' ? bottom - item.bounds.height : action === 'vcenter' ? (top + bottom) / 2 - item.bounds.height / 2 : item.bounds.y;
       updateElement(item.id, { x: item.element.x + targetX - item.bounds.x, y: item.element.y + targetY - item.bounds.y });
     });
-  }, [selectedIds, elements, updateElement]);
+  }, [selectedIds, elements, canvasSize, updateElement]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -612,7 +614,7 @@ export const Editor: React.FC = () => {
                     {selectedElement && selectedIds.length === 1 && <span className="max-w-[120px] truncate rounded-full bg-[#fae8dc] dark:bg-[#422920] px-2 py-1 text-[9px] font-semibold uppercase tracking-wider text-[#963820] dark:text-[#ffad91]">{selectedElement.type}</span>}
                   </div>
                   <p className="mt-1 text-[11px] leading-relaxed text-[#635a54] dark:text-[#d0bdb0]">
-                    {selectedIds.length > 1 ? 'Align and distribute the selected elements.' : activeTab === 'layers' ? 'Select, rename and organise every element.' : activeTab === 'text' ? 'Edit copy, typography and text formatting.' : selectedElement ? 'Adjust dimensions, placement and appearance.' : 'Configure the artboard and its background.'}
+                    {selectedIds.length > 1 ? 'Align and distribute the selected elements.' : selectedIds.length === 1 ? 'Align this element to the artboard or adjust its appearance.' : activeTab === 'layers' ? 'Select, rename and organise every element.' : activeTab === 'text' ? 'Edit copy, typography and text formatting.' : 'Configure the artboard and its background.'}
                   </p>
                 </div>
                 <div className="mx-5 mb-2 flex items-center gap-5 border-b border-[#e7dfd6] dark:border-[#40332d] shrink-0">
@@ -626,7 +628,7 @@ export const Editor: React.FC = () => {
                 </div>
 
                 <div className="flex-1 overflow-y-auto px-5 pb-5 pt-3 overscroll-contain">
-                  {selectedIds.length > 1 && (
+                  {selectedIds.length > 0 && (
                     <section className="mb-5 space-y-3 border-b border-[var(--studio-border)] pb-4">
                       <div className="flex items-center justify-between"><h3 className="text-[10px] font-bold uppercase tracking-[0.15em]">Alignment</h3><span className="text-[10px] text-[var(--studio-muted)]">{selectedIds.length} selected</span></div>
                       <div className="grid grid-cols-6 gap-1.5">
