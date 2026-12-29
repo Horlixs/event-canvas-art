@@ -307,7 +307,7 @@ const Homepage = () => {
             </div>
           </div>
           <div className="flex flex-col gap-3 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between"><p>© {new Date().getFullYear()} Dummmy. All rights reserved.</p><p>Made for bringing people together.</p></div>
-          <div className="overflow-hidden pt-10"><p aria-hidden="true" className="select-none whitespace-nowrap font-sans text-[clamp(4.5rem,13vw,10rem)] font-bold font-medium leading-[.72] tracking-[-.085em] text-ink opacity-[0.055]">Dummmy</p></div>
+          <div className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden pt-10"><p aria-hidden="true" className="w-full select-none whitespace-nowrap text-center font-sans text-[22vw] font-extrabold leading-[.78] tracking-[-.07em] text-ink opacity-[0.055]">Dummmy</p></div>
         </div>
       </footer>
     </main>
