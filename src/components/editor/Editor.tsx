@@ -552,8 +552,8 @@ grid viewport removal          {(backgroundImage || elements.length > 0) && (
                 {showGuides && guides.map((guide) => (
                   <div key={guide.id} role="separator" aria-label={`${guide.orientation} guide at ${Math.round(guide.position)} pixels`}
                     onPointerDown={(event) => { event.preventDefault(); event.stopPropagation(); setDraggingGuide({ id: guide.id, orientation: guide.orientation }); }}
-                    className={cn('absolute z-30 touch-none', guide.orientation === 'vertical' ? 'top-0 bottom-0 w-px cursor-col-resize' : 'left-0 right-0 h-px cursor-row-resize')}
-                    style={guide.orientation === 'vertical' ? { left: guide.position, background: 'var(--studio-accent)', boxShadow: '0 0 0 1px color-mix(in srgb, var(--studio-accent) 18%, transparent)' } : { top: guide.position, background: 'var(--studio-accent)', boxShadow: '0 0 0 1px color-mix(in srgb, var(--studio-accent) 18%, transparent)' }}
+                    className={cn('absolute z-30 touch-none', guide.orientation === 'vertical' ? 'top-0 bottom-0 w-3 -ml-1.5 cursor-col-resize' : 'left-0 right-0 h-3 -mt-1.5 cursor-row-resize')}
+                    style={guide.orientation === 'vertical' ? { left: guide.position, background: 'linear-gradient(to right, transparent 5px, var(--studio-accent) 5px, var(--studio-accent) 6px, transparent 6px)' } : { top: guide.position, background: 'linear-gradient(to bottom, transparent 5px, var(--studio-accent) 5px, var(--studio-accent) 6px, transparent 6px)' }}
                   />
                 ))}
               </div>
