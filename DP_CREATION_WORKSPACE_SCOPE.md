@@ -18,6 +18,8 @@ The `/dp/:slug` published-design generator is a separate experience. It is not b
 - Reduce visual fragmentation: avoid unrelated card treatments, duplicated headers, inconsistent control styles, and arbitrary spacing.
 - Preserve deliberate whitespace and a restrained scale; do not enlarge the interface to fill space.
 - Keep the canvas visually dominant while making its tools easy to locate.
+- Recreate the fixed, centered artboard presentation from `Horlixs/FigmaDummmy` `/#editor`: preserve the design's aspect ratio and scale it to fit the available workspace.
+- The artboard must remain fixed in the workspace. Remove canvas panning, pinch/scroll zoom, wheel zoom, and canvas scrolling; do not add scrollbars to the canvas area.
 - Ensure the layout works as a unified experience on desktop and mobile, with intentional mobile inspector behaviour.
 - Respect the existing light/dark theme system.
 
@@ -25,7 +27,7 @@ The `/dp/:slug` published-design generator is a separate experience. It is not b
 - Canvas dimensions and uploaded background/frame image behaviour.
 - Adding, selecting, editing, resizing, moving, duplicating, reordering, and deleting canvas elements.
 - Text formatting, image handling, placeholders, layers, and properties controls.
-- Selection transformer, canvas zoom, fit-to-screen, pan, grid, preview, and keyboard shortcuts.
+- Selection transformer, fixed responsive canvas fit, grid, preview, and keyboard shortcuts. No canvas pan, zoom, or scroll interactions.
 - Autosaved/local editor state, undo/redo, and loading an existing design by slug.
 - Authentication gating, publish/update/publish-as-new flows, visibility settings, optional event name and registration link.
 - Original and custom DP URLs, URL editing, publish success, and existing Supabase/template persistence.
