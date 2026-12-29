@@ -536,44 +536,89 @@ This is a focused application-continuity and loading-behaviour repair. Preserve 
 
 ### Product direction
 
-Dummmy is evolving from an event-design and template-publishing product into an event creation, discovery, registration, ticketing, and attendee-management platform. This expansion must extend the current product; it must not replace or break the existing design editor, generator, template gallery, published designs, authentication, or user dashboard.
+Dummmy is an event management platform. Event creation, publishing, discovery, registration, ticketing, attendee management, check-in, and event oversight form the primary product experience. The Creative Studio, DP creation, and design templates are integrated supporting capabilities that remain optional and independently usable.
 
-The event platform is a distinct product domain from design templates. A template may be used as an event's visual asset or starting point, but a template is not itself an event, ticket, registration, or attendee record.
+The event platform is a distinct product domain from design templates. A template or published DP may optionally be used as an event's visual asset or starting point, but it is not itself an event, ticket, registration, order, payment, or attendee record. Neither event management nor DP creation may require the other, and neither should require a separately created organisation.
 
-### Existing foundation and constraints
+### Existing application boundaries and constraints
 
-The current live application and database audit establishes the following baseline:
+- The current frontend routes are `/`, `/signin`, `/signup`, `/forgot-password`, `/reset-password`, `/create`, `/edit/:slug`, `/dashboard`, `/admin`, `/explore`, `/dp/:slug`, and `/template/:slug`.
+- The current `/dashboard` is the user's template/design dashboard. `/explore` is the public template/design gallery. Neither is an event-management dashboard or event-discovery page.
+- No event-specific frontend routes, event data-access layer, ticketing UI, registration flow, attendee management UI, or check-in UI were found in the inspected application tree. Event management is not yet implemented as a user-facing product capability.
+- Existing template records include fields such as `event_name` and `registration_link`. These must not be repurposed as the event data model.
+- Preserve the existing design editor, generator, template gallery, published designs, authentication, and template dashboard while adding event-specific experiences separately.
 
-- The live public schema currently contains `templates`, `profiles`, and `auth_identity_unlink_audit`.
-- The live schema has no dedicated event, ticket type, order, payment, registration, attendee, refund, or check-in tables.
-- Existing template records contain fields such as `event_name` and `registration_link`; these must not be repurposed as the event data model.
-- Existing Explore, Template Detail, Published Design, and user Dashboard routes have existing template/design responsibilities. Preserve them and add event-specific experiences separately.
-- The repository contains historical SQL migration files, but the connected Supabase project currently reports no migration history. The live schema also contains an audit table without a corresponding migration in the repository. This is schema/migration drift and must be reconciled before any new schema migration is applied.
-- Existing access-control policies require review before exposing additional personal or event data. In particular, profile reads are currently available to all authenticated users, and template visibility must explicitly respect private-template settings.
+### Read-only backend audit snapshot — 30 December 2026
 
-Do not infer that an empty migration-history response means the live database is empty or safe to rebuild. Do not replay existing migration files against the live project without a verified baseline and a reviewed reconciliation plan.
+This snapshot reflects a read-only inspection of the connected Supabase project `Dummy` (`ugwrndjpzzfgmklijdjy`) and branch `feat/design-mode-ui-refresh`. Counts are point-in-time observations, not application guarantees.
 
-### Read-only backend audit snapshot
+**Live public schema**
 
-The following findings were confirmed against the connected Supabase project during the initial Stage 0 review. They are recorded here to prevent future implementation from assuming the repository and live database are already in sync.
+The live public schema contains five application tables:
 
-**Schema and migration tracking**
-- Live public tables: `templates`, `profiles`, and `auth_identity_unlink_audit`.
-- Live event/ticketing tables: none.
-- Repository migration files present at the time of review: four SQL files under `supabase/migrations/`.
-- Supabase migration listing: empty. No migration-tracking tables were found in the inspected `supabase_migrations` or `supabase_internal` schemas.
-- `auth_identity_unlink_audit` exists live but has no matching migration file in the repository.
-- No public views or Storage buckets were found in the inspected project.
-- Existing functions and triggers include auth/profile creation, identity-provider restrictions, template ownership, template timestamps, admin checks, template trash/restore/purge, and template-stat updates. These are part of the existing application contract and must not be recreated or removed casually.
+- `templates` — existing design/template data.
+- `profiles` — account profile data, including email and username.
+- `auth_identity_unlink_audit` — identity unlink audit records.
+- `organizers` — organiser identity, display name, unique slug, and timestamps. Its primary key references `auth.users(id)`.
+- `events` — event identity and configuration. Its `organizer_id` references `organizers(id)`.
 
-**Access-control findings requiring remediation design**
-- `profiles` has an authenticated SELECT policy with an unrestricted `USING (true)` condition. The table includes email addresses. Before tightening this policy, inspect every profile lookup in the application and replace any legitimate cross-user display need with a minimal, non-sensitive profile projection or a narrowly authorised server-side path.
-- `templates` has a public SELECT policy that permits every non-deleted row but does not include `is_private = false`. The application gallery filters private templates in its query, but client-side filtering is not an access-control boundary. A known private template slug may therefore remain readable through the Data API.
-- Several template policies overlap. PostgreSQL combines permissive policies with OR, so retaining a restrictive policy does not neutralise a broader permissive policy. The complete policy set must be reviewed together.
-- `auth_identity_unlink_audit` has RLS enabled but also has broad table grants and multiple overlapping policies. Its intended write/read actors and JWT claim assumptions need verification.
-- Multiple public-schema functions are SECURITY DEFINER. Their function bodies, search paths, execution grants, caller checks, and intended public exposure must be reviewed individually. In particular, account-provider lookup and template-stat mutation endpoints deserve an abuse/privacy review before being treated as safe public APIs.
+The live `organizers` table contained one row and the `events` table contained two rows at the time of inspection; both events were drafts. These records prove that some database groundwork exists, not that event management is implemented in the frontend.
 
-These are audit findings, not permission to modify production. Before remediation, map each affected policy/function to its actual application call sites, prepare a reversible migration, test the expected anonymous/owner/other-user/admin access matrix, and verify the result against the live schema.
+The current `events` table includes:
+- Identity and ownership: `id`, `organizer_id`, `slug`, optional `custom_slug`.
+- Content: `title`, optional `summary`, `description`, `category`, and `cover_image_url`.
+- Lifecycle and discovery: `status` (`draft`, `published`, `paused`, `cancelled`, `archived`), `visibility` (`public`, `unlisted`, `invite_only`), and `published_at`.
+- Schedule: `starts_at`, `ends_at`, and `timezone` (default `Africa/Lagos`).
+- Location: `location_type` (`in_person`, `online`, `hybrid`), `venue_name`, `venue_address`, `city`, and `country_code`.
+- Audit timestamps: `created_at`, `updated_at`.
+
+The live event schema has useful constraints and indexes for title/summary lengths, date ordering, allowed lifecycle and visibility values, location types, slug format and uniqueness, organiser event listing, public discovery, and custom route slug uniqueness. A trigger updates timestamps; an event route-slug trigger prevents collisions between generated and custom slugs.
+
+No ticket-type, inventory, registration, attendee, order, payment, refund, issued-ticket, or check-in tables were found. No public views were found in the inspected schemas.
+
+**Storage**
+
+- A public Storage bucket named `event-covers` exists.
+- Its configured maximum file size is 5 MiB; allowed MIME types are JPEG, PNG, WebP, and AVIF.
+- Authenticated Storage object policies constrain upload/update/delete/read operations to a path containing the caller's user ID and an event ID owned by that user.
+- Because the bucket is configured as public, object retrieval through its public URL is publicly accessible by design; the object SELECT policy is not a privacy boundary for public-bucket downloads. Confirm that public cover images are the intended asset type before relying on this configuration.
+- The Storage policies expect an event row to exist before the cover object is uploaded. Event creation and upload sequencing must respect that dependency.
+
+**Grants and row-level security**
+
+- RLS is enabled on the inspected application tables.
+- `events` and `organizers` currently grant browser-facing `SELECT` to `anon` and `authenticated`, but no browser-facing `INSERT` or `UPDATE` grants were present. Owner/admin write policies exist, but RLS policies do not grant SQL privileges; client-side event creation/editing is therefore not ready through the Data API.
+- Event reads are permitted to the owning organiser/admin and to the public for published events with public visibility. Organiser reads are similarly restricted to the owner/admin or organisers with a published public event.
+- The organiser and event insert/update policies compare ownership with `auth.uid()`. The organiser primary key defaults to `auth.uid()`, which is consistent with a one-organiser-profile-per-user foundation. Confirm that this remains the intended ownership model before expanding it to teams or staff.
+- The current profile SELECT policy is owner/admin scoped, not the unrestricted `USING (true)` policy described in an earlier audit snapshot. `src/pages/AdminDashboard.tsx` reads the profile list for admin user statistics; any future policy change must preserve that explicitly authorised admin use without exposing email addresses to ordinary users.
+- The current template SELECT policy excludes private and soft-deleted templates from public reads while allowing owner/admin access. An earlier broad public-read policy was removed by `202612130001_secure_template_visibility_and_trash_purge.sql`. Do not reintroduce it.
+- Template policies still include overlapping owner/admin and legacy owner policies. PostgreSQL combines permissive policies with OR, so review the complete set when changing them.
+- `auth_identity_unlink_audit` has multiple overlapping policies and broad table grants, including grants to `anon`. Its RLS policies are role-scoped, but the grants and complete policy set still require a least-privilege review.
+- The current `events` and `organizers` browser roles have only SELECT grants. The `templates` and audit table have broader browser-role grants than their intended application operations appear to require. Treat grants and RLS as separate controls and review both.
+- Existing SECURITY DEFINER functions include auth identity/provider helpers, admin checks, template-stat mutation, template trash/restore/purge, and profile creation. Their bodies, search paths, execute grants, caller checks, and public exposure must be assessed individually before changing or reusing them.
+
+**Repository migration and type drift**
+
+- Four SQL migration files exist in `supabase/migrations/`: the initial template/auth migration, profile-table migration, template trash/admin migration, and template visibility/trash-purge security migration.
+- The connected Supabase project currently reports an empty migration listing. This does not mean the database is empty or safe to rebuild.
+- The repository has no migration that creates the live `organizers` table, `events` table, event-specific route-slug function/trigger, or `event-covers` bucket and policies.
+- `auth_identity_unlink_audit` also has no matching repository migration.
+- The generated `src/integrations/supabase/types.ts` describes `templates`, `profiles`, and `auth_identity_unlink_audit`, but omits the live `organizers` and `events` tables.
+- The origin, intended owner, and deployment history of the live event/organiser objects and event Storage setup are not established by the inspected repository migrations. This remains unresolved and must not be guessed.
+- Do not replay repository migrations, mark migrations as applied, drop/recreate live objects, regenerate types from an assumed schema, or mutate production until a reviewed reconciliation plan exists.
+
+**Audit limitations and outstanding verification**
+
+This was a read-only catalogue and policy/grant inspection, not a complete security certification. Before Stage 0 can be closed, inspect all relevant function definitions and execute privileges, schema-level grants and Data API exposure, complete constraint/index definitions, auth-trigger provenance, Storage bucket/object behaviour, and the exact application call sites for any affected RPCs. Establish whether live event objects originated from a Supabase dashboard/manual SQL, another branch, or another deployment source using available project/repository history. If provenance cannot be recovered, record that uncertainty and prepare a baseline from the verified live state without pretending it is historical migration truth.
+
+### Access-control findings requiring remediation design
+
+- Keep profile email data restricted to the owner and explicitly authorised platform administration. The admin dashboard's profile listing must be accounted for in any access redesign.
+- Preserve the current private-template and soft-delete visibility boundary; verify it with anonymous, owner, other-user, and admin test cases.
+- Remove unnecessary browser-role table privileges, especially on `auth_identity_unlink_audit`, only after mapping the application's actual call sites and preparing a reversible, tested change.
+- Ensure every new event-domain table has RLS enabled, explicit least-privilege SQL grants, and owner/attendee/admin access rules designed before exposure through the Data API.
+- Review SECURITY DEFINER functions individually; do not assume that an RLS policy protects a function that bypasses RLS.
+- Public event details and public cover imagery must be separated from private attendee contact, payment, and operational data.
 
 ### Foundational product domains
 
