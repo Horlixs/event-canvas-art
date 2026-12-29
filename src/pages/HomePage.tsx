@@ -23,7 +23,7 @@ const SectionWrapper = ({ children, className = "" }: { children: React.ReactNod
   </motion.section>
 );
 
-const container = "mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12";
+const container = "mx-auto w-full max-w-[1240px] px-5 sm:px-7 lg:px-10";
 const Homepage = () => {
   const { user, signOut } = useAuth();
   const [profileOpen, setProfileOpen] = useState(false);
@@ -65,10 +65,10 @@ const Homepage = () => {
     <main className="min-h-screen overflow-hidden bg-paper text-ink selection:bg-brand-tint selection:text-ink">
       <header className="sticky top-0 z-[100] border-b border-line bg-paper backdrop-blur-xl">
         <div className={container}>
-          <div className="flex h-[76px] items-center justify-between gap-5">
+          <div className="flex h-[68px] items-center justify-between gap-5">
             <Link to="/" className="inline-flex shrink-0 items-center gap-2.5" aria-label="Dummmy home">
               <img src="/favicon.ico" alt="" className="h-8 w-8 rounded-lg object-cover" />
-              <span className="font-display text-[27px] font-semibold tracking-[-0.045em]">Dummmy<span className="text-primary">.</span></span>
+              <span className="font-sans text-[23px] font-bold tracking-[-0.045em]">Dummmy<span className="text-primary">.</span></span>
             </Link>
 
             <nav className="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
@@ -130,42 +130,42 @@ const Homepage = () => {
 
       <section className="relative">
         <div className="pointer-events-none absolute -right-48 top-0 h-[620px] w-[620px] rounded-full bg-brand-tint opacity-60 blur-3xl dark:opacity-20"/>
-        <div className={container + " relative grid min-h-[660px] items-center gap-14 py-20 lg:grid-cols-[1.02fr_.98fr] lg:gap-10 lg:py-24"}>
-          <div className="relative z-10 max-w-[650px]">
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[.13em] text-muted-foreground">
+        <div className={container + " relative grid min-h-[560px] items-center gap-10 py-16 lg:grid-cols-[1.02fr_.98fr] lg:gap-9 lg:py-20"}>
+          <div className="relative z-10 max-w-[520px]">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[.13em] text-muted-foreground">
               <span className="h-1.5 w-1.5 rounded-full bg-primary"/> Plan better. Bring people together.
             </div>
-            <h1 className="max-w-[680px] font-display text-[clamp(3.5rem,7vw,6.4rem)] font-medium leading-[.94] tracking-[-.055em]">
+            <h1 className="max-w-[680px] font-display text-[clamp(2.8rem,5.2vw,4.65rem)] font-medium leading-[.94] tracking-[-.055em]">
               Every great event starts <span className="italic text-primary">with a plan.</span>
             </h1>
-            <p className="mt-8 max-w-[540px] text-base leading-[1.85] text-muted-foreground sm:text-lg">
+            <p className="mt-6 max-w-[510px] text-[15px] leading-7 text-muted-foreground sm:text-base">
               Create your event, bring your audience together, manage registrations and tickets, and stay on top of every detail — all in one place.
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link to="/signup"><Button className="h-12 rounded-full px-6 text-sm">Start planning an event <ArrowRight size={16}/></Button></Link>
               <Link to="/explore" className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line bg-surface px-6 text-sm font-medium transition-colors hover:bg-soft">Explore designs <Compass size={16}/></Link>
             </div>
-            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6 text-xs text-muted-foreground">
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-2"><CheckCircle2 size={15} className="text-primary"/> Event creation & publishing</span>
               <span className="inline-flex items-center gap-2"><CheckCircle2 size={15} className="text-primary"/> Registration & ticketing</span>
               <span className="inline-flex items-center gap-2"><CheckCircle2 size={15} className="text-primary"/> Attendee management</span>
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[590px] lg:ml-auto">
+          <div className="relative mx-auto w-full max-w-[520px] lg:ml-auto">
             <div className="absolute -left-5 top-12 h-28 w-28 rounded-full border border-primary/20"/>
             <div className="absolute -right-6 bottom-8 h-36 w-36 rounded-full bg-brand-tint opacity-70 blur-2xl"/>
-            <div className="relative rounded-[30px] border border-line bg-surface p-3 shadow-panel sm:p-4">
+            <div className="relative rounded-[24px] border border-line bg-surface p-3 shadow-panel">
               <div className="flex items-center justify-between border-b border-line px-3 pb-4 pt-2">
-                <div><p className="text-[10px] font-semibold uppercase tracking-[.16em] text-muted-foreground">Dummmy / Workspace</p><p className="mt-1 font-display text-xl font-medium">Your event, in view.</p></div>
+                <div><p className="text-[10px] font-semibold uppercase tracking-[.16em] text-muted-foreground">Dummmy / Workspace</p><p className="mt-1 font-sans text-base font-semibold">Your event, in view.</p></div>
                 <span className="rounded-full bg-brand-tint px-3 py-1.5 text-[10px] font-semibold text-primary">EVENT OVERVIEW</span>
               </div>
               <div className="p-2 pt-4 sm:p-3">
-                <div className="relative overflow-hidden rounded-2xl bg-[#3d3029] p-6 text-[#fff8ef] sm:p-7">
+                <div className="relative overflow-hidden rounded-2xl bg-[#3d3029] p-5 text-[#fff8ef] sm:p-6">
                   <div className="absolute inset-0 opacity-30" style={{backgroundImage:"radial-gradient(circle at 80% 15%, #d58a65 0, transparent 34%), linear-gradient(135deg, #3d3029, #211b18)"}}/>
                   <div className="relative">
                     <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.18em] text-[#f3c5aa]"><CalendarDays size={14}/> Event workspace</div>
-                    <p className="mt-8 max-w-[340px] font-display text-4xl leading-[.98] tracking-[-.035em] sm:text-[48px]">Make room for something memorable.</p>
+                    <p className="mt-6 max-w-[320px] font-sans text-[28px] font-semibold leading-[1.05] tracking-[-.035em] sm:text-[34px]">Make room for something memorable.</p>
                     <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-white/75"><span className="inline-flex items-center gap-1.5"><MapPin size={13}/> Your venue</span><span>·</span><span className="inline-flex items-center gap-1.5"><Clock3 size={13}/> Your schedule</span></div>
                   </div>
                   <div className="absolute -bottom-12 -right-6 h-40 w-40 rounded-full border border-white/15"/>
@@ -175,7 +175,7 @@ const Homepage = () => {
                     {icon:Ticket,label:"Tickets",detail:"Set admission"},
                     {icon:UsersRound,label:"Attendees",detail:"Know your guests"},
                     {icon:QrCode,label:"Check-in",detail:"Welcome with ease"},
-                  ].map(({icon:Icon,label,detail})=><div key={label} className="rounded-xl border border-line bg-paper p-3"><div className="mb-4 grid h-8 w-8 place-items-center rounded-lg bg-brand-tint text-primary"><Icon size={16}/></div><p className="text-xs font-semibold">{label}</p><p className="mt-1 text-[10px] leading-snug text-muted-foreground">{detail}</p></div>)}
+                  ].map(({icon:Icon,label,detail})=><div key={label} className="rounded-xl border border-line bg-paper p-3"><div className="mb-3 grid h-8 w-8 place-items-center rounded-lg bg-brand-tint text-primary"><Icon size={16}/></div><p className="text-xs font-semibold">{label}</p><p className="mt-1 text-[10px] leading-snug text-muted-foreground">{detail}</p></div>)}
                 </div>
                 <div className="flex items-center justify-between rounded-xl bg-soft px-4 py-3">
                   <div className="flex items-center gap-2.5"><div className="grid h-8 w-8 place-items-center rounded-full bg-surface text-primary"><Check size={15}/></div><div><p className="text-xs font-semibold">All the moving parts, together</p><p className="mt-0.5 text-[10px] text-muted-foreground">From planning through event day</p></div></div>
@@ -192,7 +192,7 @@ const Homepage = () => {
       </section>
 
       <div className="border-y border-line bg-surface">
-        <div className={container + " grid gap-5 py-6 sm:grid-cols-3 sm:gap-8"}>
+        <div className={container + " grid gap-5 py-5 sm:grid-cols-3 sm:gap-7"}>
           {[
             {icon:CalendarDays,title:"Plan with clarity",copy:"Set up event details, dates and venues."},
             {icon:Ticket,title:"Make attendance simple",copy:"Offer registration and ticket options."},
@@ -201,13 +201,13 @@ const Homepage = () => {
         </div>
       </div>
 
-      <SectionWrapper className={container + " py-24 sm:py-32"} >
-        <div id="how-it-works" className="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+      <SectionWrapper className={container + " py-16 sm:py-20"} >
+        <div id="how-it-works" className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
           <div className="max-w-md">
             <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.16em] text-primary">A simpler way to bring people together</p>
-            <h2 className="font-display text-4xl font-medium leading-[1.05] tracking-[-.04em] sm:text-5xl">From first idea to doors open.</h2>
-            <p className="mt-5 text-sm leading-7 text-muted-foreground">The details that make an event work shouldn't live in a dozen different places. Dummmy gives organisers one connected place to bring the experience together.</p>
-            <Link to="/signup" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:gap-3 transition-all">Bring your next event to life <ArrowRight size={16}/></Link>
+            <h2 className="font-display text-3xl font-semibold leading-[1.12] tracking-[-.035em] sm:text-[40px]">From first idea to doors open.</h2>
+            <p className="mt-4 text-sm leading-7 text-muted-foreground">The details that make an event work shouldn't live in a dozen different places. Dummmy gives organisers one connected place to bring the experience together.</p>
+            <Link to="/signup" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:gap-3 transition-all">Bring your next event to life <ArrowRight size={16}/></Link>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {[
@@ -215,42 +215,42 @@ const Homepage = () => {
               {number:"02",icon:Ticket,title:"Manage registration",copy:"Choose whether your event is open, registration-based or ticketed."},
               {number:"03",icon:UsersRound,title:"Organise attendees",copy:"Keep registrations and attendee information together in one workspace."},
               {number:"04",icon:QrCode,title:"Run event day",copy:"Make check-in smoother and keep track of attendance as people arrive."},
-            ].map(({number,icon:Icon,title,copy})=><article key={number} className="rounded-2xl border border-line bg-surface p-6 transition-colors hover:bg-soft sm:p-7"><div className="flex items-center justify-between"><span className="font-display text-2xl text-primary">{number}</span><Icon size={20} className="text-primary"/></div><h3 className="mt-8 font-display text-2xl font-medium">{title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{copy}</p></article>)}
+            ].map(({number,icon:Icon,title,copy})=><article key={number} className="rounded-xl border border-line bg-surface p-5 transition-colors hover:bg-soft sm:p-6"><div className="flex items-center justify-between"><span className="font-display text-2xl text-primary">{number}</span><Icon size={20} className="text-primary"/></div><h3 className="mt-6 font-sans text-lg font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{copy}</p></article>)}
           </div>
         </div>
       </SectionWrapper>
 
-      <SectionWrapper className="border-y border-line bg-soft/65 py-24 sm:py-28">
+      <SectionWrapper className="border-y border-line bg-soft/65 py-16 sm:py-20">
         <div id="event-tools" className={container}>
-          <div className="mx-auto mb-14 max-w-2xl text-center">
+          <div className="mx-auto mb-10 max-w-2xl text-center">
             <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.16em] text-primary">Everything has its place</p>
-            <h2 className="font-display text-4xl font-medium leading-[1.05] tracking-[-.04em] sm:text-5xl">The work behind a well-run event.</h2>
-            <p className="mt-5 text-sm leading-7 text-muted-foreground sm:text-base">A thoughtful set of tools for the full event journey — not just the moment someone buys a ticket.</p>
+            <h2 className="font-display text-3xl font-semibold leading-[1.12] tracking-[-.035em] sm:text-[40px]">The work behind a well-run event.</h2>
+            <p className="mt-4 text-sm leading-7 text-muted-foreground sm:text-base">A thoughtful set of tools for the full event journey — not just the moment someone buys a ticket.</p>
           </div>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
             {[
               {icon:Compass,title:"Event discovery",copy:"Give people a place to find events that interest them and explore what's happening."},
               {icon:Ticket,title:"Flexible ticketing",copy:"Support free registration and paid admission, with options that suit your event."},
               {icon:UsersRound,title:"Attendee management",copy:"Keep guest lists, registrations and attendee details organised."},
               {icon:BarChart3,title:"Event oversight",copy:"Get a clearer view of registrations, attendance and how your event is progressing."},
-            ].map(({icon:Icon,title,copy})=><article key={title} className="min-h-[220px] rounded-2xl border border-line bg-surface p-6"><div className="mb-8 grid h-11 w-11 place-items-center rounded-xl bg-brand-tint text-primary"><Icon size={19}/></div><h3 className="font-display text-[22px] font-medium">{title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{copy}</p></article>)}
+            ].map(({icon:Icon,title,copy})=><article key={title} className="min-h-[190px] rounded-xl border border-line bg-surface p-5"><div className="mb-6 grid h-10 w-10 place-items-center rounded-xl bg-brand-tint text-primary"><Icon size={19}/></div><h3 className="font-sans text-base font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{copy}</p></article>)}
           </div>
         </div>
       </SectionWrapper>
 
-      <SectionWrapper className={container + " py-24 sm:py-32"}>
-        <div id="creative-studio" className="relative overflow-hidden rounded-[28px] bg-[#30231f] px-7 py-10 text-[#fff8ef] sm:px-12 sm:py-14 lg:px-16">
+      <SectionWrapper className={container + " py-16 sm:py-20"}>
+        <div id="creative-studio" className="relative overflow-hidden rounded-[18px] bg-[#30231f] px-6 py-8 text-[#fff8ef] sm:px-9 sm:py-10 lg:px-12">
           <div className="absolute -right-16 -top-28 h-80 w-80 rounded-full border border-[#f5c4a5]/15"/>
           <div className="absolute -bottom-40 right-28 h-80 w-80 rounded-full bg-[#aa4128]/35 blur-3xl"/>
-          <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_.85fr]">
+          <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_.85fr]">
             <div className="max-w-xl">
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.15em] text-[#f4c6ad]"><Sparkles size={13}/> An added creative space</div>
-              <h2 className="font-display text-4xl font-medium leading-[1.03] tracking-[-.04em] sm:text-5xl">Your event has a story. Give it a look.</h2>
+              <h2 className="font-sans text-3xl font-semibold leading-[1.12] tracking-[-.035em] sm:text-[40px]">Your event has a story. Give it a look.</h2>
               <p className="mt-5 max-w-lg text-sm leading-7 text-white/70">Create promotional designs, personalise templates and make your visuals feel like your event. Use the Creative Studio on its own, or bring your designs alongside an event.</p>
               <a href="/create" onClick={handleCreateNew} className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-[#f7c3a4] px-6 text-sm font-semibold text-[#30231f] transition-colors hover:bg-[#ffdabf]">Explore the Creative Studio <ArrowUpRight size={16}/></a>
             </div>
-            <div className="relative mx-auto w-full max-w-[410px]">
-              <div className="rotate-[-5deg] rounded-[22px] border border-white/15 bg-[#f3dfc9] p-3 text-[#34251e] shadow-2xl">
+            <div className="relative mx-auto w-full max-w-[350px]">
+              <div className="rotate-[-5deg] rounded-[18px] border border-white/15 bg-[#f3dfc9] p-3 text-[#34251e] shadow-2xl">
                 <div className="flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-[14px] bg-[#d8b99d] p-6">
                   <div className="flex items-center justify-between text-[9px] font-bold uppercase tracking-[.2em]"><span>Independent gathering</span><span>01 / 05</span></div>
                   <div><p className="font-display text-[clamp(3rem,6vw,5rem)] leading-[.82] tracking-[-.06em]">MAKE<br/>A MOMENT.</p><div className="mt-5 h-px w-12 bg-[#34251e]/50"/><p className="mt-4 text-[10px] font-semibold uppercase tracking-[.17em]">Ideas become experiences.</p></div>
@@ -264,15 +264,15 @@ const Homepage = () => {
       </SectionWrapper>
 
       {recentTemplates.length > 0 && (
-        <SectionWrapper className={container + " pb-24 sm:pb-32"}>
+        <SectionWrapper className={container + " pb-16 sm:pb-20"}>
           <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
-            <div><p className="mb-3 text-[11px] font-semibold uppercase tracking-[.16em] text-primary">Made in the studio</p><h2 className="font-display text-4xl font-medium tracking-[-.04em] sm:text-5xl">A little creative inspiration.</h2><p className="mt-3 text-sm text-muted-foreground">Explore designs shared by the Dummmy community.</p></div>
+            <div><p className="mb-3 text-[11px] font-semibold uppercase tracking-[.16em] text-primary">Made in the studio</p><h2 className="font-display text-3xl font-semibold tracking-[-.035em] sm:text-[40px]">A little creative inspiration.</h2><p className="mt-3 text-sm text-muted-foreground">Explore designs shared by the Dummmy community.</p></div>
             <Link to="/explore" className="hidden items-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-xs font-semibold transition-colors hover:bg-soft sm:inline-flex">Explore designs <ArrowUpRight size={15}/></Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {recentTemplates.map((t, i) => (
               <motion.div key={t.id} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .07, duration: .45 }}>
-                <Link to={`/dp/${t.custom_slug || t.slug}`} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-2xl border border-line bg-surface transition-all hover:-translate-y-1 hover:shadow-panel">
+                <Link to={`/dp/${t.custom_slug || t.slug}`} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-xl border border-line bg-surface transition-all hover:-translate-y-1 hover:shadow-panel">
                   <div className="relative aspect-[4/3] overflow-hidden" style={{ backgroundColor: t.background_color }}>
                     {t.background_image ? <img src={t.background_image} alt={t.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"/> : <div className="flex h-full items-center justify-center"><ImageIcon size={34} className="text-ink opacity-20"/></div>}
                     <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-2 text-[10px] font-semibold text-ink opacity-0 shadow transition-opacity group-hover:opacity-100">View design <ArrowUpRight size={12}/></span>
@@ -286,9 +286,9 @@ const Homepage = () => {
         </SectionWrapper>
       )}
 
-      <SectionWrapper className="border-t border-line bg-surface py-20 sm:py-24">
+      <SectionWrapper className="border-t border-line bg-surface py-16 sm:py-20">
         <div className={container + " flex flex-col items-start justify-between gap-8 md:flex-row md:items-center"}>
-          <div className="max-w-2xl"><p className="mb-3 text-[11px] font-semibold uppercase tracking-[.16em] text-primary">Make the next one count</p><h2 className="font-display text-4xl font-medium leading-[1.04] tracking-[-.04em] sm:text-5xl">Have an event in mind?</h2><p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground">Start with the idea. Dummmy helps you bring the details, people and experience together.</p></div>
+          <div className="max-w-2xl"><p className="mb-3 text-[11px] font-semibold uppercase tracking-[.16em] text-primary">Make the next one count</p><h2 className="font-sans text-3xl font-semibold leading-[1.12] tracking-[-.035em] sm:text-[40px]">Have an event in mind?</h2><p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground">Start with the idea. Dummmy helps you bring the details, people and experience together.</p></div>
           <Link to="/signup" className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">Let's plan it <ArrowRight size={16}/></Link>
         </div>
       </SectionWrapper>
@@ -297,7 +297,7 @@ const Homepage = () => {
         <div className={container}>
           <div className="grid gap-12 border-b border-line pb-12 md:grid-cols-[1.2fr_2fr]">
             <div className="max-w-sm">
-              <Link to="/" className="inline-flex items-center gap-2"><img src="/favicon.ico" alt="" className="h-8 w-8 rounded-lg"/><span className="font-display text-2xl font-semibold tracking-[-.04em]">Dummmy<span className="text-primary">.</span></span></Link>
+              <Link to="/" className="inline-flex items-center gap-2"><img src="/favicon.ico" alt="" className="h-8 w-8 rounded-lg"/><span className="font-sans text-[21px] font-bold tracking-[-.04em]">Dummmy<span className="text-primary">.</span></span></Link>
               <p className="mt-4 max-w-xs text-sm leading-7 text-muted-foreground">A thoughtful home for planning events, bringing people together and creating the visuals that make them memorable.</p>
             </div>
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
@@ -307,7 +307,7 @@ const Homepage = () => {
             </div>
           </div>
           <div className="flex flex-col gap-3 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between"><p>© {new Date().getFullYear()} Dummmy. All rights reserved.</p><p>Made for bringing people together.</p></div>
-          <div className="overflow-hidden pt-10"><p aria-hidden="true" className="select-none whitespace-nowrap font-display text-[clamp(5rem,18vw,15rem)] font-medium leading-[.72] tracking-[-.085em] text-ink opacity-[0.055]">Dummmy</p></div>
+          <div className="overflow-hidden pt-10"><p aria-hidden="true" className="select-none whitespace-nowrap font-sans text-[clamp(4.5rem,13vw,10rem)] font-bold font-medium leading-[.72] tracking-[-.085em] text-ink opacity-[0.055]">Dummmy</p></div>
         </div>
       </footer>
     </main>
