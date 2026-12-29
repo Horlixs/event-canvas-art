@@ -7,7 +7,7 @@ import { ShapeRenderer } from './ShapeRenderer';
 export const CanvasStage = ({
   elements, selectedId, selectedIds = selectedId ? [selectedId] : [], onSelect, onUpdate, canvasSize,
   backgroundColor, backgroundImage, stageRef, userImage, isGeneratorMode = false,
-  zoom = 1, isPreview = false, snapToGuides,
+  zoom = 1, isPreview = false,
 }) => {
   const transformerRef = useRef<Konva.Transformer>(null);
   const [bgImage] = useImage(backgroundImage || '', 'anonymous');
@@ -64,7 +64,6 @@ export const CanvasStage = ({
               isSelected={selectedIds.includes(element.id)}
               onSelect={(additive) => onSelect(element.id, additive)}
               onChange={(updates) => onUpdate(element.id, updates)}
-              onDragMove={snapToGuides ? (node) => snapToGuides(element, node) : undefined}
               userImage={userImage}
               isGeneratorMode={isGeneratorMode}
             />
