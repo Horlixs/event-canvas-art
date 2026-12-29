@@ -49,7 +49,7 @@ function clipRoundedRectPath(
 }
 
 export const ShapeRenderer: React.FC<any> = ({
-  element, isSelected, onSelect, onChange, userImage, isGeneratorMode = false,
+  element, isSelected, onSelect, onChange, onDragMove, userImage, isGeneratorMode = false,
 }) => {
   const imageSrc = element.placeholderImage || userImage || '';
   const [image] = useImage(imageSrc, 'anonymous');
@@ -348,6 +348,7 @@ export const ShapeRenderer: React.FC<any> = ({
       draggable={!isGeneratorMode}
       onClick={onSelect}
       onTap={onSelect}
+      onDragMove={(event) => onDragMove?.(event.target)}
       opacity={element.opacity ?? 1}
       onDragEnd={handleDragEnd}
       onTransformEnd={handleTransformEnd}
