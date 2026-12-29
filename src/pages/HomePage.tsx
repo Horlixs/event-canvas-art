@@ -55,10 +55,10 @@ const Homepage = () => {
     : user?.email?.[0]?.toUpperCase() || "?";
 
   const navLinks = [
-    { label: "Event management", href: "#event-tools" },
+    { label: "Event tools", href: "#event-tools" },
     { label: "How it works", href: "#how-it-works" },
-    { label: "Creative studio", href: "#creative-studio" },
-    { label: "Explore", href: "/explore" },
+    { label: "Creative Studio", href: "#creative-studio" },
+    { label: "Design gallery", href: "/explore" },
   ];
 
   return (
@@ -93,7 +93,7 @@ const Homepage = () => {
                           <p className="truncate text-sm font-semibold">{user.user_metadata?.full_name || "Your account"}</p>
                           <p className="truncate text-xs text-muted-foreground">{user.email}</p>
                         </div>
-                        <Link to="/dashboard" onClick={() => setProfileOpen(false)} className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm hover:bg-soft"><LayoutDashboard size={16}/> Dashboard</Link>
+                        <Link to="/dashboard" onClick={() => setProfileOpen(false)} className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm hover:bg-soft"><LayoutDashboard size={16}/> Your dashboard</Link>
                         <a href="/create" onClick={(e) => { setProfileOpen(false); handleCreateNew(e); }} className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm hover:bg-soft"><Palette size={16}/> Open creative studio</a>
                         <button onClick={async () => { setProfileOpen(false); await signOut(); }} className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm text-destructive hover:bg-destructive/5"><LogOut size={16}/> Sign out</button>
                       </motion.div>
@@ -103,7 +103,7 @@ const Homepage = () => {
               ) : (
                 <>
                   <Link to="/signin" className="rounded-full px-4 py-2.5 text-[13px] font-medium text-foreground transition-colors hover:bg-soft">Sign in</Link>
-                  <Link to="/signup"><Button className="h-11 rounded-full px-5 text-[13px]">Get started <ArrowUpRight size={15}/></Button></Link>
+                  <Link to="/signup"><Button className="h-11 rounded-full px-5 text-[13px]">Create your account <ArrowUpRight size={15}/></Button></Link>
                 </>
               )}
             </div>
@@ -133,17 +133,17 @@ const Homepage = () => {
         <div className={container + " relative grid min-h-[560px] items-center gap-10 py-16 lg:grid-cols-[1.02fr_.98fr] lg:gap-9 lg:py-20"}>
           <div className="relative z-10 max-w-[520px]">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[.13em] text-muted-foreground">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary"/> Plan better. Bring people together.
+              <span className="h-1.5 w-1.5 rounded-full bg-primary"/> EVENT MANAGEMENT, MADE CLEARER
             </div>
             <h1 className="max-w-[680px] font-display text-[clamp(2.8rem,5.2vw,4.65rem)] font-medium leading-[.94] tracking-[-.055em]">
-              Every great event starts <span className="italic text-primary">with a plan.</span>
+              Plan your event. <span className="italic text-primary">Bring every detail together.</span>
             </h1>
             <p className="mt-6 max-w-[510px] text-[15px] leading-7 text-muted-foreground sm:text-base">
-              Create your event, bring your audience together, manage registrations and tickets, and stay on top of every detail — all in one place.
+              From the first details to event day, bring your planning, registrations, ticketing and attendee management into one organised experience.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link to="/signup"><Button className="h-12 rounded-full px-6 text-sm">Start planning an event <ArrowRight size={16}/></Button></Link>
-              <Link to="/explore" className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line bg-surface px-6 text-sm font-medium transition-colors hover:bg-soft">Explore designs <Compass size={16}/></Link>
+              <Link to={user ? "/dashboard" : "/signup"}><Button className="h-12 rounded-full px-6 text-sm">{user ? "Go to your dashboard" : "Get started"} <ArrowRight size={16}/></Button></Link>
+              <Link to="/explore" className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line bg-surface px-6 text-sm font-medium transition-colors hover:border-primary/30 hover:bg-soft">Browse the design gallery <Compass size={16}/></Link>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-2"><CheckCircle2 size={15} className="text-primary"/> Event creation & publishing</span>
@@ -204,10 +204,10 @@ const Homepage = () => {
       <SectionWrapper className={container + " py-16 sm:py-20"} >
         <div id="how-it-works" className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
           <div className="max-w-md">
-            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.16em] text-primary">A simpler way to bring people together</p>
+            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.16em] text-primary">A more organised way to run events</p>
             <h2 className="font-display text-3xl font-semibold leading-[1.12] tracking-[-.035em] sm:text-[40px]">From first idea to doors open.</h2>
-            <p className="mt-4 text-sm leading-7 text-muted-foreground">The details that make an event work shouldn't live in a dozen different places. Dummmy gives organisers one connected place to bring the experience together.</p>
-            <Link to="/signup" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:gap-3 transition-all">Bring your next event to life <ArrowRight size={16}/></Link>
+            <p className="mt-4 text-sm leading-7 text-muted-foreground">Keep the moving parts of your event connected. Dummmy is designed to help organisers plan, publish and manage the experience from one place.</p>
+            <Link to="/signup" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:gap-3 transition-all">Plan your next event <ArrowRight size={16}/></Link>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {[
@@ -224,8 +224,8 @@ const Homepage = () => {
         <div id="event-tools" className={container}>
           <div className="mx-auto mb-10 max-w-2xl text-center">
             <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.16em] text-primary">Everything has its place</p>
-            <h2 className="font-display text-3xl font-semibold leading-[1.12] tracking-[-.035em] sm:text-[40px]">The work behind a well-run event.</h2>
-            <p className="mt-4 text-sm leading-7 text-muted-foreground sm:text-base">A thoughtful set of tools for the full event journey — not just the moment someone buys a ticket.</p>
+            <h2 className="font-display text-3xl font-semibold leading-[1.12] tracking-[-.035em] sm:text-[40px]">Everything you need to manage an event.</h2>
+            <p className="mt-4 text-sm leading-7 text-muted-foreground sm:text-base">From publishing an event to welcoming attendees, keep the important parts of event management connected.</p>
           </div>
           <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
             {[
@@ -244,10 +244,10 @@ const Homepage = () => {
           <div className="absolute -bottom-40 right-28 h-80 w-80 rounded-full bg-[#aa4128]/35 blur-3xl"/>
           <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_.85fr]">
             <div className="max-w-xl">
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.15em] text-[#f4c6ad]"><Sparkles size={13}/> An added creative space</div>
-              <h2 className="font-sans text-3xl font-semibold leading-[1.12] tracking-[-.035em] sm:text-[40px]">Your event has a story. Give it a look.</h2>
-              <p className="mt-5 max-w-lg text-sm leading-7 text-white/70">Create promotional designs, personalise templates and make your visuals feel like your event. Use the Creative Studio on its own, or bring your designs alongside an event.</p>
-              <a href="/create" onClick={handleCreateNew} className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-[#f7c3a4] px-6 text-sm font-semibold text-[#30231f] transition-colors hover:bg-[#ffdabf]">Explore the Creative Studio <ArrowUpRight size={16}/></a>
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.15em] text-[#f4c6ad]"><Sparkles size={13}/> OPTIONAL CREATIVE TOOLS</div>
+              <h2 className="font-sans text-3xl font-semibold leading-[1.12] tracking-[-.035em] sm:text-[40px]">Create the visuals that bring your event to life.</h2>
+              <p className="mt-5 max-w-lg text-sm leading-7 text-white/70">Design event announcements, promotional graphics and profile visuals with the Creative Studio. It works independently, or alongside your event when you need it.</p>
+              <a href="/create" onClick={handleCreateNew} className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-[#f7c3a4] px-6 text-sm font-semibold text-[#30231f] transition-colors hover:bg-[#ffdabf]">Open the Creative Studio <ArrowUpRight size={16}/></a>
             </div>
             <div className="relative mx-auto w-full max-w-[350px]">
               <div className="rotate-[-5deg] rounded-[18px] border border-white/15 bg-[#f3dfc9] p-3 text-[#34251e] shadow-2xl">
@@ -266,8 +266,8 @@ const Homepage = () => {
       {recentTemplates.length > 0 && (
         <SectionWrapper className={container + " pb-16 sm:pb-20"}>
           <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
-            <div><p className="mb-3 text-[11px] font-semibold uppercase tracking-[.16em] text-primary">Made in the studio</p><h2 className="font-display text-3xl font-semibold tracking-[-.035em] sm:text-[40px]">A little creative inspiration.</h2><p className="mt-3 text-sm text-muted-foreground">Explore designs shared by the Dummmy community.</p></div>
-            <Link to="/explore" className="hidden items-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-xs font-semibold transition-colors hover:bg-soft sm:inline-flex">Explore designs <ArrowUpRight size={15}/></Link>
+            <div><p className="mb-3 text-[11px] font-semibold uppercase tracking-[.16em] text-primary">FROM THE CREATIVE COMMUNITY</p><h2 className="font-display text-3xl font-semibold tracking-[-.035em] sm:text-[40px]">Discover community designs.</h2><p className="mt-3 text-sm text-muted-foreground">Browse public designs and find inspiration for your next creation.</p></div>
+            <Link to="/explore" className="hidden items-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-xs font-semibold transition-colors hover:bg-soft sm:inline-flex">Browse designs <ArrowUpRight size={15}/></Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {recentTemplates.map((t, i) => (
@@ -282,14 +282,14 @@ const Homepage = () => {
               </motion.div>
             ))}
           </div>
-          <div className="mt-6 sm:hidden"><Link to="/explore" className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-line bg-surface text-sm font-medium">Explore designs <ArrowRight size={15}/></Link></div>
+          <div className="mt-6 sm:hidden"><Link to="/explore" className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-line bg-surface text-sm font-medium">Browse designs <ArrowRight size={15}/></Link></div>
         </SectionWrapper>
       )}
 
       <SectionWrapper className="border-t border-line bg-surface py-16 sm:py-20">
         <div className={container + " flex flex-col items-start justify-between gap-8 md:flex-row md:items-center"}>
-          <div className="max-w-2xl"><p className="mb-3 text-[11px] font-semibold uppercase tracking-[.16em] text-primary">Make the next one count</p><h2 className="font-sans text-3xl font-semibold leading-[1.12] tracking-[-.035em] sm:text-[40px]">Have an event in mind?</h2><p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground">Start with the idea. Dummmy helps you bring the details, people and experience together.</p></div>
-          <Link to="/signup" className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">Let's plan it <ArrowRight size={16}/></Link>
+          <div className="max-w-2xl"><p className="mb-3 text-[11px] font-semibold uppercase tracking-[.16em] text-primary">YOUR NEXT EVENT STARTS HERE</p><h2 className="font-sans text-3xl font-semibold leading-[1.12] tracking-[-.035em] sm:text-[40px]">Ready to bring people together?</h2><p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground">Create an account and take the first step towards a more organised event.</p></div>
+          <Link to="/signup" className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">Get started <ArrowRight size={16}/></Link>
         </div>
       </SectionWrapper>
 
@@ -298,15 +298,15 @@ const Homepage = () => {
           <div className="grid gap-12 border-b border-line pb-12 md:grid-cols-[1.2fr_2fr]">
             <div className="max-w-sm">
               <Link to="/" className="inline-flex items-center gap-2"><img src="/favicon.ico" alt="" className="h-8 w-8 rounded-lg"/><span className="font-sans text-[21px] font-bold tracking-[-.04em]">Dummmy<span className="text-primary">.</span></span></Link>
-              <p className="mt-4 max-w-xs text-sm leading-7 text-muted-foreground">A thoughtful home for planning events, bringing people together and creating the visuals that make them memorable.</p>
+              <p className="mt-4 max-w-xs text-sm leading-7 text-muted-foreground">An event management platform for planning experiences, organising attendees and bringing people together—with creative tools when you need them.</p>
             </div>
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
-              <div className="flex flex-col gap-3"><p className="text-[10px] font-semibold uppercase tracking-[.16em] text-muted-foreground">Platform</p><a href="#event-tools" className="text-sm hover:text-primary">Event management</a><Link to="/explore" className="text-sm hover:text-primary">Explore designs</Link><Link to="/signup" className="text-sm hover:text-primary">Get started</Link></div>
-              <div className="flex flex-col gap-3"><p className="text-[10px] font-semibold uppercase tracking-[.16em] text-muted-foreground">Creative</p><a href="#creative-studio" className="text-sm hover:text-primary">Creative Studio</a><a href="/create" onClick={handleCreateNew} className="text-sm hover:text-primary">Create a design</a><Link to="/explore" className="text-sm hover:text-primary">Explore designs</Link></div>
+              <div className="flex flex-col gap-3"><p className="text-[10px] font-semibold uppercase tracking-[.16em] text-muted-foreground">Platform</p><a href="#event-tools" className="text-sm hover:text-primary">Event tools</a><Link to="/explore" className="text-sm hover:text-primary">Design gallery</Link><Link to="/signup" className="text-sm hover:text-primary">Create account</Link></div>
+              <div className="flex flex-col gap-3"><p className="text-[10px] font-semibold uppercase tracking-[.16em] text-muted-foreground">Creative</p><a href="#creative-studio" className="text-sm hover:text-primary">Creative Studio</a><a href="/create" onClick={handleCreateNew} className="text-sm hover:text-primary">Create a design</a><Link to="/explore" className="text-sm hover:text-primary">Browse designs</Link></div>
               <div className="flex flex-col gap-3"><p className="text-[10px] font-semibold uppercase tracking-[.16em] text-muted-foreground">Your account</p><Link to="/signin" className="text-sm hover:text-primary">Sign in</Link><Link to="/signup" className="text-sm hover:text-primary">Create account</Link><Link to="/dashboard" className="text-sm hover:text-primary">Dashboard</Link></div>
             </div>
           </div>
-          <div className="flex flex-col gap-3 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between"><p>© {new Date().getFullYear()} Dummmy. All rights reserved.</p><p>Made for bringing people together.</p></div>
+          <div className="flex flex-col gap-3 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between"><p>© {new Date().getFullYear()} Dummmy. All rights reserved.</p><p>Made to bring every part of your event together.</p></div>
           <div className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden pt-10"><p aria-hidden="true" className="w-full select-none whitespace-nowrap text-center font-sans text-[22vw] font-extrabold leading-[.78] tracking-[-.07em] text-ink opacity-[0.055]">Dummmy</p></div>
         </div>
       </footer>
