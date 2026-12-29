@@ -21,7 +21,6 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { ColorPicker } from './ColorPicker';
 import { CanvasElement, TemplateData } from '@/types/editor';
-import './editor-workspace.css';
 
 type SidebarTab = 'text' | 'style' | 'layers';
 
