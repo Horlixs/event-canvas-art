@@ -93,7 +93,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose, defaultTab 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[300] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-md p-0 sm:p-4"
+          className="auth-modal-overlay fixed inset-0 z-[300] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-md p-0 sm:p-4"
           onClick={onClose}
         >
           <motion.div
@@ -101,7 +101,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose, defaultTab 
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 40, opacity: 0, scale: 0.97 }}
             transition={{ type: 'spring', damping: 28, stiffness: 300 }}
-            className="bg-white dark:bg-[#1c1c1e] w-full sm:max-w-[420px] sm:rounded-2xl rounded-t-2xl shadow-2xl overflow-hidden border border-black/5 dark:border-white/10"
+            className="auth-panel auth-modal-panel bg-white dark:bg-card w-full sm:max-w-[440px] sm:rounded-2xl rounded-t-2xl shadow-2xl overflow-hidden border border-black/5 dark:border-white/10"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
@@ -210,7 +210,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose, defaultTab 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 rounded-xl bg-[#0842C7] hover:bg-[#0953D7] text-white text-[14px] font-semibold transition-all disabled:opacity-50 flex items-center justify-center gap-2 active:scale-[0.98] shadow-lg shadow-blue-500/20"
+                className="w-full py-3 rounded-xl bg-[#aa4128] hover:bg-[#923720] text-white text-[14px] font-semibold transition-all disabled:opacity-50 flex items-center justify-center gap-2 active:scale-[0.98] shadow-lg shadow-[rgba(170,65,40,0.18)]"
               >
                 {loading && <Loader2 size={16} className="animate-spin" />}
                 {tab === 'login' ? 'Sign In' : 'Create Account'}
@@ -246,7 +246,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose, defaultTab 
                 <Link
                   to="/forgot-password"
                   onClick={onClose}
-                  className="text-[12px] text-[#0842C7] hover:underline font-medium"
+                  className="text-[12px] text-[#aa4128] hover:underline font-medium"
                 >
                   Forgot your password?
                 </Link>
