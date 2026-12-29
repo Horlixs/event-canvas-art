@@ -57,7 +57,7 @@ const SignUp: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-paper dark:bg-background text-ink dark:text-ink transition-colors duration-500">
+    <div className="auth-page min-h-screen flex flex-col bg-paper dark:bg-background text-ink dark:text-ink transition-colors duration-500">
       {/* Minimal Header */}
       <header className="w-full border-b border-line dark:border-line bg-white/70 dark:bg-black/70 backdrop-blur-2xl">
         <div className="max-w-[1440px] mx-auto h-14 flex items-center justify-between px-6">
@@ -73,7 +73,7 @@ const SignUp: React.FC = () => {
           initial={{ y: 30, opacity: 0, scale: 0.97 }}
           animate={{ y: 0, opacity: 1, scale: 1 }}
           transition={{ type: 'spring', damping: 28, stiffness: 300 }}
-          className="w-full max-w-[420px] bg-white dark:bg-card rounded-2xl shadow-2xl border border-black/5 dark:border-white/10 overflow-hidden"
+          className="auth-panel w-full max-w-[440px] bg-white dark:bg-card rounded-2xl shadow-2xl border border-black/5 dark:border-white/10 overflow-hidden"
         >
           {/* Header */}
           <div className="p-6 pb-0">
