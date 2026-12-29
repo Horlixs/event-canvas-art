@@ -770,3 +770,37 @@ Exact route paths and navigation placement must be checked against the current r
 ### Scope and release controls
 
 This section defines the architectural direction and delivery gates. It does not authorise immediate production database changes, payment activation, deployment, or implementation of later-stage capabilities. Each implementation step must have a focused scope, update this document first when the scope changes, and be delivered as a reviewable, isolated change.
+
+### Stage 0 continuation — verified function, grants, and provenance review (30 December 2026)
+
+The detailed object-by-object record is maintained in [`supabase/audits/2026-12-30-event-platform-schema-reconciliation.md`](supabase/audits/2026-12-30-event-platform-schema-reconciliation.md). The following findings extend the initial audit snapshot above.
+
+**Project lineage and migration history**
+- The current `supabase/config.toml` points to the live `Dummy` project (`ugwrndjpzzfgmklijdjy`), created 26 February 2026.
+- Supabase reports zero application migrations for this project, while the repository contains four migrations.
+- The first repository connection commit from 6 December 2025 points to a different Supabase project ref (`vwzxqbvgwpfnkcxzvjyn`). This confirms a project-ref change in repository history but does not establish how the current project was populated.
+- No tracked migration or searched commit was found for the live `events`, `organizers`, `auth_identity_unlink_audit`, event route-slug function/trigger, or `event-covers` bucket/policies. Their origin remains unknown; do not infer that they were created manually or in the dashboard.
+- The three `storage.migrations` records are Storage subsystem metadata, not application migration history.
+
+**Observed application schema and security**
+- All five live public application tables (`templates`, `profiles`, `auth_identity_unlink_audit`, `organizers`, `events`) have RLS enabled. No public-schema views were found.
+- The live profile SELECT policy is owner/admin scoped, narrower than the old repository migration's `USING (true)`; retain the live privacy boundary and preserve the explicitly authorised admin dashboard profile lookup.
+- The `auth_identity_unlink_audit` table has broad `anon` and `authenticated` SQL table privileges despite RLS restrictions. Its overlapping admin policies check `auth.jwt()->>'role' = 'admin'`; verify whether a custom token hook intentionally uses that claim before relying on it.
+- The event and organiser INSERT/UPDATE policies exist, but browser roles have SELECT-only SQL grants on those tables. Browser writes therefore remain blocked at the grant layer. Do not grant writes until ownership, admin checks, and RLS tests are reviewed.
+- The public `event-covers` bucket allows public-URL retrieval, has a 5 MiB limit and JPEG/PNG/WebP/AVIF MIME allowlist. Owner object policies expect the path structure `[user_id]/[event_id]/...` and an existing owned event row. Confirm that covers are intended to be public assets.
+
+**Function review and concrete grant drift**
+- Supabase security checks report two public `SECURITY DEFINER` functions executable by `anon` (`increment_template_stat`, `is_admin()`) and seven executable by `authenticated` (those two plus the five template-trash RPCs). These have different purposes and in-function checks; review individually rather than revoking them indiscriminately.
+- `increment_template_stat` is intentionally called by `src/lib/templates.ts` and only increments a named counter by one, but public repeated calls can inflate counters.
+- `is_admin()` returns only the current caller's admin status and is used by RLS/privileged template operations. Its hard-coded email-based admin identity remains a design limitation to resolve separately.
+- The live `get_provider_for_email(text)` function is executable only by `service_role`, while the repository migration grants `anon` and `authenticated`, and `src/hooks/useAuth.tsx` calls it from the browser. The hook catches the permission error and returns null, so its provider pre-check is currently ineffective.
+- Live grants for `is_admin(uuid)`, `has_role(uuid,text)`, `check_email_exists_for_other_user(text,uuid)`, and `cleanup_duplicate_user(uuid,text)` are also narrower than the repository migration grants. No active browser call sites were found for these helpers; keep them privileged unless a verified need emerges.
+- The template-trash RPCs are authenticated-only in live state. The live `purge_expired_trash()` checks admin status before platform-wide deletion, and its anon/PUBLIC execution grant was revoked by the December 2026 migration.
+- Auth trigger review found `handle_new_user()` on `auth.users` and `prevent_google_link()` on `auth.identities`. The latter contains a hard-coded `user@example.com` exception that needs intent verification. The profile trigger reads auth metadata `username`, while the current signup client sends `full_name`; verify whether another profile update path supplies usernames.
+- Leaked Password Protection is disabled in the current Supabase Auth configuration.
+
+**Migration and implementation gate**
+- The generated TypeScript types include `templates`, `profiles`, and `auth_identity_unlink_audit`, but omit live `organizers` and `events`. Do not regenerate types from the unreviewed live state.
+- A detailed source/call-site/grant matrix and baseline recovery plan are in the reconciliation artifact. The recommended approach is to preserve repository migrations, export the verified application-owned live schema, classify each object, reconstruct a clean baseline in an isolated environment, and only then propose a precise migration-history recovery operation.
+- No isolated Supabase branch/project was created. A new branch/project may incur cost and requires explicit cost review and approval.
+- **Stage 0 remains open.** The schema/function/grant audit is materially more complete, but provenance, the full retained schema export, security remediation design, and isolated baseline validation are not complete. No production schema, grant, policy, Storage, Auth, or migration-history changes have been made or authorised.
