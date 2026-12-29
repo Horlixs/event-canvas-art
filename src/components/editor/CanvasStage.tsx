@@ -29,7 +29,7 @@ export const CanvasStage = ({
   const anchorSize = Math.max(10, Math.round(16 / zoom));
 
   return (
-    <div className="flex-1 relative flex items-center justify-center overflow-hidden">
+    <div className="studio-canvas-stage flex-1 relative flex items-center justify-center overflow-hidden">
       <Stage
         ref={stageRef}
         width={canvasSize.width}
