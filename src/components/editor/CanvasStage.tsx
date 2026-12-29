@@ -5,7 +5,7 @@ import useImage from 'use-image';
 import { ShapeRenderer } from './ShapeRenderer';
 
 export const CanvasStage = ({
-  elements, selectedId, onSelect, onUpdate, canvasSize,
+  elements, selectedId, selectedIds = selectedId ? [selectedId] : [], onSelect, onUpdate, canvasSize,
   backgroundColor, backgroundImage, stageRef, userImage, isGeneratorMode = false,
   zoom = 1, isPreview = false, snapToGuides,
 }) => {
@@ -15,15 +15,15 @@ export const CanvasStage = ({
   // Attach transformer to selected node
   useEffect(() => {
     if (transformerRef.current && stageRef.current) {
-      const selectedNode = stageRef.current.findOne(`#${selectedId}`);
-      if (selectedNode && !isGeneratorMode && !isPreview) {
-        transformerRef.current.nodes([selectedNode]);
+      const selectedNodes = selectedIds.map((id) => stageRef.current.findOne(`#${id}`)).filter(Boolean) as Konva.Node[];
+      if (selectedNodes.length && !isGeneratorMode && !isPreview) {
+        transformerRef.current.nodes(selectedNodes);
         transformerRef.current.getLayer()?.batchDraw();
       } else {
         transformerRef.current.nodes([]);
       }
     }
-  }, [selectedId, isGeneratorMode, isPreview, elements]);
+  }, [selectedIds, selectedId, isGeneratorMode, isPreview, elements]);
 
   // Scale-compensated anchor size: appears ~16px regardless of zoom (bigger for mobile touch)
   const anchorSize = Math.max(10, Math.round(16 / zoom));
@@ -61,8 +61,8 @@ export const CanvasStage = ({
             <ShapeRenderer
               key={element.id}
               element={element}
-              isSelected={selectedId === element.id}
-              onSelect={() => onSelect(element.id)}
+              isSelected={selectedIds.includes(element.id)}
+              onSelect={(additive) => onSelect(element.id, additive)}
               onChange={(updates) => onUpdate(element.id, updates)}
               onDragMove={snapToGuides ? (node) => snapToGuides(element, node) : undefined}
               userImage={userImage}
