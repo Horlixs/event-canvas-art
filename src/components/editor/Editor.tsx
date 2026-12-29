@@ -277,7 +277,7 @@ export const Editor: React.FC = () => {
       ordered.forEach((item, index) => {
         const size = horizontal ? item.bounds.width : item.bounds.height;
         if (index > 0 && index < ordered.length - 1) {
-          const target = cursor + gap;
+          const target = cursor;
           const delta = target - (horizontal ? item.bounds.x : item.bounds.y);
           updateElement(item.id, horizontal ? { x: item.element.x + delta } : { y: item.element.y + delta });
         }
