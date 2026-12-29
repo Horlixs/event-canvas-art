@@ -214,7 +214,7 @@ export const Editor: React.FC = () => {
     if (!viewportRef.current) return;
     const padding = isMobile ? 60 : 120;
     const { clientWidth, clientHeight } = viewportRef.current;
-    const newZoom = Math.min((clientWidth - padding) / canvasSize.width, (clientHeight - padding) / canvasSize.height, 1);
+    const newZoom = Math.min((clientWidth - padding) / canvasSize.width, (clientHeight - padding) / canvasSize.height, 490 / canvasSize.width, 1);
     setCamera({ 
       x: (clientWidth - (canvasSize.width * newZoom)) / 2, 
       y: (clientHeight - (canvasSize.height * newZoom)) / 2, 
