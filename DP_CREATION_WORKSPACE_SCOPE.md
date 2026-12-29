@@ -9,6 +9,7 @@ Unify the Dummmy DP creation experience into one coherent, consistently structur
 - Primary implementation: `src/components/editor/Editor.tsx`
 - Supporting editor components: `CanvasStage.tsx`, `FloatingToolbar.tsx`, `PropertiesPanel.tsx`, `ColorPicker.tsx`, `ShapeRenderer.tsx`
 - State and persistence: `src/hooks/useCanvas.ts`, `src/types/editor.ts`, and existing template services in `src/lib/templates.ts`
+- Authentication surfaces: `src/components/AuthModal.tsx`, `src/pages/SignIn.tsx`, `src/pages/SignUp.tsx`, and `src/pages/ForgotPassword.tsx`
 
 The `/dp/:slug` published-design generator is a separate experience. It is not being merged into the editor or redesigned as part of this scope.
 
@@ -38,6 +39,13 @@ The `/dp/:slug` published-design generator is a separate experience. It is not b
 - When the canvas has no uploaded frame and no elements, do not render the empty artboard surface at all. The “Upload your frame…” prompt must sit directly on one continuous workspace background, with no separate rectangle, shadow, panel, or split surface behind it.
 - Use the same theme surface tokens for the canvas workspace and upload empty state so light and dark themes each read as one seamless area. Do not render a grid.
 - Retain the existing frame-upload dialog and its upload workflow. Restyle the dialog controls, surfaces, borders, and text using shared theme tokens so it is coherent in both light and dark themes.
+
+## Authentication visual refinement
+- Restyle the authentication modal and standalone sign-in, sign-up, and forgot-password pages so they visibly belong to the same Dummmy design system.
+- Use the existing warm neutral surfaces, ink/muted text, rust brand accent, Manrope typography, shared border/radius treatments, and theme variables. Support both light and dark themes.
+- Style every authentication element consistently: heading and supporting message, sign-in/sign-up tab switcher, labels and input fields, leading/trailing icons, password visibility control, primary action, divider, Google action and mark, forgot-password link, feedback messages, and modal close control.
+- Keep the modal compact and balanced, with a clear hierarchy, deliberate whitespace, aligned control widths, and responsive sizing. Avoid default-looking SVG/icon presentation or mismatched blue accent colors.
+- Preserve all authentication behaviour, validation, loading/error/success states, redirect/callback behaviour, Google OAuth flow, route links, and form semantics. This is a visual-only refinement; do not alter auth logic or Supabase contracts.
 
 ## Implementation approach
 1. Map the current editor component tree, route dependencies, state ownership, and data contracts before changing code.
