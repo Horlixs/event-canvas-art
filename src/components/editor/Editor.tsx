@@ -1,18 +1,19 @@
 import React, { useRef, useCallback, useState, useEffect, useMemo } from 'react';
 import Konva from 'konva';
-import { Link, useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { useCanvas } from '@/hooks/useCanvas';
 import { useAuth } from '@/hooks/useAuth';
 import { CanvasStage } from './CanvasStage';
-import { FloatingToolbar } from './FloatingToolbar';
 import { PropertiesPanel } from './PropertiesPanel';
+import { EditorHeader } from './EditorHeader';
+import { EditorToolbarRow } from './EditorToolbarRow';
 import { AuthModal } from '@/components/AuthModal';
 import { toast } from 'sonner';
 import { 
   ImagePlus, Layers, ZoomIn, ZoomOut, 
   Grid, Eye, Check, Maximize, 
-  Trash2, ChevronLeft, ChevronUp, ChevronDown, MousePointer2, PanelRight,
-  Upload, Sparkles, Loader2, Pencil, Link2, GripVertical, Undo2, Redo2, CopyPlus
+  Trash2, ChevronUp, ChevronDown,
+  Upload, Sparkles, Loader2, Pencil, Link2, GripVertical, CopyPlus
 } from 'lucide-react';
 import { publishTemplate, updateExistingTemplate, updateTemplateSlug, getTemplateBySlug } from '@/lib/templates';
 import { compressImage } from '@/lib/imageUtils';
@@ -470,127 +471,39 @@ export const Editor: React.FC = () => {
   return (
     <div className="studio-workspace h-[100dvh] flex flex-col bg-[#f6f2ed] dark:bg-[#171412] text-[#28211e] dark:text-[#faf0e5] selection:bg-[#aa4128]/30 font-sans tracking-tight overflow-hidden transition-colors duration-300">
       
-      {/* TOP NAVIGATION BAR */}
-      <header className="studio-topbar h-14 px-3 md:px-5 bg-[#fffcf9] dark:bg-[#211b18] border-b border-[#e7dfd6] dark:border-[#40332d] flex items-center justify-between z-[100] safe-top shrink-0">
-        <div className="flex items-center gap-2 md:gap-4 min-w-0">
-          <Link to="/" className="shrink-0 p-1.5 -ml-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors active:scale-95">
-            <ChevronLeft size={18} className="text-[#86868b]" />
-          </Link>
-          <div className="min-w-0 hidden sm:flex items-center gap-1.5 group">
-            {isEditingName ? (
-              <input
-                autoFocus
-                value={templateName}
-                onChange={(e) => setTemplateName(e.target.value)}
-                onBlur={() => setIsEditingName(false)}
-                onKeyDown={(e) => { if (e.key === 'Enter') setIsEditingName(false); }}
-                className="text-[13px] font-semibold leading-tight bg-transparent border-b border-[#aa4128] outline-none px-0.5 py-0 max-w-[160px]"
-                maxLength={60}
-              />
-            ) : (
-              <button
-                onClick={() => setIsEditingName(true)}
-                className="text-[13px] font-semibold leading-tight truncate block max-w-[200px] hover:text-[#aa4128] transition-colors text-left"
-              >
-                {templateName}
-              </button>
-            )}
-            {!isEditingName && (
-              <Pencil size={11} className="text-[#86868b]/0 group-hover:text-[#86868b]/60 transition-colors shrink-0 cursor-pointer" onClick={() => setIsEditingName(true)} />
-            )}
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1.5 md:gap-2">
-          {/* Design / Preview toggle */}
-          <div className="flex items-center bg-black/[0.03] dark:bg-white/[0.03] rounded-full p-0.5">
-            <button 
-              className={cn("h-7 rounded-full text-[11px] px-2.5 md:px-3 flex items-center gap-1.5 font-medium transition-all", !isPreview && "bg-white dark:bg-[#2c2c2e] shadow-sm")}
-              onClick={() => setIsPreview(false)}
-            >
-              <MousePointer2 size={12} />
-              <span className="hidden sm:inline">Design</span>
-            </button>
-            <button 
-              className={cn("h-7 rounded-full text-[11px] px-2.5 md:px-3 flex items-center gap-1.5 font-medium transition-all", isPreview && "bg-white dark:bg-[#2c2c2e] shadow-sm")}
-              onClick={() => setIsPreview(true)}
-            >
-              <Eye size={12} />
-              <span className="hidden sm:inline">Preview</span>
-            </button>
-          </div>
-
-          {/* Mobile sidebar toggle */}
-          {isMobile && (
-            <button 
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-              className={cn(
-                "h-8 w-8 rounded-lg flex items-center justify-center transition-all active:scale-95",
-                sidebarOpen ? "bg-[#aa4128]/10 text-[#aa4128]" : "hover:bg-black/5 dark:hover:bg-white/5"
-              )}
-            >
-              <PanelRight size={16} />
-            </button>
-          )}
-
-          <div className="w-px h-4 bg-black/[0.08] dark:bg-white/[0.08] hidden md:block" />
-          
-          {editingSlug ? (
-            <div className="flex items-center gap-1.5">
-              <Button
-                onClick={handlePublishAsNew}
-                disabled={isPublishing}
-                className="h-8 bg-transparent hover:bg-[#aa4128]/10 text-[#aa4128] border border-[#aa4128]/30 text-[11px] md:text-[12px] px-3 md:px-4 rounded-full font-semibold transition-all active:scale-95"
-              >
-                <CopyPlus size={13} className="mr-1" />
-                <span className="hidden sm:inline">Publish New</span>
-                <span className="sm:hidden">New</span>
-              </Button>
-              <Button 
-                onClick={handleDirectUpdate} 
-                disabled={isPublishing} 
-                className="h-8 bg-[#aa4128] hover:bg-[#963820] text-white text-[11px] md:text-[12px] px-3 md:px-4 rounded-full font-semibold transition-all shadow-lg shadow-[#aa4128]/20 active:scale-95"
-              >
-                {isPublishing ? 'Updating...' : 'Update'}
-              </Button>
-            </div>
-          ) : (
-            <Button 
-              onClick={handlePublish} 
-              disabled={isPublishing} 
-              className="h-8 bg-[#aa4128] hover:bg-[#963820] text-white text-[11px] md:text-[12px] px-3 md:px-4 rounded-full font-semibold transition-all shadow-lg shadow-[#aa4128]/20 active:scale-95"
-            >
-              {isPublishing ? 'Publishing...' : 'Publish'}
-            </Button>
-          )}
-        </div>
-      </header>
+      <EditorHeader
+        templateName={templateName}
+        isEditingName={isEditingName}
+        onTemplateNameChange={setTemplateName}
+        onEditingNameChange={setIsEditingName}
+        isPreview={isPreview}
+        onPreviewChange={setIsPreview}
+        isMobile={isMobile}
+        sidebarOpen={sidebarOpen}
+        onSidebarToggle={() => setSidebarOpen(!sidebarOpen)}
+        editingSlug={editingSlug}
+        isPublishing={isPublishing}
+        onPublish={handlePublish}
+        onPublishAsNew={handlePublishAsNew}
+        onUpdate={handleDirectUpdate}
+      />
 
       <div className="studio-frame flex-1 flex overflow-hidden relative rounded-2xl border border-[#e7dfd6] dark:border-[#40332d] bg-[#fffcf9] dark:bg-[#211b18] shadow-sm">
         <div className="studio-canvas-column flex min-w-0 flex-1 flex-col overflow-hidden bg-[#f1ece6] dark:bg-[#171412]">
-          {!isPreview && (
-            <div className="studio-toolbar-row relative z-20 flex min-h-14 shrink-0 items-center justify-between gap-3 border-b border-[#e7dfd6] dark:border-[#40332d] bg-[#fffcf9] dark:bg-[#211b18] px-3 md:px-5">
-              <div className="hidden min-w-[112px] flex-col sm:flex">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#aa4128] dark:text-[#ffad91]">Workspace</span>
-                <span className="mt-0.5 text-[12px] font-semibold">Design canvas</span>
-              </div>
-              <div className="flex min-w-0 flex-1 items-center justify-center px-2">
-                <FloatingToolbar
-                  onAddElement={addElement} hasSelection={!!selectedId}
-                  onPublish={handlePublish}
-                  onDelete={() => selectedId && deleteElement(selectedId)}
-                  onDuplicate={() => selectedId && duplicateElement(selectedId)}
-                  onMoveUp={() => selectedId && moveElement(selectedId, 'up')}
-                  onMoveDown={() => selectedId && moveElement(selectedId, 'down')}
-                />
-              </div>
-              <div className="flex shrink-0 items-center gap-1">
-                
-                <button onClick={undo} disabled={!canUndo} title="Undo" className="grid size-9 place-items-center rounded-lg text-[#635a54] transition hover:bg-[#f3eee8] hover:text-[#aa4128] disabled:opacity-25 dark:text-[#d0bdb0] dark:hover:bg-[#322823]"><Undo2 size={16}/></button>
-                <button onClick={redo} disabled={!canRedo} title="Redo" className="grid size-9 place-items-center rounded-lg text-[#635a54] transition hover:bg-[#f3eee8] hover:text-[#aa4128] disabled:opacity-25 dark:text-[#d0bdb0] dark:hover:bg-[#322823]"><Redo2 size={16}/></button>
-              </div>
-            </div>
-          )}
+          <EditorToolbarRow
+            isPreview={isPreview}
+            onAddElement={addElement}
+            hasSelection={!!selectedId}
+            onPublish={handlePublish}
+            onDelete={() => { if (selectedId) deleteElement(selectedId); }}
+            onDuplicate={() => { if (selectedId) duplicateElement(selectedId); }}
+            onMoveUp={() => { if (selectedId) moveElement(selectedId, 'up'); }}
+            onMoveDown={() => { if (selectedId) moveElement(selectedId, 'down'); }}
+            onUndo={undo}
+            onRedo={redo}
+            canUndo={canUndo}
+            canRedo={canRedo}
+          />
         {/* BOUNDED CANVAS WORKSPACE */}
         <div 
           ref={viewportRef}
