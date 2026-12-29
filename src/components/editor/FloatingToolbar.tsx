@@ -40,7 +40,7 @@ export const FloatingToolbar: React.FC<FloatingToolbarProps> = (props) => {
     <motion.div
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
-      className="flex items-center gap-0.5 p-0.5 bg-transparent"
+      className="studio-toolbar flex items-center gap-0.5 p-0.5 bg-transparent"
     >
       <div className="flex items-center">
         <ToolButton icon={<Square size={16} strokeWidth={1.9}/>} label="Square" onClick={() => props.onAddElement('rect')} />
