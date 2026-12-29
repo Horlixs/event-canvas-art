@@ -1,4 +1,11 @@
 /* Dummmy Creative Studio — one shared workspace system. */
+.studio-route {
+  width: 100%;
+  height: 100dvh;
+  min-width: 0;
+  overflow: hidden;
+}
+
 .studio-workspace {
   --studio-bg: var(--paper);
   --studio-surface: var(--surface);
@@ -133,10 +140,10 @@
 }
 
 .studio-color-popover {
-  border-color: var(--studio-border) !important;
+  border-color: var(--line) !important;
   border-radius: 12px !important;
-  background: var(--studio-surface) !important;
-  color: var(--studio-text) !important;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
 }
 
 .studio-workspace .studio-inspector .scrollbar-thin,
