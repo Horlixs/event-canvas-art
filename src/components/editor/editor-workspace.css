@@ -78,6 +78,42 @@
   -webkit-user-select: none;
 }
 
+/* Empty canvas state is part of the workspace, not a floating card. */
+.studio-workspace .studio-empty-state {
+  color: var(--studio-text);
+}
+
+.studio-workspace .studio-empty-state-action {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--studio-text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.studio-workspace .studio-empty-state-action:focus-visible {
+  outline: 2px solid var(--studio-accent);
+  outline-offset: 4px;
+}
+
+.studio-workspace .studio-empty-state-action > div:first-child {
+  background: var(--studio-accent-soft);
+  color: var(--studio-accent);
+}
+
+.studio-workspace .studio-empty-state-action:hover > div:first-child {
+  background: color-mix(in srgb, var(--studio-accent-soft) 78%, var(--studio-accent) 22%);
+}
+
+.studio-workspace .studio-empty-state-action p:first-child {
+  color: var(--studio-text);
+}
+
+.studio-workspace .studio-empty-state-action p + p,
+.studio-workspace .studio-empty-state-action > span {
+  color: var(--studio-muted);
+}
+
 .studio-workspace .studio-inspector {
   background: var(--studio-surface) !important;
   border-color: var(--studio-border) !important;
