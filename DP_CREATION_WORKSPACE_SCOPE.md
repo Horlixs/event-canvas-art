@@ -69,3 +69,30 @@ Correct and complete the event-platform architecture baseline using the current 
 - Every material audit finding is grounded in the live project or a named repository file.
 - Unresolved provenance and security questions are clearly marked as blockers for implementation.
 - The work remains on `feat/design-mode-ui-refresh` and is not merged to production.
+
+## Event platform Stage 0 continuation — function, grants, and provenance review
+
+### Objective
+Continue the read-only reconciliation after the initial catalogue inventory. Produce a durable object-by-object record of the live application schema, compare function permissions and application call sites with repository migrations, and document the exact migration-recovery blockers.
+
+### In scope
+- Inspect definitions, owners, security mode, search paths, execution grants, and known application call sites for public application functions and auth-related triggers.
+- Compare actual live function execution privileges with the grants declared by repository migrations.
+- Review public application-table grants independently of RLS policies, including the auth identity unlink audit table.
+- Review schema-level grants, application-table RLS enablement, policies, Storage bucket configuration, and Storage object policies.
+- Search the tracked branch history and migration directory for provenance of live-only event, organiser, and auth audit objects.
+- Add `supabase/audits/2026-12-30-event-platform-schema-reconciliation.md` as the object-by-object reconciliation artifact.
+- Update Section 18 of `DESIGN_SYSTEM.md` with the verified function, grant, policy, provenance, and security-advisor findings.
+
+### Explicit exclusions
+- No production SQL changes, grants, function changes, RLS changes, Storage changes, auth settings changes, or migration-history changes.
+- Do not create a Supabase branch or project without checking its cost and obtaining the user's explicit agreement where a charge applies.
+- Do not regenerate application types or alter auth RPC call sites during this audit.
+- Do not classify live-only objects as dashboard-created or manually-created without evidence.
+
+### Completion criteria
+- Every public application table and relevant function has a documented source/provenance classification and observed access model.
+- The live-versus-repository function grant mismatches and affected frontend call sites are recorded.
+- Security advisor findings are separated into confirmed exposure, intentional public API, and needs-validation categories.
+- A migration baseline strategy is proposed without claiming it has been tested in an isolated database.
+- Production remains untouched; Stage 0 remains open until isolated baseline validation and explicit review are complete.
