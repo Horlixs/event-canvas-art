@@ -33,6 +33,11 @@ The `/dp/:slug` published-design generator is a separate experience. It is not b
 - Original and custom DP URLs, URL editing, publish success, and existing Supabase/template persistence.
 - Existing route contracts and published-design rendering.
 
+## Current canvas and frame-upload refinements
+- Move the entire WorkspaceDesign canvas section downward as a single unit, preserving its internal layout and editor interactions.
+- Remove the decorative/background rectangle behind the “Upload your frame…” empty-state prompt; keep the prompt and its upload affordance clear and legible.
+- Retain the existing frame-upload dialog and its upload workflow. Restyle the dialog controls, surfaces, borders, and text using shared theme tokens so it is coherent in both light and dark themes.
+
 ## Implementation approach
 1. Map the current editor component tree, route dependencies, state ownership, and data contracts before changing code.
 2. Make the smallest safe structural refactor: extract presentational workspace regions into focused components while keeping editor state and business logic in the existing owner unless a clear boundary requires otherwise.
