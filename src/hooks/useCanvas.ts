@@ -198,8 +198,13 @@ export const useCanvas = () => {
 
   const deleteElement = useCallback((id: string) => {
     setElements((prev) => prev.filter((el) => el.id !== id));
-    if (selectedId === id) setSelectedId(null);
-  }, [selectedId]);
+    setSelectedIdsState((prev) => {
+      if (!prev.includes(id)) return prev;
+      const next = prev.filter((selected) => selected !== id);
+      setSelectedIdState(next[next.length - 1] ?? null);
+      return next;
+    });
+  }, []);
 
   const duplicateElement = useCallback((id: string) => {
     const element = elements.find((el) => el.id === id);
