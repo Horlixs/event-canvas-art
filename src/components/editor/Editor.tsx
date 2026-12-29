@@ -118,7 +118,7 @@ export const Editor: React.FC = () => {
   const [slugSaving, setSlugSaving] = useState(false);
   const [isEditingName, setIsEditingName] = useState(false);
   const [activeTab, setActiveTab] = useState<SidebarTab>('style');
-  const [showGrid, setShowGrid] = useState(true);
+  const [showGrid, setShowGrid] = useState(false);
   const [isPreview, setIsPreview] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -469,30 +469,32 @@ export const Editor: React.FC = () => {
                  style={{ backgroundImage: `radial-gradient(#000 0.5px, transparent 0.5px)`, backgroundSize: '24px 24px' }} />
           )}
 
-          <div
-            id="void"
-            style={{
-              width: canvasSize.width,
-              height: canvasSize.height,
-              transform: `translate(${camera.x}px, ${camera.y}px) scale(${camera.z})`,
-              transformOrigin: 'top left',
-              willChange: 'transform',
-            }}
-            className="absolute top-0 left-0"
-          >
+          {(backgroundImage || elements.length > 0) && (
             <div
-              className="relative h-full w-full overflow-hidden shadow-[0_32px_80px_-24px_rgba(0,0,0,0.18)] dark:shadow-[0_32px_80px_-24px_rgba(0,0,0,0.5)]"
-              style={{ backgroundColor }}
+              id="void"
+              style={{
+                width: canvasSize.width,
+                height: canvasSize.height,
+                transform: `translate(${camera.x}px, ${camera.y}px) scale(${camera.z})`,
+                transformOrigin: 'top left',
+                willChange: 'transform',
+              }}
+              className="absolute top-0 left-0"
             >
-              {backgroundImage && <img src={backgroundImage} className="absolute inset-0 w-full h-full object-cover pointer-events-none" alt="bg" />}
-              <CanvasStage
-                elements={elements} selectedId={isPreview ? null : selectedId} onSelect={isPreview ? () => {} : setSelectedId}
-                onUpdate={updateElement} canvasSize={canvasSize} backgroundColor={backgroundColor}
-                backgroundImage={backgroundImage} stageRef={stageRef} userImage={null} zoom={camera.z}
-                isPreview={isPreview}
-              />
+              <div
+                className="relative h-full w-full overflow-hidden shadow-[0_32px_80px_-24px_rgba(0,0,0,0.18)] dark:shadow-[0_32px_80px_-24px_rgba(0,0,0,0.5)]"
+                style={{ backgroundColor }}
+              >
+                {backgroundImage && <img src={backgroundImage} className="absolute inset-0 w-full h-full object-cover pointer-events-none" alt="bg" />}
+                <CanvasStage
+                  elements={elements} selectedId={isPreview ? null : selectedId} onSelect={isPreview ? () => {} : setSelectedId}
+                  onUpdate={updateElement} canvasSize={canvasSize} backgroundColor={backgroundColor}
+                  backgroundImage={backgroundImage} stageRef={stageRef} userImage={null} zoom={camera.z}
+                  isPreview={isPreview}
+                />
+              </div>
             </div>
-          </div>
+          )}
 
           {/* EMPTY STATE — Upload prompt when canvas is blank */}
           {!backgroundImage && elements.length === 0 && (
@@ -519,14 +521,14 @@ export const Editor: React.FC = () => {
           )}
 
           {/* Fixed artboard status — no canvas navigation controls. */}
-          <div className="absolute bottom-3 left-3 md:bottom-5 md:left-5 z-40 flex items-center gap-2 rounded-full border border-[#e7dfd6] bg-white/90 px-3 py-1.5 text-[10px] font-semibold text-[#635a54] shadow-sm backdrop-blur dark:border-[#493a32] dark:bg-[#1c1c1e]/90 dark:text-[#d0bdb0]">
+          <div className="absolute bottom-3 left-3 md:bottom-5 md:left-5 z-40 flex items-center gap-2 rounded-full border border-[var(--studio-border)] bg-[var(--studio-surface)]/90 px-3 py-1.5 text-[10px] font-semibold text-[var(--studio-muted)] shadow-sm backdrop-blur">
             <span className="tabular-nums">{canvasSize.width} × {canvasSize.height}</span>
             <span className="h-3 w-px bg-current/20" />
             <button
               type="button"
               onClick={() => setShowGrid(!showGrid)}
               aria-pressed={showGrid}
-              className={cn("inline-flex items-center gap-1.5 transition-colors", showGrid && "text-[#aa4128] dark:text-[#ffad91]")}
+              className={cn("inline-flex items-center gap-1.5 transition-colors", showGrid && "text-[var(--studio-accent)]")}
             >
               <Grid size={12} />
               Grid
