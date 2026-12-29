@@ -105,12 +105,8 @@ export const Editor: React.FC = () => {
   const [editCustomSlug, setEditCustomSlug] = useState<string | null>(null);
   const templateLoaded = useRef(false);
   
+  // The artboard is fixed and automatically fitted to the available workspace.
   const [camera, setCamera] = useState({ x: 0, y: 0, z: 1 });
-  const [isPanning, setIsPanning] = useState(false);
-  const [isSpacePressed, setIsSpacePressed] = useState(false);
-  const lastMousePos = useRef({ x: 0, y: 0 });
-  const lastTouchDist = useRef<number | null>(null);
-  const lastTouchCenter = useRef<{ x: number; y: number } | null>(null);
 
   const [isPublishing, setIsPublishing] = useState(false);
   const [publishedUrl, setPublishedUrl] = useState<string | null>(null);
@@ -226,14 +222,31 @@ export const Editor: React.FC = () => {
     });
   }, [canvasSize, isMobile]);
 
-  useEffect(() => { setTimeout(fitToScreen, 100); }, [fitToScreen]);
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+
+    let frame = 0;
+    const fit = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(fitToScreen);
+    };
+
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(viewport);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, [fitToScreen]);
 
   // Keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
       const inInput = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement || target.isContentEditable;
-      if (e.code === 'Space' && !e.repeat && !inInput) { e.preventDefault(); setIsSpacePressed(true); }
       if (e.code === 'Delete' || e.code === 'Backspace') {
         if (selectedId && !inInput) deleteElement(selectedId);
       }
@@ -246,70 +259,9 @@ export const Editor: React.FC = () => {
         if (!inInput) { e.preventDefault(); redo(); }
       }
     };
-    const handleKeyUp = (e: KeyboardEvent) => {
-      if (e.code === 'Space') setIsSpacePressed(false);
-    };
     window.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('keyup', handleKeyUp);
-    return () => { window.removeEventListener('keydown', handleKeyDown); window.removeEventListener('keyup', handleKeyUp); };
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedId, deleteElement, undo, redo]);
-
-  const handleWheel = (e: React.WheelEvent) => {
-    if (e.ctrlKey || e.metaKey) {
-      e.preventDefault();
-      const delta = -e.deltaY * 0.001;
-      const newZoom = Math.min(Math.max(camera.z + delta, 0.25), 2.5);
-      setCamera(prev => ({ ...prev, z: newZoom }));
-    } else {
-      // Ordinary wheel scrolling must not send the canvas drifting around the workspace.
-    }
-  };
-
-  // Touch handlers for mobile pan/pinch
-  const handleTouchStart = useCallback((e: React.TouchEvent) => {
-    if (e.touches.length === 2) {
-      const dx = e.touches[0].clientX - e.touches[1].clientX;
-      const dy = e.touches[0].clientY - e.touches[1].clientY;
-      lastTouchDist.current = Math.hypot(dx, dy);
-      lastTouchCenter.current = {
-        x: (e.touches[0].clientX + e.touches[1].clientX) / 2,
-        y: (e.touches[0].clientY + e.touches[1].clientY) / 2,
-      };
-    } else if (e.touches.length === 1) {
-      lastMousePos.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-    }
-  }, []);
-
-  const handleTouchMove = useCallback((e: React.TouchEvent) => {
-    if (e.touches.length === 2 && lastTouchDist.current !== null) {
-      e.preventDefault();
-      const dx = e.touches[0].clientX - e.touches[1].clientX;
-      const dy = e.touches[0].clientY - e.touches[1].clientY;
-      const dist = Math.hypot(dx, dy);
-      const scaleDelta = dist / lastTouchDist.current;
-      const center = {
-        x: (e.touches[0].clientX + e.touches[1].clientX) / 2,
-        y: (e.touches[0].clientY + e.touches[1].clientY) / 2,
-      };
-      
-      setCamera(prev => {
-        const newZ = Math.min(Math.max(prev.z * scaleDelta, 0.25), 2.5);
-        const panX = lastTouchCenter.current ? center.x - lastTouchCenter.current.x : 0;
-        const panY = lastTouchCenter.current ? center.y - lastTouchCenter.current.y : 0;
-        return { x: prev.x + panX, y: prev.y + panY, z: newZ };
-      });
-
-      lastTouchDist.current = dist;
-      lastTouchCenter.current = center;
-    }
-    // Single-finger panning removed — Canva-style: use two-finger gesture to pan/zoom.
-    // This prevents canvas panning from conflicting with element dragging on mobile.
-  }, []);
-
-  const handleTouchEnd = useCallback(() => {
-    lastTouchDist.current = null;
-    lastTouchCenter.current = null;
-  }, []);
 
   const pendingPublishRef = useRef(false);
 
@@ -508,38 +460,27 @@ export const Editor: React.FC = () => {
         <div 
           ref={viewportRef}
           className="studio-viewport flex-1 relative bg-[#f1ece6] dark:bg-[#171412] overflow-hidden"
-          style={{ cursor: isSpacePressed ? 'grabbing' : 'default', touchAction: 'none' }}
-          onWheel={handleWheel}
-          onMouseDown={(e) => {
-            if (e.button === 1 || isSpacePressed) setIsPanning(true);
-            if ((e.target as HTMLElement).id === "void") clearSelection();
-          }}
-          onMouseMove={(e) => {
-            if (isPanning) setCamera(p => ({ ...p, x: p.x + (e.clientX - lastMousePos.current.x), y: p.y + (e.clientY - lastMousePos.current.y) }));
-            lastMousePos.current = { x: e.clientX, y: e.clientY };
-          }}
-          onMouseUp={() => setIsPanning(false)}
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
+          style={{ touchAction: 'none', overscrollBehavior: 'none' }}
         >
           {showGrid && (
             <div className="absolute inset-0 pointer-events-none opacity-[0.03] dark:opacity-[0.06]" 
                  style={{ backgroundImage: `radial-gradient(#000 0.5px, transparent 0.5px)`, backgroundSize: '24px 24px' }} />
           )}
 
-          <div 
+          <div
             id="void"
             style={{
+              width: canvasSize.width,
+              height: canvasSize.height,
               transform: `translate(${camera.x}px, ${camera.y}px) scale(${camera.z})`,
-              transformOrigin: '0 0',
+              transformOrigin: 'top left',
               willChange: 'transform',
             }}
             className="absolute top-0 left-0"
           >
-            <div 
-              className="relative shadow-[0_40px_100px_-20px_rgba(0,0,0,0.15)] dark:shadow-[0_40px_100px_-20px_rgba(0,0,0,0.5)]"
-              style={{ width: canvasSize.width, height: canvasSize.height, backgroundColor }}
+            <div
+              className="relative h-full w-full overflow-hidden shadow-[0_32px_80px_-24px_rgba(0,0,0,0.18)] dark:shadow-[0_32px_80px_-24px_rgba(0,0,0,0.5)]"
+              style={{ backgroundColor }}
             >
               {backgroundImage && <img src={backgroundImage} className="absolute inset-0 w-full h-full object-cover pointer-events-none" alt="bg" />}
               <CanvasStage
@@ -575,15 +516,19 @@ export const Editor: React.FC = () => {
             </div>
           )}
 
-          {/* ZOOM HUD - Bottom left, visible on all devices */}
-          <div className="absolute bottom-[76px] md:bottom-6 left-3 md:left-6 flex items-center gap-1 bg-white/90 dark:bg-[#1c1c1e]/90 backdrop-blur-xl border border-[#e7dfd6] dark:border-[#493a32] p-1 rounded-full shadow-2xl z-50">
-            <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full" onClick={() => setCamera({...camera, z: Math.max(camera.z - 0.1, 0.25)})}><ZoomOut size={13} /></Button>
-            <span className="text-[10px] font-bold w-10 text-center opacity-60 tabular-nums">{Math.round(camera.z * 100)}%</span>
-            <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full" onClick={() => setCamera({...camera, z: Math.min(camera.z + 0.1, 2.5)})}><ZoomIn size={13} /></Button>
-            <div className="w-px h-3.5 bg-black/[0.08] dark:bg-white/[0.08] mx-0.5" />
-            <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full" onClick={fitToScreen}><Maximize size={13} /></Button>
-            <div className="w-px h-3.5 bg-black/[0.08] dark:bg-white/[0.08] mx-0.5 hidden md:block" />
-            <Button variant="ghost" size="icon" className={cn("h-7 w-7 rounded-full hidden md:flex", showGrid && "text-[#aa4128]")} onClick={() => setShowGrid(!showGrid)}><Grid size={13} /></Button>
+          {/* Fixed artboard status — no canvas navigation controls. */}
+          <div className="absolute bottom-3 left-3 md:bottom-5 md:left-5 z-40 flex items-center gap-2 rounded-full border border-[#e7dfd6] bg-white/90 px-3 py-1.5 text-[10px] font-semibold text-[#635a54] shadow-sm backdrop-blur dark:border-[#493a32] dark:bg-[#1c1c1e]/90 dark:text-[#d0bdb0]">
+            <span className="tabular-nums">{canvasSize.width} × {canvasSize.height}</span>
+            <span className="h-3 w-px bg-current/20" />
+            <button
+              type="button"
+              onClick={() => setShowGrid(!showGrid)}
+              aria-pressed={showGrid}
+              className={cn("inline-flex items-center gap-1.5 transition-colors", showGrid && "text-[#aa4128] dark:text-[#ffad91]")}
+            >
+              <Grid size={12} />
+              Grid
+            </button>
           </div>
 
         </div>
