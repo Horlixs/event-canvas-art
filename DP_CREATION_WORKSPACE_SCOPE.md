@@ -36,7 +36,7 @@ The `/dp/:slug` published-design generator is a separate experience. It is not b
 ## Current canvas and frame-upload refinements
 - Move the entire WorkspaceDesign canvas section downward as a single unit, preserving its internal layout and editor interactions.
 - When the canvas has no uploaded frame and no elements, do not render the empty artboard surface at all. The “Upload your frame…” prompt must sit directly on one continuous workspace background, with no separate rectangle, shadow, panel, or split surface behind it.
-- Use the same theme surface tokens for the canvas workspace and upload empty state so light and dark themes each read as one seamless area. Keep the optional grid subtle and independent of the empty-state surface.
+- Use the same theme surface tokens for the canvas workspace and upload empty state so light and dark themes each read as one seamless area. Do not render a grid.
 - Retain the existing frame-upload dialog and its upload workflow. Restyle the dialog controls, surfaces, borders, and text using shared theme tokens so it is coherent in both light and dark themes.
 
 ## Implementation approach
@@ -62,7 +62,9 @@ The `/dp/:slug` published-design generator is a separate experience. It is not b
 - Remove the grid feature completely: no grid state, toolbar/status control, inspector checkbox, background pattern, or grid-related UI.
 - Replace the generic guide-management controls with contextual, Figma-style alignment tools for selected design elements. Do not add ruler-style sticky guides or arbitrary horizontal/vertical guide lines.
 - Support additive multi-selection through Shift-click on canvas elements and layer rows, with a clear visual indication of every selected element. Preserve normal single selection when Shift is not held.
-- When two or more elements are selected, expose functional alignment actions in the Properties inspector: align left, horizontal centre, right, top, vertical centre, and bottom using the selected elements' visual bounds. Also provide horizontal and vertical distribution when at least three elements are selected.
-- Alignment acts on all selected elements relative to the combined selection bounds. Distribution preserves the outermost selected elements and evenly spaces the elements between them. All actions must update the actual canvas element positions and participate in existing undo/redo and autosave.
+- When one or more elements are selected, expose functional alignment actions in the Properties inspector: align left, horizontal centre, right, top, vertical centre, and bottom.
+- With exactly one element selected, align its visual bounds against the full artboard/background-image bounds (the canvas dimensions): left/top at the artboard origin, centre on the corresponding artboard axis, and right/bottom against the artboard's far edge. Do not align against the editor viewport or surrounding workspace.
+- With two or more elements selected, align their visual bounds relative to the combined bounds of the selection. Also provide horizontal and vertical distribution when at least three elements are selected; distribution preserves the outermost selected elements and evenly spaces the elements between them.
+- All alignment and distribution actions must update actual canvas element positions and participate in existing undo/redo and autosave.
 - Keep the existing canvas selection and transform behaviour intact for single selection. Multi-selection must support selecting/deselecting individual elements and must not accidentally clear the selection when using the alignment controls.
 - Do not alter the design data schema, export format, publish flow, or introduce persistent guide/grid state.
